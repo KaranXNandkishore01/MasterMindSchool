@@ -390,7 +390,7 @@ const Home = () => {
                 <div className="flex flex-col sm:flex-row items-center sm:items-start gap-6">
                   <div className="relative shrink-0">
                     <div className="w-28 h-28 sm:w-32 sm:h-32 rounded-2xl overflow-hidden ring-4 ring-amber-400/20 shadow-md bg-slate-100">
-                      <img src={directorSirImg} alt="Director Mr. Lochan Sagar Prajapati" className="w-full h-full object-cover object-top" />
+                      <img src={directorSirImg} alt="Director Mr. Lochan Sagar Prajapati" className="w-full h-full object-cover object-[50%_28%] scale-110 origin-[50%_40%]" />
                     </div>
                     <span className="absolute -bottom-2 -right-2 bg-gradient-to-r from-amber-400 to-yellow-500 text-slate-950 text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full shadow-sm">
                       Director
@@ -546,7 +546,7 @@ const Home = () => {
                     src={image.imageUrl}
                     alt={image.caption}
                     loading="lazy"
-                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                    className={`w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 ${image.category === 'Leadership' ? 'object-[50%_25%]' : ''}`}
                     onError={(e) => { e.currentTarget.src = '/gallery/schoolphoto.png'; }}
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-slate-950/95 via-slate-950/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
