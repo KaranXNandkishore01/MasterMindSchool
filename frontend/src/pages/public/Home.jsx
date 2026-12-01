@@ -390,7 +390,7 @@ const Home = () => {
                 <div className="flex flex-col sm:flex-row items-center sm:items-start gap-6">
                   <div className="relative shrink-0">
                     <div className="w-28 h-28 sm:w-32 sm:h-32 rounded-2xl overflow-hidden ring-4 ring-amber-400/20 shadow-md bg-slate-100">
-                      <img src={directorSirImg} alt="Director Mr. Lochan Sagar Prajapati" className="w-full h-full object-cover" />
+                      <img src={directorSirImg} alt="Director Mr. Lochan Sagar Prajapati" className="w-full h-full object-cover object-top" />
                     </div>
                     <span className="absolute -bottom-2 -right-2 bg-gradient-to-r from-amber-400 to-yellow-500 text-slate-950 text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full shadow-sm">
                       Director
