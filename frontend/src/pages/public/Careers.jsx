@@ -1,6 +1,6 @@
-import { Briefcase, GraduationCap, Heart, Users, ArrowRight, CheckCircle2 } from 'lucide-react';
+import { Briefcase, GraduationCap, Heart, Users, ArrowRight, CheckCircle2, ChevronDown, ChevronUp } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import axios from 'axios';
 import { subscribeToUpdates } from '../../utils/realtimeSync';
 
@@ -53,6 +53,98 @@ const sanitizeJobs = (list) => {
   if (!Array.isArray(list)) return DEFAULT_JOBS;
   const valid = list.filter(isLegitimateJob);
   return valid.length > 0 ? valid : DEFAULT_JOBS;
+};
+
+const JobOpeningCard = ({ job }) => {
+  const [isExpanded, setIsExpanded] = useState(false);
+  const [isTruncatable, setIsTruncatable] = useState(false);
+  const descRef = useRef(null);
+
+  useEffect(() => {
+    const el = descRef.current;
+    if (!el) return;
+
+    const checkOverflow = () => {
+      if (!isExpanded && descRef.current) {
+        setIsTruncatable(descRef.current.scrollHeight > descRef.current.clientHeight + 1);
+      }
+    };
+
+    checkOverflow();
+
+    if (typeof ResizeObserver !== 'undefined') {
+      const observer = new ResizeObserver(checkOverflow);
+      observer.observe(el);
+      return () => observer.disconnect();
+    }
+
+    window.addEventListener('resize', checkOverflow);
+    return () => window.removeEventListener('resize', checkOverflow);
+  }, [job.description, isExpanded]);
+
+  return (
+    <div className="p-5 sm:p-6 rounded-2xl border border-slate-200/80 hover:border-amber-400/50 hover:shadow-md transition-all duration-200 bg-white">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+        <h3 className="text-base sm:text-lg font-bold text-slate-900 leading-snug">{job.title}</h3>
+        <span
+          className={`self-start sm:self-auto shrink-0 px-3 py-1 text-[11px] font-extrabold rounded-full uppercase tracking-wider border ${
+            job.jobType === 'Part-Time'
+              ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
+              : 'bg-amber-50 text-amber-800 border-amber-200/60'
+          }`}
+        >
+          {job.jobType || 'Full-Time'}
+        </span>
+      </div>
+
+      {job.requirements && (
+        <div className="mb-3.5 px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200/70">
+          <span className="text-[11px] font-extrabold uppercase tracking-wider text-slate-500 block mb-0.5">
+            Requirements
+          </span>
+          <p className="text-slate-700 text-xs sm:text-sm font-medium leading-relaxed">
+            {job.requirements}
+          </p>
+        </div>
+      )}
+
+      {job.description && (
+        <div className="mb-4">
+          <p
+            ref={descRef}
+            className={`text-slate-600 text-xs sm:text-sm leading-relaxed whitespace-pre-line ${
+              isExpanded ? '' : 'line-clamp-3'
+            }`}
+          >
+            {job.description}
+          </p>
+          {(isTruncatable || isExpanded) && (
+            <button
+              type="button"
+              onClick={() => setIsExpanded((prev) => !prev)}
+              aria-expanded={isExpanded}
+              className="mt-1.5 inline-flex items-center gap-1 text-xs font-extrabold text-amber-600 hover:text-amber-700 cursor-pointer transition-colors py-0.5"
+            >
+              <span>{isExpanded ? 'Read Less' : 'Read More'}</span>
+              {isExpanded ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
+            </button>
+          )}
+        </div>
+      )}
+
+      <div>
+        <a
+          href={job.applyLink || 'https://forms.gle/L6r7K6nw5DwewRPF8'}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="w-full sm:w-auto justify-center inline-flex items-center gap-1.5 bg-gradient-to-r from-amber-400 to-yellow-500 hover:from-amber-300 hover:to-yellow-400 text-slate-950 px-5 py-2.5 rounded-xl font-extrabold text-xs uppercase tracking-wider transition-all shadow-sm"
+        >
+          <span>Apply Now</span>
+          <ArrowRight size={14} />
+        </a>
+      </div>
+    </div>
+  );
 };
 
 const Careers = () => {
@@ -161,11 +253,11 @@ const Careers = () => {
             </section>
 
             {/* Current Openings */}
-            <section className="bg-white rounded-3xl p-8 sm:p-12 shadow-sm border border-slate-100">
+            <section className="bg-white rounded-3xl p-5 sm:p-8 lg:p-12 shadow-sm border border-slate-100">
               <span className="text-xs font-extrabold uppercase tracking-[0.2em] text-amber-600 block mb-2">
                 Vacancies
               </span>
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-8 tracking-tight">
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-6 sm:mb-8 tracking-tight">
                 Current Opportunities
               </h2>
 
@@ -185,39 +277,8 @@ const Careers = () => {
                     </a>
                   </div>
                 ) : (
-                  jobs.map((job) => (
-                    <div
-                      key={job._id}
-                      className="p-6 rounded-2xl border border-slate-200/80 hover:border-amber-400/50 hover:shadow-md transition-all duration-200 bg-white"
-                    >
-                      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
-                        <h3 className="text-lg font-bold text-slate-900">{job.title}</h3>
-                        <span className={`self-start sm:self-auto px-3 py-1 text-[11px] font-extrabold rounded-full uppercase tracking-wider border ${
-                          job.jobType === 'Part-Time'
-                            ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
-                            : 'bg-amber-50 text-amber-800 border-amber-200/60'
-                        }`}>
-                          {job.jobType || 'Full-Time'}
-                        </span>
-                      </div>
-                      <p className="text-slate-600 text-sm mb-3 leading-relaxed">{job.description}</p>
-                      {job.requirements && (
-                        <p className="text-slate-500 text-xs mb-4">
-                          <span className="font-bold text-slate-700">Requirements:</span> {job.requirements}
-                        </p>
-                      )}
-                      <div>
-                        <a 
-                          href={job.applyLink || "https://forms.gle/L6r7K6nw5DwewRPF8"} 
-                          target="_blank" 
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 bg-gradient-to-r from-amber-400 to-yellow-500 hover:from-amber-300 hover:to-yellow-400 text-slate-950 px-4 py-2 rounded-xl font-extrabold text-xs uppercase tracking-wider transition-all shadow-sm"
-                        >
-                          <span>Apply Now</span>
-                          <ArrowRight size={14} />
-                        </a>
-                      </div>
-                    </div>
+                  jobs.map((job, idx) => (
+                    <JobOpeningCard key={job._id || idx} job={job} />
                   ))
                 )}
               </div>
