@@ -8,7 +8,7 @@ import { store } from './store/store';
 
 // Global Axios configuration for guaranteed authentication and performance
 if (import.meta.env.VITE_API_URL) {
-  axios.defaults.baseURL = import.meta.env.VITE_API_URL;
+  axios.defaults.baseURL = String(import.meta.env.VITE_API_URL).trim().replace(/\/+$/, '');
 }
 axios.defaults.withCredentials = true;
 

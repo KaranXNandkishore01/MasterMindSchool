@@ -9,21 +9,40 @@ const { apiLimiter } = require('./src/middleware/rateLimiter');
 
 const app = express();
 app.disable('x-powered-by');
+// Trust Render/Cloudflare/Vercel reverse proxies so rate limiters and cookies identify client IPs accurately
+app.set('trust proxy', 1);
+
+const normalizeOrigin = (url) => String(url || '').trim().replace(/\/+$/, '');
+const envOrigins = [process.env.CLIENT_URL, process.env.CORS_ORIGINS]
+  .filter(Boolean)
+  .flatMap((val) => val.split(','))
+  .map(normalizeOrigin)
+  .filter(Boolean);
 
 // Strict CORS Configuration to prevent cross-origin credential theft
 const allowedOrigins = [
   'http://localhost:3000',
   'http://localhost:5173',
-  process.env.CLIENT_URL,
-].filter(Boolean);
+  'https://mastermindpipariya.com',
+  'https://www.mastermindpipariya.com',
+  ...envOrigins,
+];
 
 app.use(cors({
   origin: (origin, callback) => {
     // Allow non-browser requests (e.g. mobile apps, health checks)
     if (!origin) return callback(null, true);
-    
+
+    const normalized = normalizeOrigin(origin);
+    let hostname = '';
+    try {
+      hostname = new URL(normalized).hostname;
+    } catch {
+      return callback(new Error('CORS policy: Invalid origin.'));
+    }
+
     // Check against explicit whitelist or legitimate vercel deployments
-    const isWhitelisted = allowedOrigins.includes(origin) || origin.endsWith('.vercel.app');
+    const isWhitelisted = allowedOrigins.includes(normalized) || hostname.endsWith('.vercel.app');
     if (isWhitelisted) {
       return callback(null, true);
     }

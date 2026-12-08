@@ -40,7 +40,7 @@ export const login = createAsyncThunk('auth/login', async (userData, thunkAPI) =
     if (response.data) {
       const userWithEpoch = {
         ...response.data,
-        sessionEpoch: Date.now(),
+        sessionEpoch: Math.max(Date.now(), GLOBAL_REVOCATION_EPOCH),
       };
       localStorage.setItem('user', JSON.stringify(userWithEpoch));
       if (response.data.token) {

@@ -37,9 +37,12 @@ const protect = async (req, res, next) => {
       if (user.tokenVersion && decoded.tokenVersion && decoded.tokenVersion < user.tokenVersion) {
         return res.status(401).json({ message: 'All sessions have been revoked. Please log in again.' });
       }
-      // Check if session was revoked after token was issued
-      if (user.sessionRevokedAt && decoded.iat && (decoded.iat * 1000) < new Date(user.sessionRevokedAt).getTime()) {
-        return res.status(401).json({ message: 'Session expired by administrative logout. Please log in again.' });
+      // Check if session was revoked after token was issued (compare at whole-second precision since JWT iat truncates ms)
+      if (user.sessionRevokedAt && decoded.iat) {
+        const revokedAtSec = Math.floor(new Date(user.sessionRevokedAt).getTime() / 1000);
+        if (decoded.iat < revokedAtSec) {
+          return res.status(401).json({ message: 'Session expired by administrative logout. Please log in again.' });
+        }
       }
 
       req.user = user;

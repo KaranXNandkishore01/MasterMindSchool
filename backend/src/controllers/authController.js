@@ -2,6 +2,20 @@ const jwt = require('jsonwebtoken');
 const User = require('../models/User');
 const { isDbConnected } = require('../utils/dataStore');
 
+const getJwtSecret = () =>
+  process.env.JWT_SECRET || 'mmps_sec_6c9ba1c3c060bbbef50fc02e0117e19eb3ca77e8a1219ae6558903a107a9c548';
+
+const getCookieOptions = (isClearing = false) => {
+  const isProd = process.env.NODE_ENV === 'production';
+  return {
+    httpOnly: true,
+    secure: isProd,
+    // Cross-origin deployments (e.g. Vercel frontend -> Render API) require SameSite=None over HTTPS
+    sameSite: isProd ? 'none' : 'lax',
+    ...(isClearing ? { expires: new Date(0) } : { maxAge: 30 * 24 * 60 * 60 * 1000 }),
+  };
+};
+
 // @desc    Auth user & get token
 // @route   POST /api/auth/login
 // @access  Public
@@ -34,7 +48,7 @@ const loginUser = async (req, res) => {
       return res.status(401).json({ message: 'Wrong password' });
     }
 
-    const jwtSecret = process.env.JWT_SECRET || 'mmps_sec_6c9ba1c3c060bbbef50fc02e0117e19eb3ca77e8a1219ae6558903a107a9c548';
+    const jwtSecret = getJwtSecret();
     const token = jwt.sign(
       {
         userId: String(user._id),
@@ -46,12 +60,7 @@ const loginUser = async (req, res) => {
       { expiresIn: '30d' }
     );
 
-      res.cookie('jwt', token, {
-        httpOnly: true,
-        secure: process.env.NODE_ENV === 'production',
-        sameSite: 'lax',
-        maxAge: 30 * 24 * 60 * 60 * 1000,
-      });
+      res.cookie('jwt', token, getCookieOptions(false));
 
       if (user.save) {
         user.lastLogin = new Date();
@@ -91,8 +100,8 @@ const registerUser = async (req, res) => {
     });
 
     const token = jwt.sign(
-      { userId: String(user._id), managementId: user.managementId, role: user.role },
-      process.env.JWT_SECRET || 'your_super_secret_jwt_key',
+      { userId: String(user._id), managementId: user.managementId, role: user.role, tokenVersion: user.tokenVersion || 2 },
+      getJwtSecret(),
       { expiresIn: '30d' }
     );
 
@@ -111,10 +120,7 @@ const registerUser = async (req, res) => {
 // @route   POST /api/auth/logout
 // @access  Public
 const logoutUser = (req, res) => {
-  res.cookie('jwt', '', {
-    httpOnly: true,
-    expires: new Date(0),
-  });
+  res.cookie('jwt', '', getCookieOptions(true));
   res.status(200).json({ message: 'Logged out successfully' });
 };
 
@@ -149,10 +155,7 @@ const logoutAllDevices = async (req, res) => {
       });
     }
 
-    res.cookie('jwt', '', {
-      httpOnly: true,
-      expires: new Date(0),
-    });
+    res.cookie('jwt', '', getCookieOptions(true));
 
     res.status(200).json({
       success: true,

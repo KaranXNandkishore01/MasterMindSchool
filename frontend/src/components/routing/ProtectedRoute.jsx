@@ -10,8 +10,11 @@ const ProtectedRoute = ({ allowedRoles }) => {
 
   useEffect(() => {
     if (user) {
-      axios.get('/api/auth/verify').catch(() => {
-        dispatch(logout());
+      axios.get('/api/auth/verify').catch((err) => {
+        const status = err?.response?.status;
+        if (status === 401 || status === 403) {
+          dispatch(logout());
+        }
       });
     }
   }, [user, dispatch]);
