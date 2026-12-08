@@ -31,7 +31,7 @@ const loginUser = async (req, res) => {
     }
 
     if (!isMatch) {
-      return res.status(401).json({ message: 'Invalid credentials. Access denied.' });
+      return res.status(401).json({ message: 'Wrong password' });
     }
 
     const jwtSecret = process.env.JWT_SECRET || 'mmps_sec_6c9ba1c3c060bbbef50fc02e0117e19eb3ca77e8a1219ae6558903a107a9c548';

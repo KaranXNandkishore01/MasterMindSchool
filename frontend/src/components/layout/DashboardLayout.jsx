@@ -16,7 +16,8 @@ import {
   Menu,
   X,
   ChevronRight,
-  ShieldAlert
+  ShieldAlert,
+  ClipboardList
 } from 'lucide-react';
 import { logout, logoutAll, reset } from '../../features/auth/authSlice';
 
@@ -28,7 +29,6 @@ const DashboardLayout = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [prevPath, setPrevPath] = useState(location.pathname);
 
-  // Automatically reset mobile drawer when route changes
   if (prevPath !== location.pathname) {
     setPrevPath(location.pathname);
     setIsMobileMenuOpen(false);
@@ -49,74 +49,73 @@ const DashboardLayout = () => {
   };
 
   const erpNavLinks = [
-    { name: 'Dashboard', path: '/management/dashboard', icon: <Home size={19} /> },
-    { name: 'Students (SIS)', path: '/management/students', icon: <Users size={19} /> },
-    { name: 'Staff & HR', path: '/management/staff', icon: <UserCheck size={19} /> },
-    { name: 'Daily Attendance', path: '/management/attendance', icon: <Calendar size={19} /> },
-    { name: 'Fees & Finance', path: '/management/fees', icon: <DollarSign size={19} /> },
-    { name: "Teacher's Desk", path: '/teacher/dashboard', icon: <GraduationCap size={19} /> },
+    { name: 'Dashboard', path: '/management/dashboard', icon: <Home size={17} strokeWidth={1.75} /> },
+    { name: 'Students (SIS)', path: '/management/students', icon: <Users size={17} strokeWidth={1.75} /> },
+    { name: 'Staff & HR', path: '/management/staff', icon: <UserCheck size={17} strokeWidth={1.75} /> },
+    { name: 'Daily Attendance', path: '/management/attendance', icon: <Calendar size={17} strokeWidth={1.75} /> },
+    { name: 'Fees & Accounts', path: '/management/fees', icon: <DollarSign size={17} strokeWidth={1.75} /> },
+    { name: "Teacher's Desk", path: '/teacher/dashboard', icon: <GraduationCap size={17} strokeWidth={1.75} /> },
   ];
 
   const portalNavLinks = [
-    { name: 'Announcements', path: '/management/announcements', icon: <Bell size={19} /> },
-    { name: 'Media Gallery', path: '/management/images', icon: <BookOpen size={19} /> },
-    { name: 'Job Openings', path: '/management/jobs', icon: <Briefcase size={19} /> },
-    { name: 'Contact Inquiries', path: '/management/messages', icon: <Settings size={19} /> },
+    { name: 'Announcements', path: '/management/announcements', icon: <Bell size={17} strokeWidth={1.75} /> },
+    { name: 'Media Gallery', path: '/management/images', icon: <BookOpen size={17} strokeWidth={1.75} /> },
+    { name: 'Job Openings', path: '/management/jobs', icon: <Briefcase size={17} strokeWidth={1.75} /> },
+    { name: 'Appointments & Apps', path: '/management/applications', icon: <ClipboardList size={17} strokeWidth={1.75} /> },
+    { name: 'Contact Inquiries', path: '/management/messages', icon: <Settings size={17} strokeWidth={1.75} /> },
   ];
 
   const isActive = (path) => location.pathname === path;
 
-  // Active page title helper for mobile header
   const getPageTitle = () => {
     const allLinks = [...erpNavLinks, ...portalNavLinks];
     const current = allLinks.find((l) => l.path === location.pathname);
-    return current ? current.name : 'Management Portal';
+    return current ? current.name : 'Administration';
   };
 
   return (
-    <div className="flex h-screen bg-slate-50 overflow-hidden font-sans">
+    <div className="flex h-screen bg-[#F7F7F7] text-[#202020] overflow-hidden font-sans">
       {/* Mobile Backdrop Overlay */}
       {isMobileMenuOpen && (
         <div
-          className="fixed inset-0 bg-slate-950/75 backdrop-blur-sm z-40 lg:hidden transition-opacity duration-300"
+          className="fixed inset-0 bg-[#202020]/30 backdrop-blur-[2px] z-40 lg:hidden"
           onClick={() => setIsMobileMenuOpen(false)}
           aria-hidden="true"
         />
       )}
 
-      {/* Sidebar (Desktop Permanent + Mobile Slide-Over Drawer) */}
+      {/* Swiss Sidebar */}
       <aside
-        className={`fixed inset-y-0 left-0 z-50 w-72 max-w-[85vw] bg-slate-950 text-white flex flex-col shadow-2xl border-r border-white/10 transition-transform duration-300 ease-in-out lg:static lg:w-64 lg:translate-x-0 ${
-          isMobileMenuOpen ? 'translate-x-0' : '-translate-x-full'
+        className={`fixed inset-y-0 left-0 z-50 w-72 max-w-[85vw] bg-white text-[#202020] flex flex-col border-r border-[#D9D9D9] transition-transform duration-200 ease-out lg:static lg:w-64 lg:translate-x-0 ${
+          isMobileMenuOpen ? 'translate-x-0 shadow-xl' : '-translate-x-full'
         }`}
       >
         {/* Sidebar Header */}
-        <div className="h-16 lg:h-20 flex items-center justify-between px-5 lg:px-6 border-b border-white/10 shrink-0">
+        <div className="h-16 flex items-center justify-between px-5 border-b border-[#D9D9D9] shrink-0">
           <Link
             to="/"
             onClick={() => setIsMobileMenuOpen(false)}
             className="flex items-center gap-2.5 group"
           >
-            <div className="w-8 h-8 rounded-xl bg-amber-400 text-slate-950 flex items-center justify-center font-extrabold shadow-sm">
+            <div className="w-8 h-8 rounded-md bg-[#151B4B] text-white flex items-center justify-center font-bold text-sm tracking-tight">
               M
             </div>
             <div>
-              <span className="font-extrabold text-sm text-white block leading-tight tracking-tight">
+              <span className="font-semibold text-sm text-[#202020] block leading-tight tracking-tight group-hover:text-[#151B4B] transition-colors">
                 MMPS ERP
               </span>
-              <span className="text-[10px] text-amber-400 uppercase tracking-widest font-bold">
+              <span className="text-[10px] text-[#737373] uppercase tracking-[0.12em] font-medium">
                 {user?.role || 'Management'}
               </span>
             </div>
           </Link>
 
-          {/* Close Button on Mobile Drawer */}
           <button
             onClick={() => setIsMobileMenuOpen(false)}
-            className="lg:hidden p-1.5 rounded-lg text-slate-400 hover:text-white bg-white/5 border border-white/10 cursor-pointer"
+            className="lg:hidden p-1.5 rounded-md text-[#737373] hover:text-[#202020] hover:bg-[#F7F7F7] border border-[#D9D9D9] cursor-pointer"
             aria-label="Close navigation"
           >
-            <X size={18} />
+            <X size={17} />
           </button>
         </div>
 
@@ -124,10 +123,10 @@ const DashboardLayout = () => {
         <div className="flex-1 overflow-y-auto py-5 px-3 space-y-6 overscroll-contain">
           {/* Section 1: Core ERP Engines */}
           <div>
-            <span className="text-[10px] font-extrabold uppercase tracking-widest text-slate-500 px-3 block mb-2">
-              ERP Engines
+            <span className="text-[10px] font-semibold uppercase tracking-[0.1em] text-[#737373] px-3 block mb-2">
+              Enterprise Modules
             </span>
-            <nav className="space-y-1">
+            <nav className="space-y-0.5">
               {erpNavLinks.map((link) => {
                 const active = isActive(link.path);
                 return (
@@ -135,17 +134,17 @@ const DashboardLayout = () => {
                     key={link.name}
                     to={link.path}
                     onClick={() => setIsMobileMenuOpen(false)}
-                    className={`flex items-center justify-between px-3.5 py-2.5 rounded-xl font-bold text-xs transition-all ${
+                    className={`flex items-center justify-between px-3 py-2 rounded-md text-[13px] transition-colors ${
                       active
-                        ? 'bg-amber-400 text-slate-950 shadow-md shadow-amber-500/20'
-                        : 'text-slate-400 hover:text-white hover:bg-white/5'
+                        ? 'bg-[#EEF0F8] text-[#151B4B] font-semibold'
+                        : 'text-[#737373] hover:text-[#202020] hover:bg-[#F7F7F7] font-medium'
                     }`}
                   >
-                    <div className="flex items-center gap-3">
+                    <div className="flex items-center gap-2.5">
                       {link.icon}
                       <span>{link.name}</span>
                     </div>
-                    {active && <ChevronRight size={14} className="opacity-70" />}
+                    {active && <ChevronRight size={14} className="text-[#151B4B]" />}
                   </Link>
                 );
               })}
@@ -154,10 +153,10 @@ const DashboardLayout = () => {
 
           {/* Section 2: Website & Portal Operations */}
           <div>
-            <span className="text-[10px] font-extrabold uppercase tracking-widest text-slate-500 px-3 block mb-2">
-              Web CMS & Helpdesk
+            <span className="text-[10px] font-semibold uppercase tracking-[0.1em] text-[#737373] px-3 block mb-2">
+              CMS &amp; Communications
             </span>
-            <nav className="space-y-1">
+            <nav className="space-y-0.5">
               {portalNavLinks.map((link) => {
                 const active = isActive(link.path);
                 return (
@@ -165,17 +164,17 @@ const DashboardLayout = () => {
                     key={link.name}
                     to={link.path}
                     onClick={() => setIsMobileMenuOpen(false)}
-                    className={`flex items-center justify-between px-3.5 py-2.5 rounded-xl font-bold text-xs transition-all ${
+                    className={`flex items-center justify-between px-3 py-2 rounded-md text-[13px] transition-colors ${
                       active
-                        ? 'bg-amber-400 text-slate-950 shadow-md shadow-amber-500/20'
-                        : 'text-slate-400 hover:text-white hover:bg-white/5'
+                        ? 'bg-[#EEF0F8] text-[#151B4B] font-semibold'
+                        : 'text-[#737373] hover:text-[#202020] hover:bg-[#F7F7F7] font-medium'
                     }`}
                   >
-                    <div className="flex items-center gap-3">
+                    <div className="flex items-center gap-2.5">
                       {link.icon}
                       <span>{link.name}</span>
                     </div>
-                    {active && <ChevronRight size={14} className="opacity-70" />}
+                    {active && <ChevronRight size={14} className="text-[#151B4B]" />}
                   </Link>
                 );
               })}
@@ -184,77 +183,78 @@ const DashboardLayout = () => {
         </div>
 
         {/* Sidebar Footer */}
-        <div className="p-4 border-t border-white/10 shrink-0 bg-slate-900/40">
-          <div className="flex items-center gap-3 mb-3 px-1">
-            <div className="w-9 h-9 rounded-xl bg-amber-400 text-slate-950 font-black text-sm flex items-center justify-center shrink-0">
+        <div className="p-4 border-t border-[#D9D9D9] shrink-0 bg-[#F7F7F7]">
+          <div className="flex items-center gap-2.5 mb-3">
+            <div className="w-8 h-8 rounded-md bg-[#202020] text-white font-semibold text-xs flex items-center justify-center shrink-0">
               {user?.managementId?.charAt(0).toUpperCase() || 'M'}
             </div>
             <div className="overflow-hidden text-xs flex-1">
-              <p className="font-bold text-white truncate">{user?.managementId || 'Admin User'}</p>
-              <p className="text-[10px] text-emerald-400 font-semibold flex items-center gap-1">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Online
+              <p className="font-semibold text-[#202020] truncate">{user?.managementId || 'Admin User'}</p>
+              <p className="text-[11px] text-[#737373] flex items-center gap-1.5">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-600"></span> Active Session
               </p>
             </div>
           </div>
           <div className="flex flex-col gap-1.5 w-full">
             <button
               onClick={onLogout}
-              className="flex items-center justify-center gap-2 w-full py-2 bg-white/5 hover:bg-rose-500/20 hover:text-rose-400 text-slate-300 rounded-xl transition-all font-bold text-xs border border-white/10 cursor-pointer"
+              className="swiss-btn-secondary flex items-center justify-center gap-2 w-full py-2 text-xs cursor-pointer"
             >
-              <LogOut size={14} /> Logout
+              <LogOut size={14} strokeWidth={1.75} /> Sign Out
             </button>
             <button
               onClick={onLogoutAll}
-              className="flex items-center justify-center gap-1.5 w-full py-1.5 bg-rose-500/15 hover:bg-rose-500/30 text-rose-300 rounded-xl transition-all font-bold text-[11px] border border-rose-500/30 cursor-pointer"
+              className="flex items-center justify-center gap-1.5 w-full py-1.5 bg-white hover:bg-red-50 text-red-700 rounded-md transition-colors font-medium text-[11px] border border-[#D9D9D9] hover:border-red-200 cursor-pointer"
               title="Immediately revoke all active sessions across all devices for teachers and admin"
             >
-              <ShieldAlert size={13} /> Logout All Devices
+              <ShieldAlert size={13} strokeWidth={1.75} /> Revoke All Sessions
             </button>
           </div>
         </div>
       </aside>
 
       {/* Main Content Viewport */}
-      <main className="flex-1 flex flex-col h-screen overflow-hidden bg-slate-50 min-w-0">
-        {/* Mobile Top Navigation Bar (Header) */}
-        <header className="lg:hidden bg-slate-950 text-white border-b border-white/10 px-4 py-3 flex items-center justify-between sticky top-0 z-30 shrink-0 shadow-md">
+      <main className="flex-1 flex flex-col h-screen overflow-hidden bg-[#F7F7F7] text-[#202020] min-w-0">
+        {/* Desktop & Mobile Top Utility Bar */}
+        <header className="bg-white border-b border-[#D9D9D9] px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between sticky top-0 z-30 shrink-0">
           <div className="flex items-center gap-3">
             <button
               onClick={() => setIsMobileMenuOpen((prev) => !prev)}
-              className="p-2 -ml-1 text-slate-300 hover:text-white rounded-xl bg-white/5 border border-white/10 active:scale-95 transition-all cursor-pointer"
+              className="lg:hidden p-2 -ml-1 text-[#202020] rounded-md bg-[#F7F7F7] border border-[#D9D9D9] cursor-pointer"
               aria-label="Toggle navigation drawer"
             >
-              {isMobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
+              {isMobileMenuOpen ? <X size={18} /> : <Menu size={18} />}
             </button>
-            <div className="flex items-center gap-2">
-              <div className="w-7 h-7 rounded-lg bg-amber-400 text-slate-950 flex items-center justify-center font-black text-xs shadow-sm">
-                M
-              </div>
-              <div>
-                <span className="font-extrabold text-xs text-white block leading-tight tracking-tight">
-                  {getPageTitle()}
-                </span>
-                <span className="text-[9px] text-amber-400 uppercase tracking-widest font-bold block">
-                  {user?.role || 'Management'}
-                </span>
-              </div>
+            <div>
+              <span className="font-semibold text-sm sm:text-base text-[#202020] block leading-tight tracking-tight">
+                {getPageTitle()}
+              </span>
+              <span className="text-[11px] text-[#737373] hidden sm:block">
+                Master Mind School — Enterprise Administration
+              </span>
             </div>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2.5">
+            <Link
+              to="/"
+              className="hidden sm:inline-flex swiss-btn-secondary px-3 py-1.5 text-xs"
+            >
+              Public Site
+            </Link>
             <button
               onClick={onLogout}
-              className="flex items-center gap-1 px-2.5 py-1.5 text-xs text-rose-300 hover:text-rose-200 bg-rose-500/15 hover:bg-rose-500/25 rounded-lg border border-rose-500/30 transition-all cursor-pointer font-bold"
+              className="lg:hidden flex items-center gap-1 px-2.5 py-1.5 text-xs text-red-700 bg-red-50 rounded-md border border-red-200 cursor-pointer font-medium"
               title="Logout"
             >
               <LogOut size={13} />
-              <span className="hidden xs:inline">Exit</span>
+              <span>Exit</span>
             </button>
           </div>
         </header>
 
         {/* Dynamic Outlet Container */}
-        <div className="flex-1 overflow-y-auto overflow-x-hidden p-3.5 sm:p-6 lg:p-8 overscroll-contain">
+        <div className="flex-1 overflow-y-auto overflow-x-hidden p-4 sm:p-6 lg:p-8 overscroll-contain">
           <div className="max-w-7xl mx-auto">
             <Outlet />
           </div>

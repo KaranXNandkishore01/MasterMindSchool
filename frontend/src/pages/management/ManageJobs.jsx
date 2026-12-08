@@ -150,25 +150,20 @@ const ManageJobs = () => {
       )}
 
       {/* Top Header */}
-      <div className="bg-gradient-to-r from-slate-900 via-blue-950 to-slate-900 text-white rounded-2xl sm:rounded-3xl p-5 sm:p-8 border border-white/10 shadow-lg relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-80 h-80 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
-        <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4">
-          <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-emerald-300 text-[11px] sm:text-xs font-bold uppercase tracking-wider mb-2">
-              <Sparkles size={13} /> Recruitment & Faculty Manager
-            </div>
-            <h1 className="text-xl sm:text-2xl md:text-3xl font-extrabold tracking-tight">
-              Manage Job Opportunities & Vacancies
-            </h1>
-            <p className="text-slate-300 text-xs sm:text-sm mt-1 max-w-2xl leading-relaxed">
-              Active openings published here appear live immediately on the public Careers portal.
-            </p>
-          </div>
-        </div>
+      <div className="swiss-card p-6 sm:p-8">
+        <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#151B4B] block mb-1.5">
+          Recruitment &amp; Faculty Manager
+        </span>
+        <h1 className="text-2xl sm:text-3xl font-bold tracking-[-0.025em] text-[#202020]">
+          Manage Job Opportunities &amp; Vacancies
+        </h1>
+        <p className="text-[#737373] text-xs sm:text-sm mt-1 max-w-2xl leading-relaxed">
+          Active openings published here appear live immediately on the public Careers page.
+        </p>
       </div>
 
       {/* Post Job Form */}
-      <div className="bg-white p-4.5 sm:p-6 lg:p-8 rounded-2xl sm:rounded-3xl border border-slate-200/80 shadow-sm">
+      <div className="swiss-card p-5 sm:p-8">
         <h2 className="text-base sm:text-lg font-extrabold text-slate-900 mb-4 flex items-center gap-2">
           <span className="w-8 h-8 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
             <Briefcase size={18} />
@@ -199,22 +194,20 @@ const ManageJobs = () => {
                 <button
                   type="button"
                   onClick={() => setFormData({ ...formData, jobType: 'Full-Time' })}
-                  className={`py-2.5 px-3 rounded-xl text-xs font-extrabold border transition-all cursor-pointer text-center ${
-                    formData.jobType === 'Full-Time'
-                      ? 'bg-amber-400 text-slate-950 border-amber-400 shadow-sm'
-                      : 'bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100'
-                  }`}
+                  className={`py-2.5 px-3 rounded-md text-xs font-semibold border transition-colors cursor-pointer text-center ${formData.jobType === 'Full-Time'
+                    ? 'bg-[#151B4B] text-white border-[#151B4B]'
+                    : 'bg-white text-[#404040] border-[#D9D9D9] hover:bg-[#F7F7F7]'
+                    }`}
                 >
                   Full-Time
                 </button>
                 <button
                   type="button"
                   onClick={() => setFormData({ ...formData, jobType: 'Part-Time' })}
-                  className={`py-2.5 px-3 rounded-xl text-xs font-extrabold border transition-all cursor-pointer text-center ${
-                    formData.jobType === 'Part-Time'
-                      ? 'bg-emerald-500 text-white border-emerald-500 shadow-sm'
-                      : 'bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100'
-                  }`}
+                  className={`py-2.5 px-3 rounded-md text-xs font-semibold border transition-colors cursor-pointer text-center ${formData.jobType === 'Part-Time'
+                    ? 'bg-[#151B4B] text-white border-[#151B4B]'
+                    : 'bg-white text-[#404040] border-[#D9D9D9] hover:bg-[#F7F7F7]'
+                    }`}
                 >
                   Part-Time
                 </button>
@@ -267,9 +260,9 @@ const ManageJobs = () => {
             <button
               type="submit"
               disabled={publishing}
-              className="w-full sm:w-auto justify-center bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 text-white font-extrabold px-6 py-3 rounded-xl text-xs uppercase tracking-wider shadow-md shadow-emerald-500/20 flex items-center gap-2 cursor-pointer disabled:opacity-50"
+              className="w-full sm:w-auto swiss-btn-primary px-5 py-2.5 text-xs uppercase tracking-wider"
             >
-              <Plus size={16} /> {publishing ? 'Publishing...' : 'Publish Opening Live'}
+              <Plus size={15} /> {publishing ? 'Publishing...' : 'Publish Opening Live'}
             </button>
           </div>
         </form>
@@ -290,11 +283,10 @@ const ManageJobs = () => {
               <div className="flex-1">
                 <div className="flex items-center gap-2 mb-2">
                   <span className={`w-2 h-2 rounded-full ${job.jobType === 'Part-Time' ? 'bg-emerald-500' : 'bg-amber-500'}`}></span>
-                  <span className={`text-[11px] font-extrabold px-2.5 py-0.5 rounded-full uppercase tracking-wider border ${
-                    job.jobType === 'Part-Time'
-                      ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
-                      : 'bg-amber-50 text-amber-800 border-amber-200'
-                  }`}>
+                  <span className={`text-[11px] font-extrabold px-2.5 py-0.5 rounded-full uppercase tracking-wider border ${job.jobType === 'Part-Time'
+                    ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
+                    : 'bg-amber-50 text-amber-800 border-amber-200'
+                    }`}>
                     {job.jobType || 'Full-Time'}
                   </span>
                 </div>

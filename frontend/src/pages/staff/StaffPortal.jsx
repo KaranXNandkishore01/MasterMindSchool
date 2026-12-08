@@ -442,34 +442,30 @@ const StaffPortal = () => {
   // ==========================================
   if (!staffUser) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-slate-950 via-blue-950 to-slate-900 flex flex-col justify-center py-10 px-4 sm:px-6 lg:px-8 text-white relative overflow-hidden font-sans">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-amber-400/10 rounded-full blur-3xl pointer-events-none"></div>
-        <div className="absolute bottom-0 left-0 w-80 h-80 bg-blue-600/10 rounded-full blur-3xl pointer-events-none"></div>
-
-        <div className="sm:mx-auto sm:w-full sm:max-w-md relative z-10 text-center">
-          <img src={sitelogo} alt="MMPS Logo" className="h-16 w-auto mx-auto mb-3 object-contain" />
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 text-amber-300 text-[11px] font-bold uppercase tracking-wider mb-2 border border-white/10">
+      <div className="min-h-screen bg-[#F7F7F7] text-[#202020] flex flex-col justify-center py-10 px-4 sm:px-6 lg:px-8 font-sans">
+        <div className="sm:mx-auto sm:w-full sm:max-w-md text-center">
+          <img src={sitelogo} alt="MMPS Logo" className="h-14 w-auto mx-auto mb-3 object-contain" />
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded bg-[#EEF0F8] text-[#151B4B] text-[10px] font-semibold uppercase tracking-[0.12em] mb-2 border border-[#151B4B]/20">
             <ShieldCheck size={13} /> Staff Self-Service Portal
-          </div>
-          <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
+          </span>
+          <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#202020]">
             Employee Login
           </h2>
-          <p className="text-slate-300 text-xs mt-1.5 max-w-sm mx-auto">
-            Mark live selfie attendance, inspect personal attendance logs, and access the school staff help desk.
+          <p className="text-[#737373] text-xs mt-1.5 max-w-sm mx-auto">
+            Mark live selfie attendance, view personal attendance logs, and submit help desk tickets.
           </p>
         </div>
 
-        <div className="mt-8 sm:mx-auto sm:w-full sm:max-w-md relative z-10">
-          <div className="bg-white text-slate-900 py-8 px-6 sm:px-10 shadow-2xl rounded-3xl border border-slate-100">
+        <div className="mt-6 sm:mx-auto sm:w-full sm:max-w-md">
+          <div className="bg-white py-8 px-6 sm:px-8 rounded-lg border border-[#D9D9D9] shadow-sm">
             <form onSubmit={handleLogin} className="space-y-4" autoComplete="off">
-              {/* User ID = Registered Phone Number */}
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">
+                <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#737373] mb-1.5">
                   User ID (Registered Mobile Number) *
                 </label>
                 <div className="relative">
-                  <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
-                    <Phone size={16} />
+                  <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#737373]">
+                    <Phone size={15} />
                   </div>
                   <input
                     type="tel"
@@ -478,22 +474,21 @@ const StaffPortal = () => {
                     value={loginPhone}
                     onChange={(e) => setLoginPhone(e.target.value)}
                     placeholder="e.g. 9826012345"
-                    className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 text-sm font-semibold text-slate-900 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-blue-600 outline-none transition-all"
+                    className="swiss-input w-full pl-10 pr-4 py-2.5 text-sm tabular-nums"
                   />
                 </div>
-                <span className="text-[11px] text-slate-400 mt-1 block">
+                <span className="text-[11px] text-[#737373] mt-1 block">
                   Your 10-digit mobile number registered with school HR.
                 </span>
               </div>
 
-              {/* Password = Employee@mmps<last4OfAadhaar> */}
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">
+                <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#737373] mb-1.5">
                   Password *
                 </label>
                 <div className="relative">
-                  <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
-                    <Lock size={16} />
+                  <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#737373]">
+                    <Lock size={15} />
                   </div>
                   <input
                     type={showPassword ? 'text' : 'password'}
@@ -501,27 +496,27 @@ const StaffPortal = () => {
                     value={loginPassword}
                     onChange={(e) => setLoginPassword(e.target.value)}
                     placeholder="e.g. Employee@mmps4321"
-                    className="w-full pl-10 pr-10 py-2.5 rounded-xl border border-slate-200 text-sm font-semibold text-slate-900 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-blue-600 outline-none transition-all"
+                    className="swiss-input w-full pl-10 pr-10 py-2.5 text-sm"
                   />
                   <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
-                    className="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 hover:text-slate-600 cursor-pointer"
+                    className="absolute inset-y-0 right-0 pr-3.5 flex items-center text-[#737373] hover:text-[#202020] cursor-pointer"
                   >
-                    {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
+                    {showPassword ? <EyeOff size={15} /> : <Eye size={15} />}
                   </button>
                 </div>
-                <div className="mt-1.5 p-2 bg-amber-50 rounded-lg border border-amber-200/80 text-[11px] text-amber-900 flex items-start gap-1.5">
-                  <span className="font-bold shrink-0">Format:</span>
+                <div className="mt-1.5 p-2.5 bg-[#F7F7F7] rounded-md border border-[#D9D9D9] text-[11px] text-[#737373] flex items-start gap-1.5">
+                  <span className="font-semibold text-[#202020] shrink-0">Format:</span>
                   <span>
-                    <code className="bg-amber-100 px-1 py-0.5 rounded font-mono font-bold text-amber-950">Employee@mmps&lt;last4&gt;</code> (where &lt;last4&gt; is the last 4 digits of your Aadhaar card, e.g. <span className="font-bold">Employee@mmps4321</span>).
+                    <code className="bg-white border border-[#D9D9D9] px-1 py-0.5 rounded font-mono font-semibold text-[#202020]">Employee@mmps&lt;last4&gt;</code> (last 4 digits of your Aadhaar card).
                   </span>
                 </div>
               </div>
 
               {loginError && (
-                <div className="p-3 bg-rose-50 border border-rose-200 text-rose-700 rounded-xl text-xs font-semibold flex items-start gap-2">
-                  <AlertTriangle size={16} className="text-rose-600 shrink-0 mt-0.5" />
+                <div className="p-3 bg-red-50 border border-red-200 text-red-700 rounded-md text-xs font-medium flex items-start gap-2">
+                  <AlertTriangle size={15} className="text-red-600 shrink-0 mt-0.5" />
                   <div>{loginError}</div>
                 </div>
               )}
@@ -529,10 +524,10 @@ const StaffPortal = () => {
               <button
                 type="submit"
                 disabled={isLoggingIn}
-                className="w-full py-3 bg-gradient-to-r from-blue-900 via-indigo-900 to-slate-950 hover:from-blue-800 text-white font-extrabold rounded-xl text-xs uppercase tracking-wider shadow-lg shadow-blue-950/20 cursor-pointer transition-all flex items-center justify-center gap-2"
+                className="w-full py-2.5 swiss-btn-primary text-xs uppercase tracking-wider cursor-pointer flex items-center justify-center gap-2"
               >
                 {isLoggingIn ? (
-                  <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
+                  <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
                 ) : (
                   <>
                     <LogIn size={15} />
@@ -542,19 +537,15 @@ const StaffPortal = () => {
               </button>
             </form>
 
-            {/* Security Notice */}
-            <div className="mt-5 pt-4 border-t border-slate-100 text-center text-xs text-slate-500">
-              <span className="flex items-center justify-center gap-1.5 text-slate-600 font-semibold">
-                <Lock size={12} className="text-slate-400" /> Secure Personnel Authentication
+            <div className="mt-5 pt-4 border-t border-[#D9D9D9] text-center text-xs text-[#737373]">
+              <span className="flex items-center justify-center gap-1.5 text-[#202020] font-medium">
+                <Lock size={12} className="text-[#151B4B]" /> Secure Personnel Authentication
               </span>
-              <p className="text-[11px] text-slate-400 mt-1">
-                Password format: <code className="font-mono text-slate-600 bg-slate-100 px-1 py-0.5 rounded">Employee@mmpsXXXX</code> (last 4 digits of Aadhaar)
-              </p>
             </div>
           </div>
 
-          <div className="text-center mt-6 text-xs text-slate-400">
-            <Link to="/" className="hover:text-white transition-colors">
+          <div className="text-center mt-5 text-xs">
+            <Link to="/" className="text-[#151B4B] hover:underline font-medium">
               ← Return to MMPS Home
             </Link>
           </div>
@@ -567,35 +558,35 @@ const StaffPortal = () => {
   // RENDER: AUTHENTICATED STAFF DASHBOARD
   // ==========================================
   return (
-    <div className="min-h-screen bg-slate-50 font-sans text-slate-800 pb-16">
+    <div className="min-h-screen bg-[#F7F7F7] font-sans text-[#202020] pb-16">
       {/* Top Header */}
-      <header className="bg-slate-950 text-white border-b border-white/10 sticky top-0 z-30 shadow-md">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between">
+      <header className="bg-white text-[#202020] border-b border-[#D9D9D9] sticky top-0 z-30">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
           <div className="flex items-center gap-3">
             <img src={sitelogo} alt="MMPS" className="h-9 w-auto object-contain" />
             <div>
               <div className="flex items-center gap-2">
-                <h1 className="font-black text-sm sm:text-base leading-tight">Master Mind Public School</h1>
-                <span className="hidden sm:inline-block bg-amber-400 text-slate-950 text-[10px] font-extrabold px-2 py-0.5 rounded-full uppercase">
+                <h1 className="font-bold text-sm sm:text-base leading-tight text-[#202020]">Master Mind School</h1>
+                <span className="hidden sm:inline-block bg-[#EEF0F8] text-[#151B4B] border border-[#151B4B]/20 text-[10px] font-semibold px-2 py-0.5 rounded uppercase">
                   Staff Self-Service
                 </span>
               </div>
-              <p className="text-[11px] text-slate-400">Pipariya Campus • Employee Portal</p>
+              <p className="text-[11px] text-[#737373]">Pipariya Campus • Employee Portal</p>
             </div>
           </div>
 
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-3">
             <div className="text-right hidden sm:block">
-              <span className="text-xs font-bold text-white block leading-tight">{staffUser.fullName}</span>
-              <span className="text-[10px] text-amber-300 font-mono">User ID: {staffUser.phone}</span>
+              <span className="text-xs font-semibold text-[#202020] block leading-tight">{staffUser.fullName}</span>
+              <span className="text-[10px] text-[#737373] font-mono tabular-nums">ID: {staffUser.phone}</span>
             </div>
             <button
               onClick={handleLogout}
-              className="p-2 bg-white/10 hover:bg-white/20 text-slate-300 hover:text-white rounded-xl text-xs flex items-center gap-1.5 transition-colors cursor-pointer"
+              className="swiss-btn-secondary px-3 py-1.5 text-xs flex items-center gap-1.5 cursor-pointer"
               title="Sign Out of Staff Portal"
             >
-              <LogOut size={15} />
-              <span className="hidden sm:inline font-bold">Logout</span>
+              <LogOut size={14} />
+              <span className="hidden sm:inline">Logout</span>
             </button>
           </div>
         </div>
@@ -604,79 +595,77 @@ const StaffPortal = () => {
       {/* Main Container */}
       <main className="max-w-5xl mx-auto px-4 sm:px-6 pt-6 space-y-6">
         {/* Read-Only Status & Profile Summary Banner */}
-        <div className="bg-gradient-to-r from-slate-900 via-blue-950 to-slate-900 text-white rounded-2xl sm:rounded-3xl p-5 sm:p-6 border border-white/10 shadow-lg relative overflow-hidden">
-          <div className="absolute top-0 right-0 w-64 h-64 bg-amber-400/10 rounded-full blur-3xl pointer-events-none"></div>
-          <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div className="swiss-card p-5 sm:p-6">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div className="flex items-center gap-3.5">
-              <div className="w-14 h-14 rounded-2xl bg-amber-400 text-slate-950 font-black text-xl flex items-center justify-center shadow-md shrink-0">
+              <div className="w-12 h-12 rounded-lg bg-[#151B4B] text-white font-bold text-lg flex items-center justify-center shrink-0">
                 {staffUser.fullName?.[0]}
               </div>
               <div>
-                <div className="flex items-center gap-2">
-                  <h2 className="text-lg sm:text-xl font-black text-white">{staffUser.fullName}</h2>
-                  <span className="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-blue-500/20 text-blue-300 border border-blue-400/30">
+                <div className="flex items-center gap-2 flex-wrap">
+                  <h2 className="text-lg sm:text-xl font-bold text-[#202020]">{staffUser.fullName}</h2>
+                  <span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-[#EEF0F8] text-[#151B4B] border border-[#151B4B]/20">
                     {staffUser.employmentType || 'Full-Time'}
                   </span>
                 </div>
-                <p className="text-xs text-slate-300 mt-0.5 font-semibold">
+                <p className="text-xs text-[#737373] mt-0.5 font-medium">
                   {staffUser.role} • {staffUser.department || 'School Staff'} ({staffUser.employeeId})
                 </p>
-                <div className="flex flex-wrap items-center gap-3 mt-1.5 text-[11px] text-slate-400">
-                  <span>User ID (Mobile): <strong className="text-white font-mono">{staffUser.phone}</strong></span>
+                <div className="flex flex-wrap items-center gap-3 mt-1 text-[11px] text-[#737373] tabular-nums">
+                  <span>Mobile: <strong className="text-[#202020] font-mono">{staffUser.phone}</strong></span>
                   <span>•</span>
-                  <span>Aadhaar: <strong className="text-white font-mono">{staffUser.aadhaarMasked || `XXXX-XXXX-${staffUser.aadhaarLast4}`}</strong></span>
+                  <span>Aadhaar: <strong className="text-[#202020] font-mono">{staffUser.aadhaarMasked || `XXXX-XXXX-${staffUser.aadhaarLast4}`}</strong></span>
                 </div>
               </div>
             </div>
 
-            {/* Read-Only Notice Badge */}
-            <div className="bg-white/10 border border-white/15 px-3.5 py-2 rounded-xl text-[11px] text-amber-200 flex items-center gap-2">
-              <ShieldCheck size={16} className="text-amber-400 shrink-0" />
-              <span>Read-Only Employee Access (Modifications managed by School HR)</span>
+            <div className="bg-[#F7F7F7] border border-[#D9D9D9] px-3.5 py-2 rounded-md text-[11px] text-[#737373] flex items-center gap-2">
+              <ShieldCheck size={15} className="text-[#151B4B] shrink-0" />
+              <span>Read-Only Access (HR Managed)</span>
             </div>
           </div>
 
           {/* Navigation Tabs */}
-          <div className="flex items-center gap-2 mt-6 pt-4 border-t border-white/10 overflow-x-auto pb-1 sm:pb-0">
+          <div className="flex items-center gap-2 mt-5 pt-4 border-t border-[#D9D9D9] overflow-x-auto pb-1 sm:pb-0">
             <button
               onClick={() => { setActiveTab('punch'); stopCamera(); }}
-              className={`flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-xl text-xs font-extrabold uppercase tracking-wider transition-all cursor-pointer whitespace-nowrap ${
+              className={`flex items-center gap-2 px-3.5 py-2 rounded-md text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap border ${
                 activeTab === 'punch'
-                  ? 'bg-amber-400 text-slate-950 shadow-md shadow-amber-500/20'
-                  : 'text-slate-300 hover:text-white hover:bg-white/5 border border-white/10'
+                  ? 'bg-[#151B4B] text-white border-[#151B4B]'
+                  : 'bg-white text-[#737373] hover:text-[#202020] border-[#D9D9D9]'
               }`}
             >
               <Camera size={14} /> Mark Attendance
             </button>
             <button
               onClick={() => { setActiveTab('history'); stopCamera(); }}
-              className={`flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-xl text-xs font-extrabold uppercase tracking-wider transition-all cursor-pointer whitespace-nowrap ${
+              className={`flex items-center gap-2 px-3.5 py-2 rounded-md text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap border ${
                 activeTab === 'history'
-                  ? 'bg-amber-400 text-slate-950 shadow-md shadow-amber-500/20'
-                  : 'text-slate-300 hover:text-white hover:bg-white/5 border border-white/10'
+                  ? 'bg-[#151B4B] text-white border-[#151B4B]'
+                  : 'bg-white text-[#737373] hover:text-[#202020] border-[#D9D9D9]'
               }`}
             >
-              <Calendar size={14} /> My Attendance Register
+              <Calendar size={14} /> Attendance Register
             </button>
             <button
               onClick={() => { setActiveTab('profile'); stopCamera(); }}
-              className={`flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-xl text-xs font-extrabold uppercase tracking-wider transition-all cursor-pointer whitespace-nowrap ${
+              className={`flex items-center gap-2 px-3.5 py-2 rounded-md text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap border ${
                 activeTab === 'profile'
-                  ? 'bg-amber-400 text-slate-950 shadow-md shadow-amber-500/20'
-                  : 'text-slate-300 hover:text-white hover:bg-white/5 border border-white/10'
+                  ? 'bg-[#151B4B] text-white border-[#151B4B]'
+                  : 'bg-white text-[#737373] hover:text-[#202020] border-[#D9D9D9]'
               }`}
             >
-              <User size={14} /> User ID & Profile
+              <User size={14} /> Profile &amp; ID
             </button>
             <button
               onClick={() => { setActiveTab('helpdesk'); stopCamera(); }}
-              className={`flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-xl text-xs font-extrabold uppercase tracking-wider transition-all cursor-pointer whitespace-nowrap ${
+              className={`flex items-center gap-2 px-3.5 py-2 rounded-md text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap border ${
                 activeTab === 'helpdesk'
-                  ? 'bg-amber-400 text-slate-950 shadow-md shadow-amber-500/20'
-                  : 'text-slate-300 hover:text-white hover:bg-white/5 border border-white/10'
+                  ? 'bg-[#151B4B] text-white border-[#151B4B]'
+                  : 'bg-white text-[#737373] hover:text-[#202020] border-[#D9D9D9]'
               }`}
             >
-              <HelpCircle size={14} /> Help Desk & Support
+              <HelpCircle size={14} /> Help Desk
             </button>
           </div>
         </div>
@@ -791,7 +780,7 @@ const StaffPortal = () => {
               </div>
 
               {/* Camera Preview / Video Feed */}
-              <div className="relative aspect-square max-w-xs mx-auto rounded-3xl overflow-hidden bg-slate-950 border-4 border-slate-200 shadow-inner flex items-center justify-center">
+              <div className="relative aspect-square max-w-xs mx-auto rounded-lg overflow-hidden bg-[#F7F7F7] border border-[#D9D9D9] flex items-center justify-center">
                 {isCameraActive ? (
                   <video
                     ref={videoRef}
@@ -803,17 +792,17 @@ const StaffPortal = () => {
                 ) : selfiePhoto ? (
                   <img src={selfiePhoto} alt="Live Snapshot" className="w-full h-full object-cover" />
                 ) : (
-                  <div className="text-slate-400 p-6 space-y-2">
-                    <Camera size={44} className="mx-auto text-slate-600" />
-                    <p className="text-xs font-bold">Front Camera Idle</p>
-                    <p className="text-[11px] text-slate-500">Click below to activate selfie camera</p>
+                  <div className="text-[#737373] p-6 space-y-2">
+                    <Camera size={40} className="mx-auto text-[#737373]" />
+                    <p className="text-xs font-semibold text-[#202020]">Front Camera Idle</p>
+                    <p className="text-[11px] text-[#737373]">Click below to activate selfie camera</p>
                   </div>
                 )}
 
                 {/* Overlaid timestamp banner when photo is captured */}
                 {selfiePhoto && (
-                  <div className="absolute bottom-2 left-2 right-2 bg-black/75 backdrop-blur-sm p-2 rounded-xl text-[10px] text-left text-white font-mono">
-                    <div className="text-emerald-400 font-bold">Verified Snapshot Moment:</div>
+                  <div className="absolute bottom-2 left-2 right-2 bg-white/95 border border-[#D9D9D9] p-2 rounded-md text-[10px] text-left text-[#202020] font-mono tabular-nums">
+                    <div className="text-emerald-700 font-semibold">Verified Snapshot Moment:</div>
                     <div>{new Date(punchMoment).toLocaleTimeString('en-IN')} • {new Date(punchMoment).toLocaleDateString()}</div>
                   </div>
                 )}
@@ -834,7 +823,7 @@ const StaffPortal = () => {
                   <button
                     type="button"
                     onClick={startCamera}
-                    className="w-full py-3 bg-gradient-to-r from-blue-900 to-indigo-900 hover:from-blue-800 text-white font-extrabold rounded-xl text-xs uppercase tracking-wider shadow cursor-pointer transition-all flex items-center justify-center gap-2"
+                    className="w-full py-3 swiss-btn-primary text-xs uppercase tracking-wider cursor-pointer flex items-center justify-center gap-2"
                   >
                     <Camera size={16} /> Open Front Camera
                   </button>
@@ -863,10 +852,10 @@ const StaffPortal = () => {
                       type="button"
                       onClick={handlePunchAttendance}
                       disabled={isPunching}
-                      className="w-2/3 py-2.5 bg-gradient-to-r from-amber-400 to-yellow-500 hover:from-amber-300 disabled:opacity-50 text-slate-950 font-black rounded-xl text-xs uppercase tracking-wider shadow-md shadow-amber-500/20 cursor-pointer flex items-center justify-center gap-1.5"
+                      className="w-2/3 py-2.5 swiss-btn-primary disabled:opacity-50 text-xs uppercase tracking-wider cursor-pointer flex items-center justify-center gap-1.5"
                     >
                       {isPunching ? (
-                        <div className="w-4 h-4 border-2 border-slate-950 border-t-transparent rounded-full animate-spin"></div>
+                        <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
                       ) : (
                         <>
                           <Check size={16} /> Confirm {punchAction === 'check-in' ? 'Check-In' : 'Check-Out'}
@@ -1172,7 +1161,7 @@ const StaffPortal = () => {
                 <button
                   type="submit"
                   disabled={isSubmittingTicket}
-                  className="px-6 py-2.5 bg-gradient-to-r from-blue-900 to-indigo-900 hover:from-blue-800 text-white font-extrabold rounded-xl text-xs uppercase tracking-wider shadow cursor-pointer transition-all flex items-center gap-2"
+                  className="px-6 py-2.5 swiss-btn-primary text-xs uppercase tracking-wider cursor-pointer flex items-center gap-2"
                 >
                   {isSubmittingTicket ? (
                     <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></div>

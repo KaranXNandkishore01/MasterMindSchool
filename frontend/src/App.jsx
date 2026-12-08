@@ -24,14 +24,17 @@ import ManageImages from './pages/management/ManageImages';
 import ManageAnnouncements from './pages/management/ManageAnnouncements';
 import ManageJobs from './pages/management/ManageJobs';
 import ParentMessages from './pages/management/ParentMessages';
+import ManageSubmissions from './pages/management/ManageSubmissions';
 import StaffSelfieAttendance from './pages/staff/StaffSelfieAttendance';
 import StaffPortal from './pages/staff/StaffPortal';
 import TeacherDashboard from './pages/teacher/TeacherDashboard';
+import MasterXWidget from './components/masterx/MasterXWidget';
 
 function App() {
   return (
     <BrowserRouter>
       <ScrollToTop />
+      <MasterXWidget />
       <Routes>
         <Route path="/login" element={<Login />} />
         <Route path="/staff/portal" element={<StaffPortal />} />
@@ -66,6 +69,7 @@ function App() {
             <Route path="/management/images" element={<ManageImages />} />
             <Route path="/management/announcements" element={<ManageAnnouncements />} />
             <Route path="/management/jobs" element={<ManageJobs />} />
+            <Route path="/management/applications" element={<ManageSubmissions />} />
             <Route path="/management/messages" element={<ParentMessages />} />
           </Route>
         </Route>

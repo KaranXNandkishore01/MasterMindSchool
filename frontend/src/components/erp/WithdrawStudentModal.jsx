@@ -35,7 +35,7 @@ const WithdrawStudentModal = ({ student, isOpen, onClose, onConfirm }) => {
   const [removalType, setRemovalType] = useState('withdraw'); // 'withdraw' | 'permanent'
   const [withdrawalReason, setWithdrawalReason] = useState(WITHDRAWAL_REASONS[0]);
   const [customReason, setCustomReason] = useState('');
-  
+
   // TC Specific Fields
   const [tcSerialNo, setTcSerialNo] = useState(() => `TC/2026-27/${String(Math.floor(1000 + Math.random() * 9000))}`);
   const [tcIssueDate, setTcIssueDate] = useState(() => new Date().toISOString().split('T')[0]);
@@ -102,19 +102,19 @@ const WithdrawStudentModal = ({ student, isOpen, onClose, onConfirm }) => {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-950/80 backdrop-blur-sm animate-fade-in overflow-y-auto"
+      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-[#202020]/40 backdrop-blur-[2px] animate-fade-in overflow-y-auto"
       onClick={onClose}
     >
       <div
-        className="bg-white rounded-3xl max-w-xl w-full p-5 sm:p-8 shadow-2xl border border-slate-100 relative animate-scale-in max-h-[94vh] overflow-y-auto"
+        className="bg-white rounded-lg max-w-xl w-full p-5 sm:p-7 shadow-lg border border-[#D9D9D9] relative animate-scale-in max-h-[94vh] overflow-y-auto"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Close Button */}
         <button
           onClick={onClose}
-          className="absolute top-4 right-4 text-slate-400 hover:text-slate-700 p-2 rounded-full hover:bg-slate-100 cursor-pointer"
+          className="absolute top-3.5 right-3.5 text-[#737373] hover:text-[#202020] p-1.5 rounded-md hover:bg-[#F7F7F7] cursor-pointer"
         >
-          <X size={20} />
+          <X size={18} />
         </button>
 
         {/* Header */}
@@ -166,11 +166,10 @@ const WithdrawStudentModal = ({ student, isOpen, onClose, onConfirm }) => {
               <button
                 type="button"
                 onClick={() => setRemovalType('withdraw')}
-                className={`p-3 rounded-2xl text-left border transition-all cursor-pointer ${
-                  removalType === 'withdraw'
-                    ? 'bg-amber-50 border-amber-300 ring-2 ring-amber-400'
-                    : 'bg-white border-slate-200 hover:bg-slate-50'
-                }`}
+                className={`p-3 rounded-2xl text-left border transition-all cursor-pointer ${removalType === 'withdraw'
+                  ? 'bg-amber-50 border-amber-300 ring-2 ring-amber-400'
+                  : 'bg-white border-slate-200 hover:bg-slate-50'
+                  }`}
               >
                 <div className="flex items-center gap-1.5 mb-1">
                   <Award size={15} className="text-amber-800" />
@@ -184,11 +183,10 @@ const WithdrawStudentModal = ({ student, isOpen, onClose, onConfirm }) => {
               <button
                 type="button"
                 onClick={() => setRemovalType('permanent')}
-                className={`p-3 rounded-2xl text-left border transition-all cursor-pointer ${
-                  removalType === 'permanent'
-                    ? 'bg-rose-50 border-rose-300 ring-2 ring-rose-400'
-                    : 'bg-white border-slate-200 hover:bg-slate-50'
-                }`}
+                className={`p-3 rounded-2xl text-left border transition-all cursor-pointer ${removalType === 'permanent'
+                  ? 'bg-rose-50 border-rose-300 ring-2 ring-rose-400'
+                  : 'bg-white border-slate-200 hover:bg-slate-50'
+                  }`}
               >
                 <div className="flex items-center gap-1.5 mb-1">
                   <Trash2 size={15} className="text-rose-700" />
@@ -368,29 +366,28 @@ const WithdrawStudentModal = ({ student, isOpen, onClose, onConfirm }) => {
 
           {/* PERMANENT DELETION CAPTCHA PROTECTION */}
           {removalType === 'permanent' && (
-            <div className="bg-slate-900 text-white p-4 rounded-2xl space-y-3 animate-fade-in">
+            <div className="bg-red-50 border border-red-200 text-[#202020] p-4 rounded-lg space-y-3 animate-fade-in">
               <div className="flex items-center justify-between">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-rose-400 flex items-center gap-1.5">
+                <span className="text-[11px] font-semibold uppercase tracking-wider text-red-700 flex items-center gap-1.5">
                   <ShieldAlert size={14} /> Security Verification Code
                 </span>
                 <button
                   type="button"
                   onClick={handleRefreshCaptcha}
-                  className="inline-flex items-center gap-1 text-[11px] text-slate-300 hover:text-white cursor-pointer px-2 py-0.5 rounded bg-white/10"
+                  className="swiss-btn-secondary inline-flex items-center gap-1 text-[11px] px-2.5 py-1 cursor-pointer"
                 >
                   <RefreshCw size={12} /> New Code
                 </button>
               </div>
 
-              <div className="bg-gradient-to-r from-slate-800 via-rose-950 to-slate-800 border-2 border-dashed border-rose-400/50 rounded-xl py-2.5 px-4 flex items-center justify-center gap-3 select-none">
+              <div className="bg-white border border-dashed border-red-300 rounded-md py-2.5 px-4 flex items-center justify-center gap-3 select-none">
                 {captchaCode.split('').map((char, index) => (
                   <span
                     key={index}
-                    className="font-mono text-2xl font-black tracking-widest text-amber-300 transform"
+                    className="font-mono text-2xl font-bold tracking-widest text-red-700 transform"
                     style={{
                       display: 'inline-block',
                       transform: `rotate(${((index % 2 === 0 ? 1 : -1) * (index + 1) * 3)}deg)`,
-                      textShadow: '2px 2px 4px rgba(0,0,0,0.6)',
                     }}
                   >
                     {char}
@@ -399,7 +396,7 @@ const WithdrawStudentModal = ({ student, isOpen, onClose, onConfirm }) => {
               </div>
 
               <div>
-                <label htmlFor={captchaInputId} className="block text-[11px] font-bold text-slate-300 mb-1">
+                <label htmlFor={captchaInputId} className="block text-[11px] font-semibold text-[#202020] mb-1">
                   Type the 5-character Captcha code above to confirm permanent deletion:
                 </label>
                 <input
@@ -413,7 +410,7 @@ const WithdrawStudentModal = ({ student, isOpen, onClose, onConfirm }) => {
                     setCaptchaError('');
                   }}
                   placeholder="Enter code here..."
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-slate-800 text-white placeholder-slate-500 font-mono text-center tracking-widest text-lg font-black border border-slate-700 outline-none focus:border-rose-400 uppercase"
+                  className="swiss-input w-full px-3.5 py-2 font-mono text-center tracking-widest text-lg font-bold uppercase"
                 />
               </div>
             </div>
@@ -431,7 +428,7 @@ const WithdrawStudentModal = ({ student, isOpen, onClose, onConfirm }) => {
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2.5 rounded-xl border border-slate-200 text-xs font-bold text-slate-600 hover:bg-slate-100 cursor-pointer"
+              className="swiss-btn-secondary px-4 py-2 text-xs"
             >
               Cancel
             </button>
@@ -440,7 +437,7 @@ const WithdrawStudentModal = ({ student, isOpen, onClose, onConfirm }) => {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-500 hover:from-amber-400 hover:to-yellow-400 text-slate-950 text-xs font-black shadow-md cursor-pointer transition-all flex items-center gap-2"
+                className="swiss-btn-primary px-5 py-2 text-xs"
               >
                 {isSubmitting ? (
                   <>

@@ -13,92 +13,92 @@ const WithdrawalSuccessModal = ({ student, onOpenTC, onClose }) => {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-950/80 backdrop-blur-sm animate-fade-in"
+      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-[#202020]/40 backdrop-blur-[2px] animate-fade-in"
       onClick={onClose}
     >
       <div
-        className="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-slate-100 relative animate-scale-in text-center"
+        className="bg-white rounded-lg max-w-lg w-full p-6 sm:p-7 shadow-lg border border-[#D9D9D9] relative animate-scale-in text-center"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Close Button */}
         <button
           onClick={onClose}
-          className="absolute top-4 right-4 text-slate-400 hover:text-slate-700 p-2 rounded-full hover:bg-slate-100 cursor-pointer"
+          className="absolute top-3.5 right-3.5 text-[#737373] hover:text-[#202020] p-1.5 rounded-md hover:bg-[#F7F7F7] cursor-pointer"
         >
-          <X size={20} />
+          <X size={18} />
         </button>
 
         {/* Icon & Title */}
-        <div className="w-16 h-16 rounded-3xl bg-amber-100 text-amber-900 flex items-center justify-center mx-auto mb-4 shadow-inner">
-          <Award size={32} />
+        <div className="w-12 h-12 rounded-lg bg-[#F7F7F7] border border-[#D9D9D9] text-[#151B4B] flex items-center justify-center mx-auto mb-3.5">
+          <Award size={24} />
         </div>
 
-        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-bold uppercase tracking-wider mb-2">
-          <CheckCircle2 size={14} /> Action Completed Successfully
+        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-semibold uppercase tracking-wider mb-2">
+          <CheckCircle2 size={13} /> Action Completed Successfully
         </span>
 
-        <h3 className="text-xl sm:text-2xl font-black text-slate-950">
+        <h3 className="text-xl font-bold text-[#202020]">
           Admission Withdrawn & T.C. Generated
         </h3>
-        <p className="text-xs sm:text-sm text-slate-500 mt-1 max-w-sm mx-auto">
+        <p className="text-xs sm:text-sm text-[#737373] mt-1 max-w-sm mx-auto">
           The student's status has been transitioned to Withdrawn and an official Transfer Certificate has been drafted.
         </p>
 
         {/* Withdrawn Student & TC Details Card */}
-        <div className="bg-slate-50 border border-slate-200/80 rounded-2xl p-4 my-5 text-left text-xs space-y-2.5">
-          <div className="flex justify-between items-center pb-2 border-b border-slate-200">
-            <span className="text-slate-500 font-semibold">Student Name:</span>
-            <span className="font-extrabold text-slate-900 text-sm">
+        <div className="bg-[#F7F7F7] border border-[#D9D9D9] rounded-md p-4 my-5 text-left text-xs space-y-2.5 tabular-nums">
+          <div className="flex justify-between items-center pb-2 border-b border-[#D9D9D9]">
+            <span className="text-[#737373] font-medium">Student Name:</span>
+            <span className="font-bold text-[#202020] text-sm">
               {student.firstName} {student.lastName}
             </span>
           </div>
 
           <div className="flex justify-between items-center">
-            <span className="text-slate-500 font-semibold">Scholar / Admission No:</span>
-            <span className="font-mono font-bold text-blue-900">{student.scholarNo}</span>
+            <span className="text-[#737373] font-medium">Scholar / Admission No:</span>
+            <span className="font-mono font-semibold text-[#151B4B]">{student.scholarNo}</span>
           </div>
 
           <div className="flex justify-between items-center">
-            <span className="text-slate-500 font-semibold">Class Last Enrolled:</span>
-            <span className="font-bold text-slate-800">{student.class} — Sec {student.section}</span>
+            <span className="text-[#737373] font-medium">Class Last Enrolled:</span>
+            <span className="font-semibold text-[#202020]">{student.class} — Sec {student.section}</span>
           </div>
 
-          <div className="flex justify-between items-center pt-1 border-t border-slate-200">
-            <span className="text-amber-800 font-bold uppercase text-[10px]">T.C. Serial No:</span>
-            <span className="font-mono font-black text-amber-900 bg-amber-50 px-2 py-0.5 rounded border border-amber-200">
+          <div className="flex justify-between items-center pt-1.5 border-t border-[#D9D9D9]">
+            <span className="text-[#737373] font-semibold uppercase text-[10px]">T.C. Serial No:</span>
+            <span className="font-mono font-semibold text-[#202020] bg-white px-2 py-0.5 rounded border border-[#D9D9D9]">
               {tcNo}
             </span>
           </div>
 
           <div className="flex justify-between items-center">
-            <span className="text-slate-500 font-semibold">Issue Date:</span>
-            <span className="font-bold text-slate-800">{formattedDate}</span>
+            <span className="text-[#737373] font-medium">Issue Date:</span>
+            <span className="font-semibold text-[#202020]">{formattedDate}</span>
           </div>
 
           <div className="flex justify-between items-center">
-            <span className="text-slate-500 font-semibold">Reason:</span>
-            <span className="font-semibold text-slate-700 italic truncate max-w-[200px]">
+            <span className="text-[#737373] font-medium">Reason:</span>
+            <span className="font-medium text-[#202020] truncate max-w-[200px]">
               {student.withdrawalReason || "Parent's Transfer / Relocation"}
             </span>
           </div>
         </div>
 
         {/* Action Buttons */}
-        <div className="space-y-2.5">
+        <div className="space-y-2">
           <button
             onClick={() => {
               onClose();
               onOpenTC(student);
             }}
-            className="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-blue-900 via-indigo-900 to-blue-950 hover:from-blue-800 hover:to-indigo-800 text-white font-extrabold text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg shadow-blue-950/20 cursor-pointer transition-all transform hover:-translate-y-0.5"
+            className="swiss-btn-primary w-full py-2.5 text-xs flex items-center justify-center gap-2 cursor-pointer"
           >
-            <Printer size={16} />
+            <Printer size={15} />
             <span>View & Print Official Transfer Certificate</span>
           </button>
 
           <button
             onClick={onClose}
-            className="w-full py-3 px-4 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 font-bold text-xs uppercase tracking-wider cursor-pointer"
+            className="swiss-btn-secondary w-full py-2.5 text-xs cursor-pointer"
           >
             Return to Student Directory
           </button>

@@ -1,84 +1,78 @@
-import { CheckCircle2, Calendar, FileText, ArrowRight, Sparkles, CreditCard } from 'lucide-react';
+import { CheckCircle2, Calendar, FileText, ArrowUpRight, CreditCard } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import AdmissionAppointmentForm from '../../components/common/AdmissionAppointmentForm';
 
 const Admissions = () => {
   return (
-    <div className="bg-slate-50/70 min-h-screen pb-20">
-      {/* Header Banner */}
-      <div className="relative bg-gradient-to-br from-slate-950 via-blue-950 to-slate-900 py-20 sm:py-24 px-4 text-center overflow-hidden">
-        <div className="absolute top-0 right-1/4 w-80 h-80 bg-blue-600/10 rounded-full blur-3xl pointer-events-none"></div>
-        <div className="absolute bottom-0 left-1/4 w-80 h-80 bg-amber-500/10 rounded-full blur-3xl pointer-events-none"></div>
-        <div className="relative z-10 max-w-4xl mx-auto">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 text-amber-300 text-xs font-bold uppercase tracking-wider mb-4 border border-white/15">
-            Academic Session 2026-27
+    <div className="bg-white text-[#202020] min-h-screen pb-20">
+      {/* Swiss Header */}
+      <div className="border-b border-[#151B4B] bg-[#151B4B] text-white pt-14 pb-12 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto grid lg:grid-cols-12 gap-8 items-end">
+          <div className="lg:col-span-8">
+            <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-white/80 block mb-3">
+              Academic Session 2026–27
+            </span>
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white tracking-[-0.03em] leading-[1.1]">
+              Admissions Open 2026–27
+            </h1>
           </div>
-          <h1 className="text-3xl sm:text-5xl md:text-6xl font-extrabold text-white mb-4 tracking-tight leading-tight">
-            Admissions Open 2026-27
-          </h1>
-          <p className="text-slate-300 max-w-3xl mx-auto text-base sm:text-lg font-normal leading-relaxed">
-            Join the Master Mind Family – A center of excellence where we link learning to life.
+          <p className="lg:col-span-4 text-white/80 text-sm sm:text-base leading-relaxed">
+            A clear, structured enrollment process welcoming curious students across Nursery through Class XII.
           </p>
         </div>
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-12 sm:mt-16">
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-10">
-          
-          <div className="lg:col-span-2 space-y-10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          <div className="lg:col-span-8 space-y-8">
             {/* Overview Section */}
-            <section className="bg-white rounded-3xl p-8 sm:p-12 shadow-sm border border-slate-100">
-              <span className="text-xs font-extrabold uppercase tracking-[0.2em] text-amber-600 block mb-2">
+            <section className="swiss-card p-6 sm:p-8">
+              <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#151B4B] block mb-2">
                 Enrollment Overview
               </span>
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-6 flex items-center gap-3 tracking-tight">
-                <FileText className="text-amber-500 w-7 h-7" />
+              <h2 className="text-xl sm:text-2xl font-bold text-[#202020] mb-4 flex items-center gap-2.5 tracking-tight">
+                <FileText className="text-[#151B4B]" size={22} strokeWidth={1.75} />
                 Start Your Journey With Us
               </h2>
-              <p className="text-slate-600 text-base sm:text-lg leading-relaxed mb-8 font-normal">
-                We welcome curious students eager to learn, grow, and lead. Master Mind Public School provides a transparent, parent-friendly admission process focused on each child's potential.
+              <p className="text-[#404040] text-sm sm:text-base leading-relaxed mb-7">
+                We welcome students eager to learn, grow, and lead. Master Mind Public School offers a straightforward, parent-friendly admission process focused on every child&apos;s aptitude and growth.
               </p>
 
-              <div className="grid md:grid-cols-2 gap-6">
-                {/* Classes */}
-                <div className="bg-slate-50/80 p-6 rounded-2xl border border-slate-100">
-                  <span className="text-xs font-bold uppercase tracking-wider text-slate-500 block mb-2">Academic Programs</span>
-                  <h3 className="text-lg font-extrabold text-slate-900 mb-4 flex items-center gap-2">
-                    <span>Classes Offered</span>
-                  </h3>
-                  <ul className="space-y-2 text-slate-700 font-medium text-sm">
+              <div className="grid md:grid-cols-2 gap-5">
+                <div className="swiss-card-muted p-5">
+                  <span className="text-[11px] font-semibold uppercase tracking-wider text-[#737373] block mb-1.5">Academic Programs</span>
+                  <h3 className="text-base font-bold text-[#202020] mb-3">Classes Offered</h3>
+                  <ul className="space-y-2 text-[#202020] text-sm">
                     <li className="flex items-center gap-2">
-                      <span className="w-1.5 h-1.5 rounded-full bg-amber-500"></span> Nursery to Class XII
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#151B4B]" /> Nursery to Class XII
                     </li>
                     <li className="flex items-center gap-2">
-                      <span className="w-1.5 h-1.5 rounded-full bg-amber-500"></span> Senior Secondary: Science & Commerce
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#151B4B]" /> Senior Secondary: Science &amp; Commerce
                     </li>
                     <li className="flex items-center gap-2">
-                      <span className="w-1.5 h-1.5 rounded-full bg-amber-500"></span> English & Hindi Medium Support
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#151B4B]" /> English &amp; Hindi Medium Support
                     </li>
                   </ul>
                 </div>
 
-                {/* Documents */}
-                <div className="bg-amber-50/40 p-6 rounded-2xl border border-amber-200/50">
-                  <span className="text-xs font-bold uppercase tracking-wider text-amber-700 block mb-2">Checklist</span>
-                  <h3 className="text-lg font-extrabold text-slate-900 mb-4 flex items-center gap-2">
-                    <span>Essential Documents</span>
-                  </h3>
-                  <ul className="space-y-1.5 text-slate-700 text-xs sm:text-sm font-medium">
+                <div className="swiss-card-muted p-5">
+                  <span className="text-[11px] font-semibold uppercase tracking-wider text-[#151B4B] block mb-1.5">Checklist</span>
+                  <h3 className="text-base font-bold text-[#202020] mb-3">Essential Documents</h3>
+                  <ul className="space-y-2 text-[#404040] text-xs sm:text-sm">
                     <li className="flex items-center gap-2">
-                      <CheckCircle2 size={14} className="text-amber-600 shrink-0" /> Birth Certificate (Nursery - Class I)
+                      <CheckCircle2 size={15} className="text-[#151B4B] shrink-0" strokeWidth={1.75} /> Birth Certificate (Nursery – Class I)
                     </li>
                     <li className="flex items-center gap-2">
-                      <CheckCircle2 size={14} className="text-amber-600 shrink-0" /> Transfer Certificate (Class II+)
+                      <CheckCircle2 size={15} className="text-[#151B4B] shrink-0" strokeWidth={1.75} /> Transfer Certificate (Class II+)
                     </li>
                     <li className="flex items-center gap-2">
-                      <CheckCircle2 size={14} className="text-amber-600 shrink-0" /> Previous Year's Marksheet
+                      <CheckCircle2 size={15} className="text-[#151B4B] shrink-0" strokeWidth={1.75} /> Previous Year&apos;s Marksheet
                     </li>
                     <li className="flex items-center gap-2">
-                      <CheckCircle2 size={14} className="text-amber-600 shrink-0" /> Student & Parent Aadhaar Copies
+                      <CheckCircle2 size={15} className="text-[#151B4B] shrink-0" strokeWidth={1.75} /> Student &amp; Parent Aadhaar Copies
                     </li>
                     <li className="flex items-center gap-2">
-                      <CheckCircle2 size={14} className="text-amber-600 shrink-0" /> 4 Passport-size Photographs
+                      <CheckCircle2 size={15} className="text-[#151B4B] shrink-0" strokeWidth={1.75} /> 4 Passport-size Photographs
                     </li>
                   </ul>
                 </div>
@@ -86,102 +80,89 @@ const Admissions = () => {
             </section>
 
             {/* Step-by-Step Procedure */}
-            <section className="bg-white rounded-3xl p-8 sm:p-12 shadow-sm border border-slate-100">
-              <span className="text-xs font-extrabold uppercase tracking-[0.2em] text-amber-600 block mb-2">
-                Clear & Transparent
+            <section className="swiss-card p-6 sm:p-8">
+              <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#151B4B] block mb-2">
+                4-Step Enrollment
               </span>
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-8 tracking-tight">
+              <h2 className="text-xl sm:text-2xl font-bold text-[#202020] mb-6 tracking-tight">
                 Admission Process
               </h2>
-              <div className="space-y-6 relative before:absolute before:inset-0 before:left-5 before:-z-10 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-amber-400 before:via-blue-300 before:to-transparent">
+              <div className="divide-y divide-[#D9D9D9]">
                 {[
-                  { step: 1, title: 'Registration', desc: 'Submit the online application form (via the link below) or visit our campus office in Pipariya.' },
-                  { step: 2, title: 'Interaction & Assessment', desc: 'Attend a short friendly interaction or entrance assessment aligned with the student\'s applied grade level.' },
-                  { step: 3, title: 'Verification', desc: 'Present and verify student documents (Aadhaar, birth certificate, transfer certificate, and photographs).' },
-                  { step: 4, title: 'Seat Confirmation', desc: 'Complete the institutional admission fee schedule and receive your child\'s welcome onboarding package.' },
+                  { step: '01', title: 'Registration', desc: 'Submit the online application form or visit our campus office in Pipariya.' },
+                  { step: '02', title: 'Interaction & Assessment', desc: 'Attend a short, welcoming interaction or placement check for the applied grade level.' },
+                  { step: '03', title: 'Document Verification', desc: 'Verify Aadhaar cards, birth certificate, transfer certificate, and photographs.' },
+                  { step: '04', title: 'Seat Confirmation', desc: 'Complete the admission fee schedule and receive your child\'s welcome onboarding kit.' },
                 ].map((item) => (
-                  <div key={item.step} className="flex gap-5 items-start relative bg-white">
-                    <div className="bg-slate-950 text-amber-400 w-10 h-10 rounded-2xl flex items-center justify-center font-extrabold text-sm shrink-0 shadow-md ring-4 ring-white border border-white/10">
+                  <div key={item.step} className="flex gap-5 items-start py-5 first:pt-0 last:pb-0">
+                    <div className="bg-[#EEF0F8] text-[#151B4B] border border-[#151B4B]/20 w-9 h-9 rounded-md flex items-center justify-center font-bold text-xs tabular-nums shrink-0">
                       {item.step}
                     </div>
                     <div>
-                      <h4 className="text-lg font-bold text-slate-900 mb-1">{item.title}</h4>
-                      <p className="text-slate-600 leading-relaxed text-sm sm:text-base">{item.desc}</p>
+                      <h4 className="text-base font-semibold text-[#202020] mb-1">{item.title}</h4>
+                      <p className="text-[#404040] leading-relaxed text-sm">{item.desc}</p>
                     </div>
                   </div>
                 ))}
               </div>
             </section>
 
-            {/* CTA Box */}
-            <div className="bg-gradient-to-br from-slate-950 via-blue-950 to-slate-900 rounded-3xl p-8 sm:p-12 text-center text-white shadow-xl border border-white/10 overflow-hidden relative">
-              <div className="absolute top-0 right-0 w-64 h-64 bg-amber-500/10 rounded-full blur-3xl pointer-events-none"></div>
-              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 text-amber-300 text-xs font-bold uppercase tracking-wider mb-4 border border-white/15">
-                <Sparkles size={14} className="text-amber-400" /> Session 2026-27 Active
-              </div>
-              <h2 className="text-2xl sm:text-4xl font-extrabold mb-4 relative z-10 tracking-tight">
-                Ready to Enroll Your Child?
+            {/* Admission Appointment Form Section */}
+            <section id="admission-form" className="swiss-card p-6 sm:p-8 scroll-mt-24">
+              <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#151B4B] block mb-2">
+                Session 2026–27 Active
+              </span>
+              <h2 className="text-xl sm:text-2xl font-bold text-[#202020] tracking-tight mb-2">
+                Book Your Admission Appointment
               </h2>
-              <p className="text-slate-300 mb-8 text-base sm:text-lg max-w-xl mx-auto relative z-10 leading-relaxed">
-                Secure your child's seat in an inspiring environment dedicated to character and academic excellence.
+              <p className="text-[#404040] text-sm mb-6 leading-relaxed">
+                Reserve a campus visit and counseling slot with our admissions team at Master Mind Public School, Pipariya.
               </p>
-              <a
-                href="https://docs.google.com/forms/d/e/1FAIpQLSdcsCPrfDn5Xafwkq_xi5JiZygyOk_v3dvTOIsBjYzSEZGMrw/viewform"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 bg-gradient-to-r from-amber-400 via-yellow-400 to-amber-500 hover:from-amber-300 hover:to-yellow-400 text-slate-950 px-8 sm:px-10 py-4 rounded-full font-extrabold text-sm uppercase tracking-wider transition-all transform hover:-translate-y-0.5 shadow-xl shadow-amber-500/25 relative z-10"
-              >
-                <span>Enroll Online Now</span>
-                <ArrowRight size={18} />
-              </a>
-              <p className="mt-6 text-xs text-slate-400 italic">
-                “A school that invests in your child's future — Choose Master Mind Public School.”
-              </p>
-            </div>
+              <AdmissionAppointmentForm />
+            </section>
           </div>
 
-          <div className="space-y-8">
+          <div className="lg:col-span-4 space-y-6">
             {/* Quick Info Sidebar */}
-            <div className="bg-white rounded-3xl p-8 border border-slate-100 shadow-sm">
-              <h3 className="text-lg font-extrabold text-slate-900 mb-6 flex items-center gap-2.5">
-                <Calendar className="w-5 h-5 text-amber-500" />
+            <div className="swiss-card p-6">
+              <h3 className="text-base font-bold text-[#202020] mb-5 flex items-center gap-2 pb-3 border-b border-[#D9D9D9]">
+                <Calendar className="w-4 h-4 text-[#151B4B]" strokeWidth={1.75} />
                 Key Admission Details
               </h3>
-              <ul className="space-y-5">
-                <li className="flex flex-col">
-                  <span className="text-amber-600 text-xs font-extrabold uppercase tracking-widest mb-1">Session Starts</span>
-                  <span className="font-bold text-slate-900 text-sm">Academic Session 2026-27</span>
+              <ul className="space-y-4">
+                <li>
+                  <span className="text-[#737373] text-[11px] font-semibold uppercase tracking-wider block mb-0.5">Session Starts</span>
+                  <span className="font-semibold text-[#202020] text-sm">Academic Session 2026–27</span>
                 </li>
-                <li className="flex flex-col">
-                  <span className="text-amber-600 text-xs font-extrabold uppercase tracking-widest mb-1">Eligible Classes</span>
-                  <span className="font-bold text-slate-900 text-sm">Nursery to Class XII (Science & Commerce)</span>
+                <li>
+                  <span className="text-[#737373] text-[11px] font-semibold uppercase tracking-wider block mb-0.5">Eligible Classes</span>
+                  <span className="font-semibold text-[#202020] text-sm">Nursery to Class XII (Science &amp; Commerce)</span>
                 </li>
-                <li className="flex flex-col">
-                  <span className="text-amber-600 text-xs font-extrabold uppercase tracking-widest mb-1">Scholarships</span>
-                  <span className="font-bold text-slate-900 text-sm">Merit Scholarships & Sibling Concessions available upon review</span>
+                <li>
+                  <span className="text-[#737373] text-[11px] font-semibold uppercase tracking-wider block mb-0.5">Scholarships</span>
+                  <span className="font-semibold text-[#202020] text-sm">Merit Scholarships &amp; Sibling Concessions upon review</span>
                 </li>
               </ul>
             </div>
 
             {/* Fees Notice */}
-            <div id="fees" className="bg-white rounded-3xl p-8 shadow-sm border border-slate-100">
-              <h3 className="text-lg font-extrabold text-slate-900 mb-3 flex items-center gap-2.5">
-                <CreditCard className="w-5 h-5 text-amber-500" />
+            <div id="fees" className="swiss-card p-6">
+              <h3 className="text-base font-bold text-[#202020] mb-2 flex items-center gap-2">
+                <CreditCard className="w-4 h-4 text-[#151B4B]" strokeWidth={1.75} />
                 Fee Structure
               </h3>
-              <p className="text-slate-600 text-xs sm:text-sm mb-6 leading-relaxed">
-                Detailed fee breakdown per grade level is available directly at the campus office or can be requested via our contact inquiry form.
+              <p className="text-[#404040] text-sm mb-5 leading-relaxed">
+                Grade-wise fee breakdowns are available directly at the campus office or through our inquiry desk.
               </p>
               <Link
                 to="/contact"
-                className="text-blue-700 hover:text-blue-900 font-bold text-sm inline-flex items-center gap-1.5 group"
+                className="swiss-btn-secondary w-full py-2.5 px-4 text-xs inline-flex items-center justify-center gap-1.5 text-[#151B4B]"
               >
                 <span>Inquire About Fees</span>
-                <ArrowRight size={14} className="transform group-hover:translate-x-1 transition-transform" />
+                <ArrowUpRight size={14} />
               </Link>
             </div>
           </div>
-
         </div>
       </div>
     </div>

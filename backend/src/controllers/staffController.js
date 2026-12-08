@@ -242,11 +242,18 @@ exports.createStaff = async (req, res) => {
 
     let finalEmpId = employeeId;
     if (!finalEmpId) {
-      const count = await Staff.countDocuments();
-      finalEmpId = `MMPS-STF-${String(count + 1).padStart(4, '0')}`;
+      const latestStaff = await Staff.findOne({ employeeId: /^MMPS-STF-\d+$/i })
+        .sort({ employeeId: -1 })
+        .select('employeeId')
+        .lean();
+      const lastSeq = latestStaff
+        ? parseInt(latestStaff.employeeId.split('-').pop(), 10) || 0
+        : 0;
+      finalEmpId = `MMPS-STF-${String(lastSeq + 1).padStart(4, '0')}`;
     }
 
-    const dailyRate = Math.round(Number(monthlySalary) / 26);
+    const salaryNum = Number(monthlySalary) || 20000;
+    const dailyRate = Math.round(salaryNum / 26);
 
     const newStaff = await Staff.create({
       employeeId: finalEmpId.toUpperCase(),
@@ -257,9 +264,9 @@ exports.createStaff = async (req, res) => {
       phone,
       email: email || '',
       gender: gender || 'Male',
-      dob,
-      joiningDate,
-      monthlySalary: Number(monthlySalary),
+      dob: dob || undefined,
+      joiningDate: joiningDate || Date.now(),
+      monthlySalary: salaryNum,
       dailyRate,
       aadhaarNo: aadhaarNo || '',
       bankAccount: bankAccount || { accountNumber: '', ifscCode: '', bankName: '' },
@@ -267,6 +274,27 @@ exports.createStaff = async (req, res) => {
       photoUrl: photoUrl || '',
       status: 'Active',
     });
+
+    // Ensure initial payroll entry exists for the default payroll month
+    await StaffPayroll.findOneAndUpdate(
+      { staff: newStaff._id, monthYear: '2026-11' },
+      {
+        $setOnInsert: {
+          staff: newStaff._id,
+          employeeId: newStaff.employeeId,
+          staffName: newStaff.fullName,
+          role: newStaff.role,
+          employmentType: newStaff.employmentType,
+          monthYear: '2026-11',
+          baseSalary: salaryNum,
+          allowances: 0,
+          deductions: 0,
+          netPayable: salaryNum,
+          paymentStatus: 'Pending',
+        },
+      },
+      { upsert: true }
+    );
 
     res.status(201).json({
       success: true,
@@ -299,6 +327,21 @@ exports.updateStaff = async (req, res) => {
 
     if (!updated) {
       return res.status(404).json({ success: false, message: 'Staff member not found' });
+    }
+
+    // Keep Pending payroll entries in sync with updated staff profile & salary
+    const payrollUpdate = {
+      employeeId: updated.employeeId,
+      staffName: updated.fullName,
+      role: updated.role,
+      employmentType: updated.employmentType,
+      baseSalary: updated.monthlySalary,
+    };
+    const pendingPayrolls = await StaffPayroll.find({ staff: updated._id, paymentStatus: 'Pending' });
+    for (const pr of pendingPayrolls) {
+      Object.assign(pr, payrollUpdate);
+      pr.netPayable = Math.max(0, (updated.monthlySalary || 0) + (pr.allowances || 0) - (pr.deductions || 0));
+      await pr.save();
     }
 
     res.json({
@@ -386,9 +429,15 @@ exports.deleteStaff = async (req, res) => {
 
     if (isHardDelete) {
       await Staff.findByIdAndDelete(req.params.id);
+      await Promise.all([
+        StaffAttendance.deleteMany({ $or: [{ staff: req.params.id }, { employeeId: staff.employeeId }] }),
+        StaffPayroll.deleteMany({ $or: [{ staff: req.params.id }, { employeeId: staff.employeeId }] }),
+        StaffLeave.deleteMany({ $or: [{ staff: req.params.id }, { employeeId: staff.employeeId }] }),
+        StaffTicket.deleteMany({ employeeId: staff.employeeId }),
+      ]);
       return res.json({
         success: true,
-        message: `Staff member ${staff.fullName} (${staff.employeeId}) permanently deleted from system.`,
+        message: `Staff member ${staff.fullName} (${staff.employeeId}) and linked records permanently deleted from system.`,
       });
     }
 
@@ -771,6 +820,35 @@ exports.getStaffPayroll = async (req, res) => {
 
     const { monthYear = '2026-11', role, employmentType, status } = req.query;
 
+    // Ensure every Active staff member has a payroll entry for this monthYear
+    const activeStaff = await Staff.find({ status: 'Active' })
+      .select('_id employeeId fullName role employmentType monthlySalary')
+      .lean();
+
+    if (activeStaff.length > 0) {
+      const existingRows = await StaffPayroll.find({ monthYear }).select('staff').lean();
+      const existingStaffIds = new Set(existingRows.map((r) => String(r.staff)));
+      const missingDocs = activeStaff
+        .filter((s) => !existingStaffIds.has(String(s._id)))
+        .map((s) => ({
+          staff: s._id,
+          employeeId: s.employeeId,
+          staffName: s.fullName,
+          role: s.role,
+          employmentType: s.employmentType,
+          monthYear,
+          baseSalary: s.monthlySalary || 0,
+          allowances: 0,
+          deductions: 0,
+          netPayable: s.monthlySalary || 0,
+          paymentStatus: 'Pending',
+        }));
+
+      if (missingDocs.length > 0) {
+        await StaffPayroll.insertMany(missingDocs, { ordered: false }).catch(() => {});
+      }
+    }
+
     const query = { monthYear };
     if (role && role !== 'All') query.role = role;
     if (employmentType && employmentType !== 'All') query.employmentType = employmentType;
@@ -912,7 +990,7 @@ exports.staffPortalLogin = async (req, res) => {
     if (!isPasswordMatch) {
       return res.status(401).json({
         success: false,
-        message: `Incorrect password. Password must follow format: Employee@mmpsXXXX (where XXXX is the last 4 digits of your Aadhaar card).`,
+        message: 'Wrong password. Password must follow format: Employee@mmpsXXXX (where XXXX is the last 4 digits of your Aadhaar card).',
       });
     }
 

@@ -317,29 +317,28 @@ const ManageStaff = () => {
       )}
 
       {/* Top Banner & Command Center Header */}
-      <div className="bg-gradient-to-r from-slate-950 via-blue-950 to-slate-900 text-white rounded-2xl sm:rounded-3xl p-5 sm:p-8 border border-white/10 shadow-xl relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-80 h-80 bg-amber-400/10 rounded-full blur-3xl pointer-events-none"></div>
-        <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-5">
+      <div className="bg-white rounded-lg p-5 sm:p-6 border border-[#D9D9D9]">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-amber-300 text-[10px] sm:text-xs font-bold uppercase tracking-wider mb-2 border border-white/10">
+            <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-[#F7F7F7] text-[#151B4B] text-[11px] font-semibold uppercase tracking-wider mb-2 border border-[#D9D9D9]">
               <Briefcase size={13} /> School Human Resources & Staff ERP
             </div>
-            <h1 className="text-xl sm:text-2xl md:text-3xl font-black tracking-tight text-white">
+            <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-[#202020]">
               Staff Directory, Geofenced Attendance & Payroll
             </h1>
-            <p className="text-slate-300 text-xs sm:text-sm mt-1 max-w-2xl leading-relaxed">
+            <p className="text-[#737373] text-xs sm:text-sm mt-1 max-w-2xl leading-relaxed">
               Enterprise Human Resources management for Master Mind Public School: Teachers, Drivers, Housekeeping/Maids, Assistants, Gardeners, and Administrative Staff.
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2 sm:gap-3">
+          <div className="flex flex-wrap items-center gap-2 sm:gap-2.5">
             <a
               href="/staff/attendance"
               target="_blank"
               rel="noopener noreferrer"
-              className="bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-extrabold px-4 py-2.5 rounded-xl text-xs uppercase tracking-wider flex items-center gap-1.5 shadow-md cursor-pointer transition-all"
+              className="swiss-btn-secondary text-xs flex items-center gap-1.5 cursor-pointer"
             >
-              <Smartphone size={15} />
+              <Smartphone size={14} />
               <span>Mobile Selfie Punch Portal</span>
               <ExternalLink size={12} />
             </a>
@@ -362,9 +361,9 @@ const ManageStaff = () => {
                 });
                 setIsAddStaffOpen(true);
               }}
-              className="bg-gradient-to-r from-amber-400 via-yellow-400 to-amber-500 hover:from-amber-300 text-slate-950 font-black px-4 py-2.5 rounded-xl text-xs uppercase tracking-wider flex items-center gap-1.5 shadow-md shadow-amber-500/20 cursor-pointer"
+              className="swiss-btn-primary text-xs flex items-center gap-1.5 cursor-pointer"
             >
-              <Plus size={15} />
+              <Plus size={14} />
               <span>Add New Staff</span>
             </button>
           </div>
@@ -372,91 +371,91 @@ const ManageStaff = () => {
 
         {/* Staff Overview Metric Cards */}
         {overview && (
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-4 mt-6 pt-5 border-t border-white/10 text-xs">
-            <div className="bg-white/5 p-3 rounded-xl">
-              <span className="text-slate-400 uppercase font-semibold text-[10px] block">Total Staff Members</span>
-              <p className="text-xl sm:text-2xl font-black text-white mt-0.5">{overview.totalStaff} Members</p>
-              <span className="text-[10px] text-amber-300 font-bold">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-5 pt-5 border-t border-[#D9D9D9] text-xs tabular-nums">
+            <div className="bg-[#F7F7F7] border border-[#D9D9D9] p-3.5 rounded-md">
+              <span className="text-[#737373] uppercase font-semibold text-[10px] tracking-wider block">Total Staff Members</span>
+              <p className="text-xl font-bold text-[#202020] mt-1">{overview.totalStaff} Members</p>
+              <span className="text-[11px] text-[#151B4B] font-medium">
                 {overview.fullTimeCount} Full-Time • {overview.partTimeCount} Part-Time
               </span>
             </div>
 
-            <div className="bg-white/5 p-3 rounded-xl">
-              <span className="text-slate-400 uppercase font-semibold text-[10px] block">Today's Attendance</span>
-              <p className="text-xl sm:text-2xl font-black text-emerald-400 mt-0.5">
+            <div className="bg-[#F7F7F7] border border-[#D9D9D9] p-3.5 rounded-md">
+              <span className="text-[#737373] uppercase font-semibold text-[10px] tracking-wider block">Today's Attendance</span>
+              <p className="text-xl font-bold text-emerald-700 mt-1">
                 {overview.todayAttendance?.present || 0} Present
               </p>
-              <span className="text-[10px] text-slate-300">
+              <span className="text-[11px] text-[#737373]">
                 {overview.todayAttendance?.halfDay || 0} Half-Days • {overview.todayAttendance?.onLeave || 0} on Leave
               </span>
             </div>
 
-            <div className="bg-white/5 p-3 rounded-xl">
-              <span className="text-slate-400 uppercase font-semibold text-[10px] block">Teachers & Faculty</span>
-              <p className="text-xl sm:text-2xl font-black text-amber-400 mt-0.5">
+            <div className="bg-[#F7F7F7] border border-[#D9D9D9] p-3.5 rounded-md">
+              <span className="text-[#737373] uppercase font-semibold text-[10px] tracking-wider block">Teachers & Faculty</span>
+              <p className="text-xl font-bold text-[#202020] mt-1">
                 {overview.rolesBreakdown?.teachers ?? 0} Educators
               </p>
-              <span className="text-[10px] text-slate-300">Academic & Senior Faculty</span>
+              <span className="text-[11px] text-[#737373]">Academic & Senior Faculty</span>
             </div>
 
-            <div className="bg-white/5 p-3 rounded-xl">
-              <span className="text-slate-400 uppercase font-semibold text-[10px] block">Support & Operations</span>
-              <p className="text-xl sm:text-2xl font-black text-white mt-0.5">
+            <div className="bg-[#F7F7F7] border border-[#D9D9D9] p-3.5 rounded-md">
+              <span className="text-[#737373] uppercase font-semibold text-[10px] tracking-wider block">Support & Operations</span>
+              <p className="text-xl font-bold text-[#202020] mt-1">
                 {(overview.rolesBreakdown?.drivers ?? 0) + (overview.rolesBreakdown?.maids ?? 0) + (overview.rolesBreakdown?.gardeners ?? 0) + (overview.rolesBreakdown?.guards ?? 0)} Staff
               </p>
-              <span className="text-[10px] text-slate-300">Transport, Housekeeping & Security</span>
+              <span className="text-[11px] text-[#737373]">Transport, Housekeeping & Security</span>
             </div>
           </div>
         )}
       </div>
 
       {/* Primary Navigation Tabs */}
-      <div className="flex items-center gap-1.5 sm:gap-2 border-b border-slate-200 pb-2 overflow-x-auto">
+      <div className="flex items-center gap-1.5 border-b border-[#D9D9D9] pb-2.5 overflow-x-auto">
         <button
           onClick={() => setActiveTab('directory')}
-          className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition-all cursor-pointer flex items-center gap-2 shrink-0 ${
+          className={`px-3.5 py-2 rounded-md text-xs sm:text-sm font-semibold transition-colors cursor-pointer flex items-center gap-2 shrink-0 ${
             activeTab === 'directory'
-              ? 'bg-slate-900 text-white shadow-sm'
-              : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
+              ? 'bg-[#151B4B] text-white'
+              : 'text-[#737373] hover:text-[#202020] hover:bg-[#F7F7F7]'
           }`}
         >
-          <Users size={16} />
+          <Users size={15} />
           <span>Staff Directory</span>
         </button>
 
         <button
           onClick={() => setActiveTab('attendance')}
-          className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition-all cursor-pointer flex items-center gap-2 shrink-0 ${
+          className={`px-3.5 py-2 rounded-md text-xs sm:text-sm font-semibold transition-colors cursor-pointer flex items-center gap-2 shrink-0 ${
             activeTab === 'attendance'
-              ? 'bg-slate-900 text-white shadow-sm'
-              : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
+              ? 'bg-[#151B4B] text-white'
+              : 'text-[#737373] hover:text-[#202020] hover:bg-[#F7F7F7]'
           }`}
         >
-          <Camera size={16} />
+          <Camera size={15} />
           <span>Live Selfie Attendance</span>
         </button>
 
         <button
           onClick={() => setActiveTab('leaves')}
-          className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition-all cursor-pointer flex items-center gap-2 shrink-0 ${
+          className={`px-3.5 py-2 rounded-md text-xs sm:text-sm font-semibold transition-colors cursor-pointer flex items-center gap-2 shrink-0 ${
             activeTab === 'leaves'
-              ? 'bg-slate-900 text-white shadow-sm'
-              : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
+              ? 'bg-[#151B4B] text-white'
+              : 'text-[#737373] hover:text-[#202020] hover:bg-[#F7F7F7]'
           }`}
         >
-          <Calendar size={16} />
+          <Calendar size={15} />
           <span>Leaves & Half-Days</span>
         </button>
 
         <button
           onClick={() => setActiveTab('payroll')}
-          className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition-all cursor-pointer flex items-center gap-2 shrink-0 ${
+          className={`px-3.5 py-2 rounded-md text-xs sm:text-sm font-semibold transition-colors cursor-pointer flex items-center gap-2 shrink-0 ${
             activeTab === 'payroll'
-              ? 'bg-slate-900 text-white shadow-sm'
-              : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
+              ? 'bg-[#151B4B] text-white'
+              : 'text-[#737373] hover:text-[#202020] hover:bg-[#F7F7F7]'
           }`}
         >
-          <DollarSign size={16} />
+          <DollarSign size={15} />
           <span>Payroll & Salary</span>
         </button>
       </div>
@@ -616,21 +615,21 @@ const ManageStaff = () => {
                                 });
                                 setIsAddStaffOpen(true);
                               }}
-                              className="p-1.5 bg-blue-50 hover:bg-blue-100 text-blue-800 font-bold rounded-lg text-xs cursor-pointer border border-blue-200"
+                              className="p-1.5 bg-white hover:bg-[#F7F7F7] text-[#202020] hover:text-[#151B4B] rounded-md text-xs cursor-pointer border border-[#D9D9D9] transition-colors"
                               title="Edit Record"
                             >
                               <Pencil size={13} />
                             </button>
                             <button
                               onClick={() => setStaffForExperienceLetter(st)}
-                              className="p-1.5 bg-amber-50 hover:bg-amber-100 text-amber-900 font-bold rounded-lg text-xs cursor-pointer border border-amber-200"
+                              className="p-1.5 bg-white hover:bg-[#EEF0F8] text-[#151B4B] rounded-md text-xs cursor-pointer border border-[#D9D9D9] transition-colors"
                               title="Official Role-Based Experience & Relieving Certificate"
                             >
                               <Award size={13} />
                             </button>
                             <button
                               onClick={() => setStaffForRemove(st)}
-                              className="p-1.5 bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold rounded-lg text-xs cursor-pointer border border-rose-200"
+                              className="p-1.5 bg-red-50 hover:bg-red-100 text-red-700 rounded-md text-xs cursor-pointer border border-red-200 transition-colors"
                               title="Relieve or Remove Staff Member"
                             >
                               <UserMinus size={13} />
@@ -856,14 +855,14 @@ const ManageStaff = () => {
       {/* ======================================================== */}
       {activeTab === 'leaves' && (
         <div className="space-y-4 animate-fade-in">
-          <div className="flex items-center justify-between bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+          <div className="flex items-center justify-between bg-white p-4 rounded-lg border border-[#D9D9D9]">
             <div>
-              <h3 className="font-extrabold text-slate-900 text-sm">Staff Leaves & Half-Days Registry</h3>
-              <p className="text-xs text-slate-500">Record half-day approvals, medical leaves, and casual leaves.</p>
+              <h3 className="font-bold text-[#202020] text-sm">Staff Leaves & Half-Days Registry</h3>
+              <p className="text-xs text-[#737373]">Record half-day approvals, medical leaves, and casual leaves.</p>
             </div>
             <button
               onClick={() => setIsLogLeaveOpen(true)}
-              className="bg-slate-900 hover:bg-slate-800 text-white font-bold px-4 py-2 rounded-xl text-xs uppercase tracking-wider flex items-center gap-1.5 cursor-pointer shadow"
+              className="swiss-btn-primary text-xs flex items-center gap-1.5 cursor-pointer"
             >
               <Plus size={14} />
               <span>Log Leave / Half-Day</span>
@@ -1006,8 +1005,8 @@ const ManageStaff = () => {
               </div>
             </div>
 
-            <span className="text-xs font-bold text-slate-500">
-              Showing {payrollList.length} Payroll Accounts (~300 staff capacity)
+            <span className="text-xs font-medium text-[#737373] tabular-nums">
+              Showing {payrollList.length} Payroll Accounts
             </span>
           </div>
 
@@ -1109,11 +1108,11 @@ const ManageStaff = () => {
       {/* Add / Edit Staff Modal */}
       {isAddStaffOpen && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-3.5 sm:p-4 bg-slate-950/75 backdrop-blur-sm animate-fade-in"
+          className="fixed inset-0 z-50 flex items-center justify-center p-3.5 sm:p-4 bg-[#202020]/40 backdrop-blur-[2px] animate-fade-in"
           onClick={() => setIsAddStaffOpen(false)}
         >
           <div
-            className="bg-white rounded-3xl max-w-xl w-full p-5 sm:p-8 shadow-2xl relative animate-scale-in max-h-[92vh] overflow-y-auto"
+            className="bg-white border border-[#D9D9D9] rounded-lg max-w-xl w-full p-5 sm:p-6 shadow-lg relative animate-scale-in max-h-[92vh] overflow-y-auto"
             onClick={(e) => e.stopPropagation()}
           >
             <button
@@ -1221,13 +1220,13 @@ const ManageStaff = () => {
                 <button
                   type="button"
                   onClick={() => setIsAddStaffOpen(false)}
-                  className="px-4 py-2 rounded-xl border border-slate-200 text-xs font-bold text-slate-600"
+                  className="swiss-btn-secondary px-4 py-2 text-xs"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 bg-gradient-to-r from-amber-400 to-yellow-500 hover:from-amber-300 text-slate-950 font-black rounded-xl text-xs uppercase tracking-wider shadow cursor-pointer"
+                  className="swiss-btn-primary px-5 py-2 text-xs uppercase tracking-wider"
                 >
                   {staffToEdit ? 'Save Changes' : 'Confirm & Add Staff'}
                 </button>
@@ -1275,38 +1274,38 @@ const ManageStaff = () => {
       {/* Selfie Photo Preview Modal */}
       {viewingSelfie && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-3.5 bg-slate-950/85 backdrop-blur-sm animate-fade-in"
+          className="fixed inset-0 z-50 flex items-center justify-center p-3.5 bg-[#202020]/40 backdrop-blur-[2px] animate-fade-in"
           onClick={() => setViewingSelfie(null)}
         >
           <div
-            className="bg-slate-900 border border-slate-800 rounded-3xl p-5 max-w-sm w-full text-white text-center relative animate-scale-in"
+            className="bg-white border border-[#D9D9D9] rounded-lg p-5 max-w-sm w-full text-[#202020] text-center shadow-lg relative animate-scale-in"
             onClick={(e) => e.stopPropagation()}
           >
             <button
               onClick={() => setViewingSelfie(null)}
-              className="absolute top-4 right-4 text-slate-400 hover:text-white p-1"
+              className="absolute top-3.5 right-3.5 text-[#737373] hover:text-[#202020] p-1"
             >
-              <X size={20} />
+              <X size={18} />
             </button>
 
-            <span className="text-[10px] font-extrabold uppercase tracking-wider text-amber-400 block mb-1">
+            <span className="text-[11px] font-semibold uppercase tracking-wider text-[#151B4B] block mb-1">
               Live Camera Verification
             </span>
-            <h4 className="font-extrabold text-sm">{viewingSelfie.type}</h4>
-            <p className="text-xs text-slate-400 mb-3">{viewingSelfie.staffName}</p>
+            <h4 className="font-bold text-sm text-[#202020]">{viewingSelfie.type}</h4>
+            <p className="text-xs text-[#737373] mb-3">{viewingSelfie.staffName}</p>
 
-            <div className="aspect-square rounded-2xl overflow-hidden border-2 border-slate-700 bg-black mb-3">
+            <div className="aspect-square rounded-md overflow-hidden border border-[#D9D9D9] bg-[#F7F7F7] mb-3">
               <img src={viewingSelfie.photo} alt="Selfie" className="w-full h-full object-cover" />
             </div>
 
-            <div className="bg-slate-950 p-2.5 rounded-xl text-xs text-left font-mono space-y-1">
+            <div className="bg-[#F7F7F7] border border-[#D9D9D9] p-3 rounded-md text-xs text-left font-mono tabular-nums space-y-1">
               <div className="flex justify-between">
-                <span className="text-slate-400">Timestamp:</span>
-                <span className="text-white font-bold">{new Date(viewingSelfie.time).toLocaleTimeString('en-IN')}</span>
+                <span className="text-[#737373]">Timestamp:</span>
+                <span className="text-[#202020] font-semibold">{new Date(viewingSelfie.time).toLocaleTimeString('en-IN')}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-slate-400">Location:</span>
-                <span className="text-emerald-400 font-bold">In School ({viewingSelfie.distance || 35}m)</span>
+                <span className="text-[#737373]">Location:</span>
+                <span className="text-emerald-700 font-semibold">In School ({viewingSelfie.distance || 35}m)</span>
               </div>
             </div>
           </div>
@@ -1316,11 +1315,11 @@ const ManageStaff = () => {
       {/* Log Leave / Half-day Modal */}
       {isLogLeaveOpen && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-3.5 bg-slate-950/75 backdrop-blur-sm animate-fade-in"
+          className="fixed inset-0 z-50 flex items-center justify-center p-3.5 bg-[#202020]/40 backdrop-blur-[2px] animate-fade-in"
           onClick={() => setIsLogLeaveOpen(false)}
         >
           <div
-            className="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl relative animate-scale-in"
+            className="bg-white border border-[#D9D9D9] rounded-lg max-w-md w-full p-6 shadow-lg relative animate-scale-in"
             onClick={(e) => e.stopPropagation()}
           >
             <button
@@ -1411,7 +1410,7 @@ const ManageStaff = () => {
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 bg-slate-900 text-white font-bold rounded-xl text-xs uppercase"
+                  className="swiss-btn-primary text-xs"
                 >
                   Confirm Log
                 </button>
@@ -1424,11 +1423,11 @@ const ManageStaff = () => {
       {/* Pay Salary Modal */}
       {payingStaffRecord && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-3.5 bg-slate-950/75 backdrop-blur-sm animate-fade-in"
+          className="fixed inset-0 z-50 flex items-center justify-center p-3.5 bg-[#202020]/40 backdrop-blur-[2px] animate-fade-in"
           onClick={() => setPayingStaffRecord(null)}
         >
           <div
-            className="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl relative animate-scale-in"
+            className="bg-white border border-[#D9D9D9] rounded-lg max-w-md w-full p-6 shadow-lg relative animate-scale-in"
             onClick={(e) => e.stopPropagation()}
           >
             <button
@@ -1486,13 +1485,13 @@ const ManageStaff = () => {
                 <button
                   type="button"
                   onClick={() => setPayingStaffRecord(null)}
-                  className="px-4 py-2 border rounded-xl text-xs font-bold text-slate-600"
+                  className="swiss-btn-secondary px-4 py-2 text-xs"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl text-xs uppercase"
+                  className="swiss-btn-primary px-5 py-2 text-xs uppercase tracking-wider"
                 >
                   Confirm & Generate Pay Slip
                 </button>
@@ -1505,19 +1504,19 @@ const ManageStaff = () => {
       {/* Official Salary Pay Slip Printable Modal */}
       {payslipData && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-3.5 bg-slate-950/80 backdrop-blur-sm animate-fade-in"
+          className="fixed inset-0 z-50 flex items-center justify-center p-3.5 bg-[#202020]/40 backdrop-blur-[2px] animate-fade-in"
           onClick={() => setPayslipData(null)}
         >
           <div
-            className="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl relative animate-scale-in my-auto"
+            className="bg-white border border-[#D9D9D9] rounded-lg max-w-lg w-full p-6 shadow-lg relative animate-scale-in my-auto"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between pb-3 border-b border-slate-200 print:hidden mb-4">
-              <span className="text-xs font-bold text-slate-500 uppercase">Official Salary Slip</span>
+            <div className="flex items-center justify-between pb-3 border-b border-[#D9D9D9] print:hidden mb-4">
+              <span className="text-xs font-semibold text-[#737373] uppercase tracking-wider">Official Salary Slip</span>
               <div className="flex items-center gap-2">
                 <button
                   onClick={() => window.print()}
-                  className="px-3.5 py-1.5 bg-slate-900 text-white font-bold rounded-xl text-xs flex items-center gap-1.5 cursor-pointer"
+                  className="swiss-btn-primary text-xs flex items-center gap-1.5 cursor-pointer"
                 >
                   <Printer size={13} /> Print Slip
                 </button>

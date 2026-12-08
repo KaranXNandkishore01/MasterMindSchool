@@ -7,9 +7,10 @@ const userSchema = new mongoose.Schema({
   name: { type: String, default: '' },
   role: { 
     type: String, 
-    enum: ['Management', 'Admin', 'Teacher', 'Accountant', 'Parent'], 
+    enum: ['Management', 'Admin', 'Teacher', 'Accountant', 'Parent', 'Student'], 
     default: 'Management'
   },
+  scholarNo: { type: String, default: '', trim: true },
   assignedClass: { type: String, default: 'Class 10' },
   assignedSection: { type: String, default: 'A' },
   lastLogin: { type: Date },

@@ -57,24 +57,24 @@ const StaffProfileDocModal = ({ staff, onClose }) => {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-slate-950/80 backdrop-blur-sm animate-fade-in overflow-y-auto"
+      className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-[#202020]/40 backdrop-blur-[2px] animate-fade-in overflow-y-auto"
       onClick={onClose}
     >
       <div
-        className="bg-white rounded-2xl max-w-4xl w-full p-4 sm:p-8 shadow-2xl relative animate-scale-in my-auto max-h-[96vh] overflow-y-auto"
+        className="bg-white rounded-lg border border-[#D9D9D9] max-w-4xl w-full p-4 sm:p-7 shadow-lg relative animate-scale-in my-auto max-h-[96vh] overflow-y-auto"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Top Controls Bar (Hidden during Print) */}
-        <div className="flex items-center justify-between pb-4 mb-4 border-b border-slate-200 print:hidden">
+        <div className="flex items-center justify-between pb-4 mb-4 border-b border-[#D9D9D9] print:hidden">
           <div className="flex items-center gap-2.5">
-            <div className="w-10 h-10 rounded-xl bg-blue-100 text-blue-900 flex items-center justify-center font-bold">
-              <User size={22} />
+            <div className="w-9 h-9 rounded-md bg-[#F7F7F7] border border-[#D9D9D9] text-[#151B4B] flex items-center justify-center">
+              <User size={19} />
             </div>
             <div>
-              <span className="text-[10px] font-extrabold uppercase tracking-wider text-blue-700 block">
+              <span className="text-[10px] font-semibold uppercase tracking-wider text-[#151B4B] block">
                 Official School ERP Document
               </span>
-              <h3 className="text-base sm:text-lg font-black text-slate-900">
+              <h3 className="text-base sm:text-lg font-bold text-[#202020]">
                 Staff Identity Dossier & Official Service Record
               </h3>
             </div>
@@ -83,17 +83,17 @@ const StaffProfileDocModal = ({ staff, onClose }) => {
           <div className="flex items-center gap-2">
             <button
               onClick={handlePrint}
-              className="bg-gradient-to-r from-blue-900 to-indigo-900 hover:from-blue-800 hover:to-indigo-800 text-white font-bold px-4 py-2 rounded-xl text-xs uppercase tracking-wider flex items-center gap-2 shadow-md cursor-pointer transition-all hover:shadow-lg"
+              className="swiss-btn-primary text-xs flex items-center gap-2 cursor-pointer"
             >
-              <Printer size={15} />
+              <Printer size={14} />
               <span>Print A4 Dossier</span>
             </button>
             <button
               onClick={onClose}
-              className="text-slate-400 hover:text-slate-700 p-2 rounded-xl hover:bg-slate-100 cursor-pointer"
+              className="text-[#737373] hover:text-[#202020] p-2 rounded-md hover:bg-[#F7F7F7] cursor-pointer"
               title="Close"
             >
-              <X size={20} />
+              <X size={19} />
             </button>
           </div>
         </div>
@@ -146,7 +146,7 @@ const StaffProfileDocModal = ({ staff, onClose }) => {
 
             {/* Document Title Badge */}
             <div className="mt-2">
-              <span className="inline-block bg-slate-900 text-amber-300 font-black text-xs sm:text-sm px-6 py-1 rounded-full uppercase tracking-wider border border-amber-400 print:bg-white print:text-black print:border-black">
+              <span className="inline-block bg-[#F7F7F7] text-[#202020] font-black text-xs sm:text-sm px-6 py-1 rounded-md uppercase tracking-wider border-2 border-[#202020] print:bg-white print:text-black print:border-black">
                 OFFICIAL STAFF IDENTITY DOSSIER & SERVICE RECORD
               </span>
             </div>

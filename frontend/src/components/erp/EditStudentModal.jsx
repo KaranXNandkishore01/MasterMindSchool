@@ -186,20 +186,20 @@ const EditStudentModal = ({ student, isOpen, onClose, onSave }) => {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-950/80 backdrop-blur-sm animate-fade-in overflow-y-auto"
+      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-[#202020]/40 backdrop-blur-[2px] animate-fade-in overflow-y-auto"
       onClick={onClose}
     >
       <div
-        className="bg-white rounded-3xl max-w-3xl w-full p-5 sm:p-8 shadow-2xl border border-slate-100 relative animate-scale-in max-h-[94vh] overflow-y-auto flex flex-col"
+        className="bg-white rounded-lg max-w-3xl w-full p-5 sm:p-7 shadow-lg border border-[#D9D9D9] relative animate-scale-in max-h-[94vh] overflow-y-auto flex flex-col"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Top Header */}
-        <div className="flex items-start justify-between pb-4 border-b border-slate-100">
+        <div className="flex items-start justify-between pb-4 border-b border-[#D9D9D9]">
           <div>
-            <span className="text-[10px] font-extrabold uppercase tracking-wider text-blue-700 bg-blue-50 px-2.5 py-0.5 rounded-full border border-blue-200">
+            <span className="text-[10px] font-semibold uppercase tracking-wider text-[#151B4B] bg-[#F7F7F7] px-2.5 py-0.5 rounded border border-[#D9D9D9]">
               Scholar ID: {student.scholarNo}
             </span>
-            <h2 className="text-xl sm:text-2xl font-black text-slate-950 tracking-tight mt-1">
+            <h2 className="text-xl sm:text-2xl font-bold text-[#202020] tracking-tight mt-1">
               Edit Student Record
             </h2>
             <p className="text-xs text-slate-500 mt-0.5">
@@ -844,7 +844,7 @@ const EditStudentModal = ({ student, isOpen, onClose, onSave }) => {
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2.5 rounded-xl border border-slate-200 text-xs font-bold text-slate-600 hover:bg-slate-100 cursor-pointer"
+              className="swiss-btn-secondary text-xs cursor-pointer"
             >
               Cancel
             </button>
@@ -852,9 +852,9 @@ const EditStudentModal = ({ student, isOpen, onClose, onSave }) => {
             <button
               type="submit"
               disabled={isSubmitting}
-              className="bg-gradient-to-r from-blue-900 to-indigo-900 hover:from-blue-800 hover:to-indigo-800 text-white font-extrabold px-6 py-2.5 rounded-xl text-xs uppercase tracking-wider flex items-center gap-2 shadow-md cursor-pointer disabled:opacity-50"
+              className="swiss-btn-primary text-xs flex items-center gap-2 cursor-pointer disabled:opacity-50"
             >
-              <Save size={15} />
+              <Save size={14} />
               <span>{isSubmitting ? 'Saving Changes...' : 'Save & Update Record'}</span>
             </button>
           </div>

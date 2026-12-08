@@ -92,67 +92,67 @@ const RemoveStaffModal = ({ staff, onClose, onSuccess, onOpenExperienceLetter })
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-950/80 backdrop-blur-sm animate-fade-in overflow-y-auto"
+      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-[#202020]/40 backdrop-blur-[2px] animate-fade-in overflow-y-auto"
       onClick={onClose}
     >
       <div
-        className="bg-white rounded-2xl max-w-xl w-full p-5 sm:p-7 shadow-2xl relative animate-scale-in my-auto max-h-[96vh] overflow-y-auto border border-slate-200"
+        className="bg-white rounded-lg max-w-xl w-full p-5 sm:p-6 shadow-lg relative animate-scale-in my-auto max-h-[96vh] overflow-y-auto border border-[#D9D9D9]"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="flex items-center justify-between pb-3.5 mb-4 border-b border-slate-200">
+        <div className="flex items-center justify-between pb-3.5 mb-4 border-b border-[#D9D9D9]">
           <div className="flex items-center gap-2.5">
-            <div className="w-10 h-10 rounded-xl bg-amber-100 text-amber-900 flex items-center justify-center font-bold shrink-0">
-              <UserMinus size={20} />
+            <div className="w-9 h-9 rounded-md bg-[#F7F7F7] border border-[#D9D9D9] text-[#151B4B] flex items-center justify-center shrink-0">
+              <UserMinus size={18} />
             </div>
             <div>
-              <span className="text-[10px] font-extrabold uppercase tracking-wider text-amber-700 block">
+              <span className="text-[10px] font-semibold uppercase tracking-wider text-[#151B4B] block">
                 Staff Separation & Exit Management
               </span>
-              <h3 className="text-base sm:text-lg font-black text-slate-900">
+              <h3 className="text-base sm:text-lg font-bold text-[#202020]">
                 Relieve / Remove Staff Member
               </h3>
             </div>
           </div>
           <button
             onClick={onClose}
-            className="text-slate-400 hover:text-slate-700 p-1.5 rounded-xl hover:bg-slate-100 cursor-pointer"
+            className="text-[#737373] hover:text-[#202020] p-1.5 rounded-md hover:bg-[#F7F7F7] cursor-pointer"
           >
-            <X size={19} />
+            <X size={18} />
           </button>
         </div>
 
         {/* Staff Snapshot Card */}
-        <div className="bg-slate-50 border border-slate-200 rounded-xl p-3.5 mb-4 flex items-center justify-between gap-3 text-xs">
+        <div className="bg-[#F7F7F7] border border-[#D9D9D9] rounded-md p-3.5 mb-4 flex items-center justify-between gap-3 text-xs">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-full bg-slate-900 text-amber-300 font-black text-sm flex items-center justify-center shrink-0">
+            <div className="w-10 h-10 rounded-md bg-white border border-[#D9D9D9] text-[#151B4B] font-bold text-sm flex items-center justify-center shrink-0">
               {staff.fullName?.[0] || 'S'}
             </div>
             <div>
-              <p className="font-black text-slate-900 text-sm">{staff.fullName}</p>
-              <div className="flex items-center gap-2 text-[11px] text-slate-500 font-semibold mt-0.5">
-                <span className="font-mono font-bold text-blue-900">{staff.employeeId}</span>
+              <p className="font-bold text-[#202020] text-sm">{staff.fullName}</p>
+              <div className="flex items-center gap-2 text-[11px] text-[#737373] font-medium mt-0.5">
+                <span className="font-mono font-semibold text-[#151B4B]">{staff.employeeId}</span>
                 <span>•</span>
                 <span>{staff.role} ({staff.department || 'General'})</span>
               </div>
             </div>
           </div>
-          <span className="px-2.5 py-1 rounded-full text-[10px] font-bold bg-blue-100 text-blue-800">
+          <span className="px-2.5 py-1 rounded text-[10px] font-semibold bg-white border border-[#D9D9D9] text-[#202020]">
             {staff.employmentType || 'Full-Time'}
           </span>
         </div>
 
         {/* Mode Toggle Tabs */}
-        <div className="flex items-center gap-2 border-b border-slate-200 pb-2 mb-4 text-xs font-bold">
+        <div className="flex items-center gap-2 border-b border-[#D9D9D9] pb-2 mb-4 text-xs font-semibold">
           <button
             onClick={() => setActiveTab('relieve')}
-            className={`px-3.5 py-1.5 rounded-xl transition-all cursor-pointer flex items-center gap-1.5 ${
+            className={`px-3.5 py-1.5 rounded-md transition-colors cursor-pointer flex items-center gap-1.5 ${
               activeTab === 'relieve'
-                ? 'bg-slate-900 text-white shadow-sm'
-                : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
+                ? 'bg-[#151B4B] text-white'
+                : 'text-[#737373] hover:text-[#202020] hover:bg-[#F7F7F7]'
             }`}
           >
-            <Award size={14} className="text-amber-400" />
+            <Award size={14} />
             <span>Relieve & Issue Experience Letter (Recommended)</span>
           </button>
           <button
@@ -250,16 +250,16 @@ const RemoveStaffModal = ({ staff, onClose, onSuccess, onOpenExperienceLetter })
               <button
                 type="button"
                 onClick={onClose}
-                className="px-4 py-2 border border-slate-200 rounded-xl text-slate-600 font-bold hover:bg-slate-50 cursor-pointer text-xs"
+                className="swiss-btn-secondary cursor-pointer text-xs"
               >
                 Cancel
               </button>
               <button
                 type="submit"
                 disabled={loading}
-                className="bg-gradient-to-r from-blue-900 to-indigo-900 hover:from-blue-800 text-white font-black px-5 py-2 rounded-xl text-xs uppercase tracking-wider flex items-center gap-2 shadow-md cursor-pointer disabled:opacity-60"
+                className="swiss-btn-primary text-xs flex items-center gap-2 cursor-pointer disabled:opacity-60"
               >
-                <Award size={15} className="text-amber-300" />
+                <Award size={15} />
                 <span>{loading ? 'Processing...' : 'Relieve & Issue Experience Letter'}</span>
               </button>
             </div>

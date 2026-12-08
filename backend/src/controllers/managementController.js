@@ -1,8 +1,12 @@
 const mongoose = require('mongoose');
+const fs = require('fs');
+const path = require('path');
 const GalleryImage = require('../models/GalleryImage');
 const Announcement = require('../models/Announcement');
 const Job = require('../models/Job');
 const ContactMessage = require('../models/ContactMessage');
+const AdmissionAppointment = require('../models/AdmissionAppointment');
+const JobApplication = require('../models/JobApplication');
 const { readStore, writeStore, isDbConnected } = require('../utils/dataStore');
 const { clearCache } = require('../utils/cache');
 
@@ -339,9 +343,166 @@ const deleteMessage = async (req, res) => {
   }
 };
 
+// --- Admission Appointments Management ---
+const getAdmissionAppointments = async (req, res) => {
+  try {
+    if (isDbConnected()) {
+      const items = await AdmissionAppointment.find().sort({ createdAt: -1 }).lean();
+      return res.json(items);
+    }
+    const store = readStore();
+    res.json(store.admissionAppointments || []);
+  } catch (error) {
+    const store = readStore();
+    res.json(store.admissionAppointments || []);
+  }
+};
+
+const updateAdmissionAppointmentStatus = async (req, res) => {
+  try {
+    const { id } = req.params;
+    const { status } = req.body;
+    const allowedStatuses = ['Pending', 'Confirmed', 'Completed', 'Cancelled'];
+    if (!allowedStatuses.includes(status)) {
+      return res.status(400).json({ message: 'Invalid appointment status' });
+    }
+
+    const store = readStore();
+    const item = (store.admissionAppointments || []).find((a) => String(a._id) === String(id));
+    if (item) item.status = status;
+    writeStore(store);
+
+    if (isDbConnected()) {
+      try {
+        if (mongoose.Types.ObjectId.isValid(id)) {
+          await AdmissionAppointment.findByIdAndUpdate(id, { status });
+        }
+      } catch (err) {
+        console.warn('Atlas update appointment status notice:', err.message);
+      }
+    }
+
+    res.json({ success: true, status });
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+};
+
+const deleteAdmissionAppointment = async (req, res) => {
+  try {
+    const { id } = req.params;
+    const store = readStore();
+    store.admissionAppointments = (store.admissionAppointments || []).filter((a) => String(a._id) !== String(id));
+    writeStore(store);
+
+    if (isDbConnected()) {
+      try {
+        if (mongoose.Types.ObjectId.isValid(id)) {
+          await AdmissionAppointment.findByIdAndDelete(id);
+        } else {
+          await AdmissionAppointment.deleteMany({ _id: id });
+        }
+      } catch (err) {
+        console.warn('Atlas delete appointment notice:', err.message);
+      }
+    }
+
+    res.json({ success: true, message: 'Appointment deleted' });
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+};
+
+// --- Job Applications Management ---
+const getJobApplications = async (req, res) => {
+  try {
+    if (isDbConnected()) {
+      const items = await JobApplication.find().sort({ createdAt: -1 }).lean();
+      return res.json(items);
+    }
+    const store = readStore();
+    res.json(store.jobApplications || []);
+  } catch (error) {
+    const store = readStore();
+    res.json(store.jobApplications || []);
+  }
+};
+
+const updateJobApplicationStatus = async (req, res) => {
+  try {
+    const { id } = req.params;
+    const { status } = req.body;
+    const allowedStatuses = ['New', 'Reviewed', 'Shortlisted', 'Rejected'];
+    if (!allowedStatuses.includes(status)) {
+      return res.status(400).json({ message: 'Invalid application status' });
+    }
+
+    const store = readStore();
+    const item = (store.jobApplications || []).find((a) => String(a._id) === String(id));
+    if (item) item.status = status;
+    writeStore(store);
+
+    if (isDbConnected()) {
+      try {
+        if (mongoose.Types.ObjectId.isValid(id)) {
+          await JobApplication.findByIdAndUpdate(id, { status });
+        }
+      } catch (err) {
+        console.warn('Atlas update job application status notice:', err.message);
+      }
+    }
+
+    res.json({ success: true, status });
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+};
+
+const deleteJobApplication = async (req, res) => {
+  try {
+    const { id } = req.params;
+    const store = readStore();
+    const target = (store.jobApplications || []).find((a) => String(a._id) === String(id));
+    let resumeUrlToDelete = target?.resumeUrl;
+
+    store.jobApplications = (store.jobApplications || []).filter((a) => String(a._id) !== String(id));
+    writeStore(store);
+
+    if (isDbConnected()) {
+      try {
+        if (mongoose.Types.ObjectId.isValid(id)) {
+          const deletedDoc = await JobApplication.findByIdAndDelete(id);
+          if (deletedDoc?.resumeUrl) resumeUrlToDelete = deletedDoc.resumeUrl;
+        } else {
+          await JobApplication.deleteMany({ _id: id });
+        }
+      } catch (err) {
+        console.warn('Atlas delete job application notice:', err.message);
+      }
+    }
+
+    if (resumeUrlToDelete && resumeUrlToDelete.startsWith('/uploads/resumes/')) {
+      const filePath = path.resolve(__dirname, '../../', resumeUrlToDelete.replace(/^\//, ''));
+      if (fs.existsSync(filePath)) {
+        try {
+          fs.unlinkSync(filePath);
+        } catch {
+          // Non-fatal file removal
+        }
+      }
+    }
+
+    res.json({ success: true, message: 'Job application deleted' });
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+};
+
 module.exports = {
   getImages, addImage, deleteImage,
   getAnnouncements, addAnnouncement, deleteAnnouncement,
   getJobs, addJob, deleteJob,
-  getMessages, markMessageRead, deleteMessage
+  getMessages, markMessageRead, deleteMessage,
+  getAdmissionAppointments, updateAdmissionAppointmentStatus, deleteAdmissionAppointment,
+  getJobApplications, updateJobApplicationStatus, deleteJobApplication,
 };

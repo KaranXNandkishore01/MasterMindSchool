@@ -153,60 +153,59 @@ const ManageAttendance = () => {
   return (
     <div className="space-y-6">
       {/* Top Banner */}
-      <div className="bg-gradient-to-r from-slate-900 via-blue-950 to-slate-900 text-white rounded-2xl sm:rounded-3xl p-5 sm:p-8 border border-white/10 shadow-lg relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-80 h-80 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
-        <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-5 sm:gap-6">
+      <div className="swiss-card p-6 sm:p-8">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-5">
           <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-emerald-300 text-[11px] sm:text-xs font-bold uppercase tracking-wider mb-2">
-              <Sparkles size={13} /> Attendance Engine
-            </div>
-            <h1 className="text-xl sm:text-2xl md:text-3xl font-extrabold tracking-tight">
+            <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#151B4B] block mb-1.5">
+              Attendance Engine
+            </span>
+            <h1 className="text-2xl sm:text-3xl font-bold tracking-[-0.025em] text-[#202020]">
               Daily Class Attendance
             </h1>
-            <p className="text-slate-300 text-xs sm:text-sm mt-1 max-w-2xl leading-relaxed">
+            <p className="text-[#737373] text-xs sm:text-sm mt-1 max-w-2xl leading-relaxed">
               Mark and record instant daily attendance with 1-click absent-toggle for all sections.
             </p>
           </div>
 
-          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 sm:gap-3 w-full sm:w-auto">
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 w-full sm:w-auto">
             <button
               onClick={handleDownloadExcel}
               disabled={downloadingExcel}
-              className="bg-white/10 hover:bg-white/20 text-white font-extrabold px-4 py-2.5 sm:py-3 rounded-xl transition-all border border-white/20 flex items-center justify-center gap-2 text-xs uppercase tracking-wider cursor-pointer"
+              className="swiss-btn-secondary px-4 py-2.5 flex items-center justify-center gap-2 text-xs uppercase tracking-wider cursor-pointer"
             >
-              <Download size={16} /> {downloadingExcel ? 'Exporting...' : 'Excel Report'}
+              <Download size={15} className="text-[#151B4B]" /> {downloadingExcel ? 'Exporting...' : 'Excel Report'}
             </button>
             <button
               onClick={handleSave}
               disabled={saving || loading}
-              className="bg-gradient-to-r from-emerald-400 to-teal-500 hover:from-emerald-300 hover:to-teal-400 text-slate-950 font-extrabold px-5 sm:px-6 py-2.5 sm:py-3 rounded-xl transition-all shadow-md shadow-emerald-500/20 flex items-center justify-center gap-2 text-xs uppercase tracking-wider cursor-pointer disabled:opacity-50"
+              className="swiss-btn-primary px-5 py-2.5 flex items-center justify-center gap-2 text-xs uppercase tracking-wider cursor-pointer disabled:opacity-50"
             >
-              <Save size={16} /> {saving ? 'Saving...' : 'Save Attendance'}
+              <Save size={15} /> {saving ? 'Saving...' : 'Save Attendance'}
             </button>
           </div>
         </div>
 
         {/* Live Attendance Rate Bar */}
-        <div className="mt-5 sm:mt-8 pt-4 sm:pt-6 border-t border-white/10 grid grid-cols-2 sm:grid-cols-5 gap-2.5 sm:gap-4 text-center">
-          <div className="bg-white/5 p-2.5 sm:p-3 rounded-xl sm:rounded-2xl border border-white/5">
-            <span className="text-[10px] sm:text-[11px] font-bold uppercase text-slate-400 block">Enrolled in Sec</span>
-            <span className="text-lg sm:text-xl font-black text-white">{total}</span>
+        <div className="mt-6 pt-5 border-t border-[#D9D9D9] grid grid-cols-2 sm:grid-cols-5 gap-3 text-center tabular-nums">
+          <div className="bg-[#F7F7F7] p-3 rounded-md border border-[#D9D9D9]">
+            <span className="text-[10px] font-semibold uppercase text-[#737373] block">Enrolled in Sec</span>
+            <span className="text-lg font-bold text-[#202020]">{total}</span>
           </div>
-          <div className="bg-emerald-500/10 p-2.5 sm:p-3 rounded-xl sm:rounded-2xl border border-emerald-500/20">
-            <span className="text-[10px] sm:text-[11px] font-bold uppercase text-emerald-300 block">Present</span>
-            <span className="text-lg sm:text-xl font-black text-emerald-400">{presentCount}</span>
+          <div className="bg-emerald-50 p-3 rounded-md border border-emerald-200">
+            <span className="text-[10px] font-semibold uppercase text-emerald-700 block">Present</span>
+            <span className="text-lg font-bold text-emerald-700">{presentCount}</span>
           </div>
-          <div className="bg-rose-500/10 p-2.5 sm:p-3 rounded-xl sm:rounded-2xl border border-rose-500/20">
-            <span className="text-[10px] sm:text-[11px] font-bold uppercase text-rose-300 block">Absent</span>
-            <span className="text-lg sm:text-xl font-black text-rose-400">{absentCount}</span>
+          <div className="bg-red-50 p-3 rounded-md border border-red-200">
+            <span className="text-[10px] font-semibold uppercase text-red-700 block">Absent</span>
+            <span className="text-lg font-bold text-red-700">{absentCount}</span>
           </div>
-          <div className="bg-amber-500/10 p-2.5 sm:p-3 rounded-xl sm:rounded-2xl border border-amber-500/20">
-            <span className="text-[10px] sm:text-[11px] font-bold uppercase text-amber-300 block">Late / Leave</span>
-            <span className="text-lg sm:text-xl font-black text-amber-400">{lateCount + leaveCount}</span>
+          <div className="bg-amber-50 p-3 rounded-md border border-amber-200">
+            <span className="text-[10px] font-semibold uppercase text-amber-800 block">Late / Leave</span>
+            <span className="text-lg font-bold text-amber-800">{lateCount + leaveCount}</span>
           </div>
-          <div className="bg-blue-500/10 p-2.5 sm:p-3 rounded-xl sm:rounded-2xl border border-blue-500/20 col-span-2 sm:col-span-1">
-            <span className="text-[10px] sm:text-[11px] font-bold uppercase text-blue-300 block">Attendance Rate</span>
-            <span className="text-lg sm:text-xl font-black text-white">{percentage}%</span>
+          <div className="bg-[#EEF0F8] p-3 rounded-md border border-[#151B4B]/20 col-span-2 sm:col-span-1">
+            <span className="text-[10px] font-semibold uppercase text-[#151B4B] block">Attendance Rate</span>
+            <span className="text-lg font-bold text-[#151B4B]">{percentage}%</span>
           </div>
         </div>
       </div>

@@ -1,6 +1,7 @@
 const Student = require('../models/Student');
 const Attendance = require('../models/Attendance');
 const FeeRecord = require('../models/FeeRecord');
+const StudentPerformance = require('../models/StudentPerformance');
 const { getCache, setCache, clearCache, invalidateCache } = require('../utils/cache');
 
 // ReDoS prevention helper: escapes special regex control characters
@@ -252,11 +253,17 @@ exports.createStudent = async (req, res) => {
       academicYear = '2026-2027',
     } = req.body;
 
-    // Generate scholar number if not provided
+    // Generate next unique scholar number from highest existing sequence
     let finalScholarNo = scholarNo;
     if (!finalScholarNo) {
-      const count = await Student.countDocuments();
-      const seq = String(count + 1).padStart(4, '0');
+      const latestStudent = await Student.findOne({ scholarNo: /^MMPS-2026-\d+$/i })
+        .sort({ scholarNo: -1 })
+        .select('scholarNo')
+        .lean();
+      const lastSeq = latestStudent
+        ? parseInt(latestStudent.scholarNo.split('-').pop(), 10) || 0
+        : 0;
+      const seq = String(lastSeq + 1).padStart(4, '0');
       finalScholarNo = `MMPS-2026-${seq}`;
     }
 
@@ -326,6 +333,8 @@ exports.createStudent = async (req, res) => {
       dueAmount: baseFee,
       status: 'Unpaid',
     });
+
+    invalidateCache('erp_overview');
 
     res.status(201).json({
       success: true,
@@ -407,6 +416,9 @@ exports.deleteStudent = async (req, res) => {
       // Complete permanent removal
       await Student.findByIdAndDelete(req.params.id);
       await FeeRecord.deleteMany({ student: req.params.id });
+      await StudentPerformance.deleteMany({
+        $or: [{ student: req.params.id }, { scholarNo: student.scholarNo }],
+      });
       invalidateCache('erp_overview');
       return res.json({
         success: true,
@@ -839,7 +851,7 @@ exports.getFeeRecords = async (req, res) => {
       ];
     }
 
-    const [fees, total] = await Promise.all([
+    const [fees, total, summaryAgg] = await Promise.all([
       FeeRecord.find(query)
         .sort({ class: 1, section: 1, scholarNo: 1 })
         .skip(skip)
@@ -847,11 +859,33 @@ exports.getFeeRecords = async (req, res) => {
         .populate('student', 'parentPhone fatherName address')
         .lean(),
       FeeRecord.countDocuments(query),
+      FeeRecord.aggregate([
+        { $match: query },
+        {
+          $group: {
+            _id: null,
+            totalExpected: {
+              $sum: {
+                $max: [0, { $subtract: [{ $add: [{ $ifNull: ['$totalFee', 0] }, { $ifNull: ['$fine', 0] }] }, { $ifNull: ['$discount', 0] }] }],
+              },
+            },
+            totalCollected: { $sum: { $ifNull: ['$paidAmount', 0] } },
+            totalDue: { $sum: { $ifNull: ['$dueAmount', 0] } },
+          },
+        },
+      ]),
     ]);
+
+    const summary = summaryAgg[0] || { totalExpected: 0, totalCollected: 0, totalDue: 0 };
 
     res.json({
       success: true,
       data: fees,
+      summary: {
+        totalExpected: summary.totalExpected || 0,
+        totalCollected: summary.totalCollected || 0,
+        totalDue: summary.totalDue || 0,
+      },
       pagination: {
         total,
         page,

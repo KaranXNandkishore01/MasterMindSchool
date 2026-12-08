@@ -1,17 +1,18 @@
 import { useState, useEffect, useRef } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { useSelector, useDispatch } from 'react-redux';
-import { login, reset } from '../../features/auth/authSlice';
-import { Lock, Mail, GraduationCap, Eye, EyeOff } from 'lucide-react';
+import { login, clearError, reset } from '../../features/auth/authSlice';
+import { Lock, Mail, GraduationCap, Eye, EyeOff, AlertCircle } from 'lucide-react';
 
 const Login = () => {
-  const [formData, setFormData] = useState({ 
-    managementId: '', 
-    password: '' 
+  const [formData, setFormData] = useState({
+    managementId: '',
+    password: ''
   });
   const [showPassword, setShowPassword] = useState(false);
   const [isReadOnly, setIsReadOnly] = useState(true);
-  
+  const [errorNotice, setErrorNotice] = useState('');
+
   const idInputRef = useRef(null);
   const { managementId, password } = formData;
 
@@ -23,16 +24,15 @@ const Login = () => {
   );
 
   useEffect(() => {
-    // Clear any previously saved credential traces so the login page always opens completely empty
     localStorage.removeItem('rememberedMgmtId');
-  }, []);
+    return () => {
+      dispatch(reset());
+    };
+  }, [dispatch]);
 
   useEffect(() => {
-    if (isError) {
-      console.error(message);
-    }
-
     if (isSuccess || user) {
+      dispatch(reset());
       if (user?.role === 'Teacher') {
         navigate('/teacher/dashboard');
       } else if (user?.role === 'Management' || user?.role === 'Admin') {
@@ -41,11 +41,11 @@ const Login = () => {
         navigate('/');
       }
     }
-
-    dispatch(reset());
-  }, [user, isError, isSuccess, message, navigate, dispatch]);
+  }, [user, isSuccess, navigate, dispatch]);
 
   const onChange = (e) => {
+    if (errorNotice) setErrorNotice('');
+    if (isError) dispatch(clearError());
     setFormData((prevState) => ({
       ...prevState,
       [e.target.name]: e.target.value,
@@ -54,8 +54,9 @@ const Login = () => {
 
   const onSubmit = async (e) => {
     e.preventDefault();
-    
-    // Trim inputs to handle accidental spaces
+    setErrorNotice('');
+    dispatch(clearError());
+
     const trimmedId = managementId.trim();
     const trimmedPassword = password.trim();
 
@@ -63,84 +64,90 @@ const Login = () => {
       return;
     }
 
-    // Ensure no credentials linger in localStorage
     localStorage.removeItem('rememberedMgmtId');
 
     const userData = { managementId: trimmedId, password: trimmedPassword };
     const result = await dispatch(login(userData));
     if (login.rejected.match(result)) {
+      setErrorNotice(result.payload || 'Wrong password');
       setFormData((prev) => ({ ...prev, password: '' }));
     }
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-900 via-blue-800 to-blue-950 flex flex-col justify-center py-12 sm:px-6 lg:px-8 relative overflow-hidden">
-      <div className="absolute top-0 left-0 w-64 h-64 bg-yellow-400 rounded-full mix-blend-multiply filter blur-3xl opacity-20 -translate-x-1/2 -translate-y-1/2 animate-pulse"></div>
-      <div className="absolute bottom-0 right-0 w-64 h-64 bg-blue-400 rounded-full mix-blend-multiply filter blur-3xl opacity-20 translate-x-1/2 translate-y-1/2 animate-pulse delay-1000"></div>
-
-      <div className="sm:mx-auto sm:w-full sm:max-w-md relative z-10">
-        <div className="flex justify-center flex-col items-center">
-          <div className="w-20 h-20 bg-white rounded-2xl flex items-center justify-center shadow-xl mb-4 transform -rotate-6">
-             <GraduationCap className="w-12 h-12 text-yellow-500" />
-          </div>
-          <h2 className="mt-2 text-center text-3xl font-extrabold text-white tracking-tight">
-             Portal Login
-          </h2>
-          <p className="mt-2 text-center text-sm text-blue-200 uppercase tracking-widest font-semibold">
-            MMPS Management System
-          </p>
+    <div className="min-h-screen bg-[#F7F7F7] text-[#202020] flex flex-col justify-center py-12 px-4 sm:px-6 lg:px-8">
+      <div className="sm:mx-auto sm:w-full sm:max-w-md text-center">
+        <div className="w-12 h-12 bg-[#151B4B] rounded-lg mx-auto flex items-center justify-center text-white mb-4">
+          <GraduationCap className="w-6 h-6" strokeWidth={1.75} />
         </div>
+        <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#151B4B] block mb-1">
+          MMPS Enterprise System
+        </span>
+        <h2 className="text-2xl sm:text-3xl font-bold text-[#202020] tracking-[-0.025em]">
+          Portal Sign In
+        </h2>
       </div>
 
-      <div className="mt-8 sm:mx-auto sm:w-full sm:max-w-md relative z-10 px-4 sm:px-0">
-        <div className="bg-white py-10 px-6 sm:px-10 shadow-2xl rounded-3xl sm:rounded-[2rem] border border-gray-100 backdrop-blur-xl bg-opacity-95">
-          <form className="space-y-6" onSubmit={onSubmit} autoComplete="off">
-            {/* Decoy fields to swallow aggressive browser auto-fill heuristics */}
+      <div className="mt-6 sm:mx-auto sm:w-full sm:max-w-md">
+        <div className="bg-white py-8 px-6 sm:px-8 rounded-lg border border-[#D9D9D9] shadow-sm">
+          <form className="space-y-5" onSubmit={onSubmit} autoComplete="off">
             <input type="text" name="decoy_username" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
             <input type="password" name="decoy_password" tabIndex={-1} autoComplete="new-password" className="hidden" aria-hidden="true" />
-            
-            {/* Quick Role Selection Pills (Only fills User ID; Password stays empty for security) */}
-            <div className="bg-slate-50 p-3 rounded-2xl border border-slate-200">
-              <span className="block text-center text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2">
+
+            {/* Quick Role Selection Pills */}
+            <div className="bg-[#F7F7F7] p-3 rounded-md border border-[#D9D9D9]">
+              <span className="block text-center text-[10px] font-semibold uppercase tracking-[0.12em] text-[#737373] mb-2">
                 Quick Role Selector
               </span>
               <div className="grid grid-cols-2 gap-2">
                 <button
                   type="button"
                   onClick={() => {
+                    setErrorNotice('');
+                    dispatch(clearError());
                     setIsReadOnly(false);
                     setFormData({ managementId: 'teacher_mmps', password: '' });
                   }}
-                  className="px-2.5 py-2 text-xs font-bold rounded-xl bg-blue-50 text-blue-800 hover:bg-blue-100 border border-blue-200 transition-all text-center cursor-pointer"
+                  className="px-3 py-2 text-xs font-semibold rounded-md bg-white text-[#202020] hover:border-[#151B4B] hover:text-[#151B4B] border border-[#D9D9D9] transition-colors text-center cursor-pointer"
                 >
-                  👩‍🏫 Class Teacher
-                  <span className="block text-[10px] text-blue-600 font-normal mt-0.5">teacher_mmps</span>
+                  Class Teacher
+                  <span className="block text-[10px] text-[#737373] font-normal mt-0.5">teacher_mmps</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => {
+                    setErrorNotice('');
+                    dispatch(clearError());
                     setIsReadOnly(false);
                     setFormData({ managementId: 'mastersagar_mgt', password: '' });
                   }}
-                  className="px-2.5 py-2 text-xs font-bold rounded-xl bg-amber-50 text-amber-900 hover:bg-amber-100 border border-amber-200 transition-all text-center cursor-pointer"
+                  className="px-3 py-2 text-xs font-semibold rounded-md bg-white text-[#202020] hover:border-[#151B4B] hover:text-[#151B4B] border border-[#D9D9D9] transition-colors text-center cursor-pointer"
                 >
-                  🏛️ Management
-                  <span className="block text-[10px] text-amber-700 font-normal mt-0.5">mastersagar_mgt</span>
+                  Management
+                  <span className="block text-[10px] text-[#737373] font-normal mt-0.5">mastersagar_mgt</span>
                 </button>
               </div>
             </div>
 
-            {isError && (
-              <div className="bg-red-50 border-l-4 border-red-500 p-4 mb-4 rounded-r-lg">
-                <p className="text-sm text-red-700 font-medium">{message}</p>
+            {(errorNotice || (isError && message)) && (
+              <div
+                role="alert"
+                className="flex items-center gap-2.5 bg-red-50 border border-red-300 px-3.5 py-2.5 rounded-md animate-fade-in"
+              >
+                <AlertCircle className="h-4 w-4 text-red-600 shrink-0" />
+                <p className="text-xs sm:text-sm text-red-700 font-semibold">
+                  {errorNotice || message}
+                </p>
               </div>
             )}
 
             <div>
-              <label className="block text-sm font-bold text-gray-700 mb-2">Management ID</label>
-              <div className="mt-1 relative rounded-md shadow-sm">
+              <label className="block text-[11px] font-semibold uppercase tracking-[0.08em] text-[#737373] mb-1.5">
+                Management ID
+              </label>
+              <div className="relative">
                 <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                  <Mail className="h-5 w-5 text-gray-400" />
+                  <Mail className="h-4 w-4 text-[#737373]" strokeWidth={1.75} />
                 </div>
                 <input
                   ref={idInputRef}
@@ -155,7 +162,7 @@ const Login = () => {
                   autoCorrect="off"
                   autoCapitalize="none"
                   spellCheck="false"
-                  className="focus:ring-2 flex-1 block w-full rounded-xl sm:text-sm border-gray-300 px-4 py-3 pl-10 focus:ring-blue-500 focus:border-blue-500 bg-gray-50 text-gray-900 border outline-none transition-all focus:bg-white"
+                  className="swiss-input block w-full text-sm px-3.5 py-2.5 pl-10"
                   placeholder="e.g. teacher_mmps or mastersagar_mgt"
                   required
                 />
@@ -163,13 +170,15 @@ const Login = () => {
             </div>
 
             <div>
-              <label className="block text-sm font-bold text-gray-700 mb-2">Password</label>
-              <div className="mt-1 relative rounded-md shadow-sm">
+              <label className="block text-[11px] font-semibold uppercase tracking-[0.08em] text-[#737373] mb-1.5">
+                Password
+              </label>
+              <div className="relative">
                 <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                  <Lock className="h-5 w-5 text-gray-400" />
+                  <Lock className="h-4 w-4 text-[#737373]" strokeWidth={1.75} />
                 </div>
                 <input
-                  type={showPassword ? "text" : "password"}
+                  type={showPassword ? 'text' : 'password'}
                   name="password"
                   value={password}
                   onChange={onChange}
@@ -180,46 +189,37 @@ const Login = () => {
                   autoCorrect="off"
                   autoCapitalize="none"
                   spellCheck="false"
-                  className="focus:ring-2 flex-1 block w-full rounded-xl sm:text-sm border-gray-300 px-4 py-3 pl-10 pr-10 focus:ring-blue-500 focus:border-blue-500 bg-gray-50 text-gray-900 border outline-none transition-all focus:bg-white"
+                  className="swiss-input block w-full text-sm px-3.5 py-2.5 pl-10 pr-10"
                   placeholder="Enter your password"
                   required
                 />
-                <div 
-                  className="absolute inset-y-0 right-0 pr-3 flex items-center cursor-pointer text-gray-400 hover:text-blue-500 transition-colors"
+                <button
+                  type="button"
+                  aria-label="Toggle password visibility"
+                  className="absolute inset-y-0 right-0 pr-3 flex items-center cursor-pointer text-[#737373] hover:text-[#202020]"
                   onClick={() => setShowPassword(!showPassword)}
                 >
-                  {showPassword ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
-                </div>
+                  {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                </button>
               </div>
             </div>
 
-            <div className="flex items-center justify-end mt-1">
-              <div className="text-sm">
-                <a href="#" className="font-semibold text-blue-600 hover:text-blue-500 transition-colors">
-                  Forgot password?
-                </a>
-              </div>
-            </div>
+            <button
+              type="submit"
+              disabled={isLoading}
+              className="w-full swiss-btn-primary py-2.5 px-4 text-sm flex justify-center items-center cursor-pointer disabled:opacity-50"
+            >
+              {isLoading ? (
+                <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
+              ) : (
+                'Sign In'
+              )}
+            </button>
 
-            <div className="pt-2">
-              <button
-                type="submit"
-                disabled={isLoading}
-                className="w-full flex justify-center py-3.5 px-4 border border-transparent rounded-xl shadow-lg text-sm font-bold text-blue-900 bg-yellow-500 hover:bg-yellow-400 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-yellow-500 transition-all transform hover:-translate-y-0.5 cursor-pointer disabled:opacity-50"
-              >
-                {isLoading ? (
-                   <div className="w-5 h-5 border-2 border-blue-900 border-t-transparent rounded-full animate-spin"></div>
-                ) : "Secure Login"}
-              </button>
-            </div>
-            
-            <div className="mt-6 text-center text-xs text-gray-500">
-               Support Line: <span className="font-semibold text-gray-700">1800-MMPS-HELP</span>
-            </div>
-
-            <div className="mt-4 text-center text-xs">
-              <Link to="/" className="text-gray-400 hover:text-gray-600 transition-colors">
-                ← Return to MMPS Home
+            <div className="pt-4 border-t border-[#D9D9D9] flex items-center justify-between text-xs text-[#737373]">
+              <span>Support: <span className="font-semibold text-[#202020]">1800-MMPS-HELP</span></span>
+              <Link to="/" className="text-[#151B4B] hover:underline font-medium">
+                Return Home
               </Link>
             </div>
           </form>

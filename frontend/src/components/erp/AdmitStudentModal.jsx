@@ -187,20 +187,20 @@ const AdmitStudentModal = ({ isOpen, onClose, onAdmit }) => {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-950/80 backdrop-blur-sm animate-fade-in overflow-y-auto"
+      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-[#202020]/40 backdrop-blur-[2px] animate-fade-in overflow-y-auto"
       onClick={onClose}
     >
       <div
-        className="bg-white rounded-3xl max-w-3xl w-full p-5 sm:p-8 shadow-2xl border border-slate-100 relative animate-scale-in max-h-[94vh] overflow-y-auto flex flex-col"
+        className="bg-white rounded-lg max-w-3xl w-full p-5 sm:p-7 shadow-lg border border-[#D9D9D9] relative animate-scale-in max-h-[94vh] overflow-y-auto flex flex-col"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Top Header */}
-        <div className="flex items-start justify-between pb-4 border-b border-slate-100">
+        <div className="flex items-start justify-between pb-4 border-b border-[#D9D9D9]">
           <div>
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-50 text-amber-900 border border-amber-200 text-[10px] font-extrabold uppercase tracking-wider mb-1.5">
+            <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-[#F7F7F7] text-[#151B4B] border border-[#D9D9D9] text-[10px] font-semibold uppercase tracking-wider mb-1.5">
               <Sparkles size={12} /> School ERP Admission Portal
             </div>
-            <h2 className="text-xl sm:text-2xl font-black text-slate-950 tracking-tight">
+            <h2 className="text-xl sm:text-2xl font-bold text-[#202020] tracking-tight">
               Admit New Student (Session 2026-27)
             </h2>
             <p className="text-xs text-slate-500 mt-0.5">
@@ -958,7 +958,7 @@ const AdmitStudentModal = ({ isOpen, onClose, onAdmit }) => {
                     else if (activeTab === 'personal') setActiveTab('parents');
                     else if (activeTab === 'parents') setActiveTab('previous');
                   }}
-                  className="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold cursor-pointer shadow"
+                  className="swiss-btn-primary text-xs cursor-pointer"
                 >
                   Next Step
                 </button>
@@ -966,7 +966,7 @@ const AdmitStudentModal = ({ isOpen, onClose, onAdmit }) => {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="bg-gradient-to-r from-amber-400 via-yellow-400 to-amber-500 hover:from-amber-300 text-slate-950 font-black px-6 py-2.5 rounded-xl text-xs uppercase tracking-wider shadow-md shadow-amber-500/20 cursor-pointer disabled:opacity-50"
+                  className="swiss-btn-primary text-xs cursor-pointer disabled:opacity-50"
                 >
                   {isSubmitting ? 'Registering...' : 'Confirm & Admit Student'}
                 </button>

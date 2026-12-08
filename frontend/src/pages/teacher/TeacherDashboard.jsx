@@ -29,6 +29,7 @@ import {
   ShieldAlert
 } from 'lucide-react';
 import sitelogo from '../../assets/sitelogo.png';
+import AcademicOperationsHub from '../../components/academic/AcademicOperationsHub';
 
 const CLASSES = [
   'Nursery', 'LKG', 'UKG',
@@ -422,35 +423,35 @@ const TeacherDashboard = () => {
   });
 
   return (
-    <div className="min-h-screen bg-slate-100/70 text-slate-900 pb-16 font-sans">
+    <div className="min-h-screen bg-[#F7F7F7] text-[#202020] pb-16 font-sans">
       {/* Top Navbar */}
-      <header className="bg-slate-900 text-white border-b border-slate-800 sticky top-0 z-40 shadow-md">
+      <header className="bg-white text-[#202020] border-b border-[#D9D9D9] sticky top-0 z-40">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <img src={sitelogo} alt="MMPS Logo" className="h-9 w-auto object-contain bg-white/10 rounded-lg p-1" />
+            <img src={sitelogo} alt="MMPS Logo" className="h-9 w-auto object-contain" />
             <div>
-              <span className="text-xs uppercase font-extrabold tracking-wider text-amber-400 block leading-tight">
+              <span className="text-[10px] uppercase font-semibold tracking-[0.12em] text-[#151B4B] block leading-tight">
                 MMPS Teacher Portal
               </span>
-              <h1 className="text-base font-extrabold tracking-tight text-white leading-tight">
+              <h1 className="text-base font-bold tracking-tight text-[#202020] leading-tight">
                 Class Teacher Desk
               </h1>
             </div>
           </div>
 
-          <div className="flex items-center gap-3 sm:gap-4">
-            <div className="hidden sm:flex flex-col text-right">
-              <span className="text-xs font-bold text-slate-200">
+          <div className="flex items-center gap-2.5 sm:gap-3">
+            <div className="hidden sm:flex flex-col text-right mr-1">
+              <span className="text-xs font-semibold text-[#202020]">
                 {user?.name || 'Class Teacher'}
               </span>
-              <span className="text-[11px] text-amber-400 font-semibold">
-                Section: {selectedClass} - {selectedSection}
+              <span className="text-[11px] text-[#737373] font-medium">
+                {selectedClass} - {selectedSection}
               </span>
             </div>
 
             <button
               onClick={handleLogout}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/10 hover:bg-rose-600/80 text-white text-xs font-bold transition-all cursor-pointer border border-white/10"
+              className="swiss-btn-secondary inline-flex items-center gap-1.5 px-3 py-1.5 text-xs cursor-pointer"
               title="Logout from Teacher Portal"
             >
               <LogOut size={14} />
@@ -458,7 +459,7 @@ const TeacherDashboard = () => {
             </button>
             <button
               onClick={handleLogoutAll}
-              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-rose-500/20 hover:bg-rose-600/90 text-rose-200 hover:text-white text-xs font-bold transition-all cursor-pointer border border-rose-500/40"
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md bg-red-50 hover:bg-red-100 text-red-700 text-xs font-medium transition-colors cursor-pointer border border-red-200"
               title="Immediately revoke all active sessions across all devices for teachers and admin"
             >
               <ShieldAlert size={13} />
@@ -471,30 +472,28 @@ const TeacherDashboard = () => {
       {/* Main Container */}
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 space-y-6">
         {/* Welcome & Section Control Banner */}
-        <div className="bg-gradient-to-r from-slate-900 via-blue-950 to-slate-900 text-white rounded-3xl p-6 sm:p-8 border border-white/10 shadow-xl relative overflow-hidden">
-          <div className="absolute top-0 right-0 w-80 h-80 bg-amber-400/10 rounded-full blur-3xl pointer-events-none"></div>
-
-          <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <div className="swiss-card p-6 sm:p-7">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
             <div>
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-400/15 text-amber-300 text-xs font-bold uppercase tracking-wider mb-2 border border-amber-400/20">
-                <Sparkles size={14} /> Dedicated Class Teacher Workspace
-              </div>
-              <h2 className="text-2xl sm:text-3xl font-black tracking-tight">
+              <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#151B4B] block mb-1.5">
+                Class Teacher Workspace
+              </span>
+              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#202020]">
                 Welcome, {user?.name || 'Class Teacher'}
               </h2>
-              <p className="text-slate-300 text-sm mt-1 max-w-2xl">
-                Take daily class attendance, view/update student parent profiles, and download official attendance Excel reports with automatic ₹10/day absent fine integration.
+              <p className="text-[#737373] text-sm mt-1 max-w-2xl">
+                Record daily class attendance, update student &amp; parent profiles, and export attendance Excel sheets with automatic ₹10/day absent fine tracking.
               </p>
             </div>
 
             {/* Class & Section Selector Bar */}
-            <div className="flex flex-wrap items-center gap-3 bg-white/10 backdrop-blur-md p-2.5 rounded-2xl border border-white/10">
+            <div className="flex flex-wrap items-center gap-2.5 bg-[#F7F7F7] p-2.5 rounded-lg border border-[#D9D9D9]">
               <div className="flex items-center gap-2">
-                <span className="text-xs font-extrabold uppercase tracking-wider text-slate-300">Class:</span>
+                <span className="text-[11px] font-semibold uppercase tracking-wider text-[#737373]">Class:</span>
                 <select
                   value={selectedClass}
                   onChange={(e) => setSelectedClass(e.target.value)}
-                  className="bg-slate-900 text-white text-xs font-bold px-3 py-2 rounded-xl border border-white/20 outline-none cursor-pointer hover:bg-slate-800 transition-colors"
+                  className="swiss-input text-xs font-semibold px-3 py-1.5 cursor-pointer"
                 >
                   {CLASSES.map((c) => (
                     <option key={c} value={c}>{c}</option>
@@ -503,11 +502,11 @@ const TeacherDashboard = () => {
               </div>
 
               <div className="flex items-center gap-2">
-                <span className="text-xs font-extrabold uppercase tracking-wider text-slate-300">Section:</span>
+                <span className="text-[11px] font-semibold uppercase tracking-wider text-[#737373]">Section:</span>
                 <select
                   value={selectedSection}
                   onChange={(e) => setSelectedSection(e.target.value)}
-                  className="bg-slate-900 text-white text-xs font-bold px-3 py-2 rounded-xl border border-white/20 outline-none cursor-pointer hover:bg-slate-800 transition-colors"
+                  className="swiss-input text-xs font-semibold px-3 py-1.5 cursor-pointer"
                 >
                   {SECTIONS.map((s) => (
                     <option key={s} value={s}>Section {s}</option>
@@ -517,75 +516,87 @@ const TeacherDashboard = () => {
 
               <button
                 onClick={() => { fetchAttendanceRoster(); fetchStudentsAndSummary(); }}
-                className="p-2 bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold rounded-xl transition-all shadow-sm cursor-pointer"
+                className="swiss-btn-primary p-2 cursor-pointer"
                 title="Refresh Section Data"
               >
-                <RefreshCw size={15} />
+                <RefreshCw size={14} />
               </button>
             </div>
           </div>
 
           {/* Quick Metrics Bar */}
-          <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 sm:gap-4 mt-6 pt-6 border-t border-white/10">
-            <div className="bg-white/5 p-3.5 rounded-2xl border border-white/5">
-              <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Total In Section</span>
-              <p className="text-2xl font-black text-white mt-0.5">{currentTotal} Students</p>
+          <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 mt-6 pt-5 border-t border-[#D9D9D9] tabular-nums">
+            <div className="bg-[#F7F7F7] p-3.5 rounded-md border border-[#D9D9D9]">
+              <span className="text-[10px] font-semibold text-[#737373] uppercase tracking-wider block">Total In Section</span>
+              <p className="text-xl font-bold text-[#202020] mt-0.5">{currentTotal} Students</p>
             </div>
-            <div className="bg-white/5 p-3.5 rounded-2xl border border-white/5">
-              <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Today Present</span>
-              <p className="text-2xl font-black text-emerald-400 mt-0.5">{currentPresent} ({currentPercentage}%)</p>
+            <div className="bg-[#F7F7F7] p-3.5 rounded-md border border-[#D9D9D9]">
+              <span className="text-[10px] font-semibold text-[#737373] uppercase tracking-wider block">Today Present</span>
+              <p className="text-xl font-bold text-emerald-700 mt-0.5">{currentPresent} ({currentPercentage}%)</p>
             </div>
-            <div className="bg-white/5 p-3.5 rounded-2xl border border-white/5">
-              <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Today Absent</span>
-              <p className="text-2xl font-black text-rose-400 mt-0.5">{currentAbsent} Students</p>
+            <div className="bg-[#F7F7F7] p-3.5 rounded-md border border-[#D9D9D9]">
+              <span className="text-[10px] font-semibold text-[#737373] uppercase tracking-wider block">Today Absent</span>
+              <p className="text-xl font-bold text-red-600 mt-0.5">{currentAbsent} Students</p>
             </div>
-            <div className="bg-white/5 p-3.5 rounded-2xl border border-white/5">
-              <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Late / Leave</span>
-              <p className="text-2xl font-black text-amber-300 mt-0.5">{currentLate + currentLeave}</p>
+            <div className="bg-[#F7F7F7] p-3.5 rounded-md border border-[#D9D9D9]">
+              <span className="text-[10px] font-semibold text-[#737373] uppercase tracking-wider block">Late / Leave</span>
+              <p className="text-xl font-bold text-amber-700 mt-0.5">{currentLate + currentLeave}</p>
             </div>
-            <div className="bg-white/5 p-3.5 rounded-2xl border border-white/5 col-span-2 sm:col-span-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Absent Fine Accrued</span>
-              <p className="text-2xl font-black text-amber-400 mt-0.5">₹ {todayFineAccrued} (₹10/day)</p>
+            <div className="bg-[#F7F7F7] p-3.5 rounded-md border border-[#D9D9D9] col-span-2 sm:col-span-1">
+              <span className="text-[10px] font-semibold text-[#737373] uppercase tracking-wider block">Absent Fine</span>
+              <p className="text-xl font-bold text-[#151B4B] mt-0.5">₹ {todayFineAccrued}</p>
             </div>
           </div>
         </div>
 
         {/* Tab Navigation Controls */}
-        <div className="flex border-b border-slate-200 gap-2 sm:gap-4 overflow-x-auto pb-1">
+        <div className="flex border-b border-[#D9D9D9] gap-2 overflow-x-auto pb-2">
           <button
             onClick={() => setActiveTab('attendance')}
-            className={`inline-flex items-center gap-2 px-5 py-3 text-xs sm:text-sm font-extrabold rounded-2xl transition-all cursor-pointer whitespace-nowrap ${
+            className={`inline-flex items-center gap-2 px-4 py-2 text-xs sm:text-sm font-semibold rounded-md transition-colors cursor-pointer whitespace-nowrap border ${
               activeTab === 'attendance'
-                ? 'bg-blue-900 text-white shadow-md'
-                : 'bg-white text-slate-600 hover:bg-slate-50 border border-slate-200'
+                ? 'bg-[#151B4B] text-white border-[#151B4B]'
+                : 'bg-white text-[#737373] hover:text-[#202020] border-[#D9D9D9]'
             }`}
           >
-            <UserCheck size={16} />
-            <span>1. Take Daily Attendance</span>
+            <UserCheck size={15} />
+            <span>1. Daily Attendance</span>
           </button>
 
           <button
             onClick={() => setActiveTab('students')}
-            className={`inline-flex items-center gap-2 px-5 py-3 text-xs sm:text-sm font-extrabold rounded-2xl transition-all cursor-pointer whitespace-nowrap ${
+            className={`inline-flex items-center gap-2 px-4 py-2 text-xs sm:text-sm font-semibold rounded-md transition-colors cursor-pointer whitespace-nowrap border ${
               activeTab === 'students'
-                ? 'bg-blue-900 text-white shadow-md'
-                : 'bg-white text-slate-600 hover:bg-slate-50 border border-slate-200'
+                ? 'bg-[#151B4B] text-white border-[#151B4B]'
+                : 'bg-white text-[#737373] hover:text-[#202020] border-[#D9D9D9]'
             }`}
           >
-            <Users size={16} />
-            <span>2. Student Profiles & Parents Info</span>
+            <Users size={15} />
+            <span>2. Student &amp; Parent Profiles</span>
           </button>
 
           <button
             onClick={() => setActiveTab('summary')}
-            className={`inline-flex items-center gap-2 px-5 py-3 text-xs sm:text-sm font-extrabold rounded-2xl transition-all cursor-pointer whitespace-nowrap ${
+            className={`inline-flex items-center gap-2 px-4 py-2 text-xs sm:text-sm font-semibold rounded-md transition-colors cursor-pointer whitespace-nowrap border ${
               activeTab === 'summary'
-                ? 'bg-blue-900 text-white shadow-md'
-                : 'bg-white text-slate-600 hover:bg-slate-50 border border-slate-200'
+                ? 'bg-[#151B4B] text-white border-[#151B4B]'
+                : 'bg-white text-[#737373] hover:text-[#202020] border-[#D9D9D9]'
             }`}
           >
-            <FileSpreadsheet size={16} />
-            <span>3. Class Attendance Excel Report</span>
+            <FileSpreadsheet size={15} />
+            <span>3. Attendance Report</span>
+          </button>
+
+          <button
+            onClick={() => setActiveTab('academic')}
+            className={`inline-flex items-center gap-2 px-4 py-2 text-xs sm:text-sm font-semibold rounded-md transition-colors cursor-pointer whitespace-nowrap border ${
+              activeTab === 'academic'
+                ? 'bg-[#151B4B] text-white border-[#151B4B]'
+                : 'bg-white text-[#737373] hover:text-[#202020] border-[#D9D9D9]'
+            }`}
+          >
+            <Sparkles size={15} />
+            <span>4. Syllabus, PTM &amp; AI Camera</span>
           </button>
         </div>
 
@@ -638,7 +649,7 @@ const TeacherDashboard = () => {
                   type="button"
                   onClick={handleSaveAttendance}
                   disabled={savingAttendance}
-                  className="px-5 py-2.5 bg-yellow-500 hover:bg-yellow-400 text-slate-950 text-xs font-black rounded-xl shadow-md inline-flex items-center gap-2 transition-all transform hover:-translate-y-0.5 cursor-pointer disabled:opacity-50"
+                  className="swiss-btn-primary px-5 py-2 text-xs inline-flex items-center gap-2 cursor-pointer disabled:opacity-50"
                 >
                   {savingAttendance ? (
                     <RefreshCw size={14} className="animate-spin" />
@@ -1068,16 +1079,29 @@ const TeacherDashboard = () => {
             </div>
           </div>
         )}
+
+        {/* SECTION 4: SYLLABUS, REMARKS, PTM & AI CAMERA ATTENDANCE */}
+        {activeTab === 'academic' && (
+          <div>
+            <AcademicOperationsHub
+              selectedClass={selectedClass}
+              selectedSection={selectedSection}
+              studentsList={studentsList}
+              userRole={user?.role || 'Teacher'}
+              initialTab="syllabus"
+            />
+          </div>
+        )}
       </main>
 
       {/* MODAL: EDIT STUDENT PROFILE */}
       {editingStudent && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-3.5 sm:p-4 bg-slate-950/60 backdrop-blur-sm animate-fade-in"
+          className="fixed inset-0 z-50 flex items-center justify-center p-3.5 sm:p-4 bg-[#202020]/40 backdrop-blur-[2px] animate-fade-in"
           onClick={() => setEditingStudent(null)}
         >
           <div
-            className="bg-white rounded-2xl sm:rounded-3xl max-w-lg w-full p-5 sm:p-8 shadow-2xl border border-slate-100 relative animate-scale-in max-h-[92vh] overflow-y-auto"
+            className="bg-white rounded-lg max-w-lg w-full p-5 sm:p-6 shadow-lg border border-[#D9D9D9] relative animate-scale-in max-h-[92vh] overflow-y-auto"
             onClick={(e) => e.stopPropagation()}
           >
             <button
@@ -1199,14 +1223,14 @@ const TeacherDashboard = () => {
                 <button
                   type="button"
                   onClick={() => setEditingStudent(null)}
-                  className="px-4 py-2.5 rounded-xl border border-slate-200 text-xs font-bold text-slate-600 hover:bg-slate-100 cursor-pointer"
+                  className="swiss-btn-secondary px-4 py-2 text-xs"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={savingProfile}
-                  className="px-5 py-2.5 rounded-xl bg-blue-900 hover:bg-blue-800 text-white text-xs font-black shadow-md cursor-pointer disabled:opacity-50"
+                  className="swiss-btn-primary px-5 py-2 text-xs"
                 >
                   {savingProfile ? 'Updating...' : 'Save Changes'}
                 </button>

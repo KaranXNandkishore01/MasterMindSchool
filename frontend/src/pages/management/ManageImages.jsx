@@ -169,22 +169,22 @@ const ManageImages = () => {
       )}
 
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-slate-200">
+      <div className="swiss-card p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-extrabold text-slate-900 tracking-tight flex items-center gap-2.5">
-            <span className="p-2 rounded-xl bg-blue-50 text-blue-700">
-              <ImageIcon size={24} />
-            </span>
+          <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#151B4B] block mb-1">
+            Campus Media CMS
+          </span>
+          <h1 className="text-2xl font-bold text-[#202020] tracking-tight">
             Campus Gallery Management
           </h1>
-          <p className="text-slate-500 text-sm mt-1">
-            Upload and curate high-resolution photos that automatically update across the public website gallery.
+          <p className="text-[#737373] text-sm mt-1">
+            Upload and curate photos that automatically sync across the public gallery.
           </p>
         </div>
       </div>
 
       {/* Add New Photo Card */}
-      <div className="bg-white rounded-2xl sm:rounded-3xl border border-slate-200/80 shadow-sm p-4.5 sm:p-6 lg:p-8">
+      <div className="swiss-card p-5 sm:p-8">
         <div className="flex items-center gap-2 mb-4 sm:mb-6">
           <Sparkles className="text-amber-500" size={18} />
           <h2 className="text-base sm:text-lg font-extrabold text-slate-900">Upload New Photo</h2>
@@ -254,7 +254,7 @@ const ManageImages = () => {
             <button
               type="submit"
               disabled={uploading}
-              className="w-full sm:w-auto justify-center px-6 py-3 bg-gradient-to-r from-blue-900 to-indigo-900 hover:from-blue-800 hover:to-indigo-800 text-white font-extrabold text-xs uppercase tracking-wider rounded-xl transition-all shadow-md flex items-center gap-2 cursor-pointer disabled:opacity-50"
+              className="w-full sm:w-auto justify-center px-6 py-2.5 swiss-btn-primary text-xs uppercase tracking-wider flex items-center gap-2 cursor-pointer disabled:opacity-50"
             >
               <Plus size={16} />
               <span>{uploading ? 'Publishing...' : 'Add Photo to Gallery'}</span>
@@ -287,7 +287,7 @@ const ManageImages = () => {
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                     onError={(e) => { e.currentTarget.src = '/gallery/schoolphoto.png'; }}
                   />
-                  <span className="absolute top-2 left-2 bg-slate-950/70 text-amber-300 backdrop-blur-sm text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-md">
+                  <span className="absolute top-2 left-2 bg-white/95 text-[#151B4B] border border-[#D9D9D9] text-[10px] font-semibold uppercase px-2 py-0.5 rounded">
                     {img.category || 'Campus'}
                   </span>
                 </div>

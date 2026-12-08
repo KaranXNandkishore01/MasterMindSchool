@@ -1,38 +1,37 @@
-import { X, ArrowRight, GraduationCap, CheckCircle2 } from 'lucide-react';
+import { X, ArrowUpRight, GraduationCap, CheckCircle2 } from 'lucide-react';
+import { Link } from 'react-router-dom';
 
 const AdmissionPopup = ({ isOpen, onClose }) => {
   if (!isOpen) return null;
 
   return (
     <div
-      className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-md animate-fade-in"
+      className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-[#202020]/40 backdrop-blur-[2px] animate-fade-in"
       onClick={onClose}
     >
       <div
-        className="relative w-full max-w-lg bg-white rounded-3xl overflow-hidden shadow-2xl border border-slate-100 transform transition-all animate-scale-in"
+        className="relative w-full max-w-lg bg-white rounded-lg overflow-hidden shadow-xl border border-[#D9D9D9] animate-scale-in"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Header with Dark Modern Navy Gradient */}
-        <div className="bg-gradient-to-br from-slate-950 via-blue-950 to-slate-900 p-8 text-white relative">
-          <div className="absolute top-0 right-0 w-40 h-40 bg-amber-400/10 rounded-full blur-2xl pointer-events-none"></div>
-
+        {/* Header */}
+        <div className="bg-[#F7F7F7] p-6 sm:p-7 border-b border-[#D9D9D9] relative">
           <button
             onClick={onClose}
-            className="absolute top-5 right-5 text-slate-300 hover:text-white bg-white/10 hover:bg-white/20 p-2 rounded-full transition-all border border-white/10"
+            className="absolute top-5 right-5 text-[#737373] hover:text-[#202020] bg-white hover:bg-[#F7F7F7] p-2 rounded-md transition-colors border border-[#D9D9D9] cursor-pointer"
             aria-label="Close"
           >
-            <X size={20} />
+            <X size={18} />
           </button>
 
           <div className="flex items-center gap-4">
-            <div className="bg-gradient-to-br from-amber-400 to-yellow-500 p-3.5 rounded-2xl shadow-lg shadow-amber-500/20 text-slate-950">
-              <GraduationCap className="w-8 h-8" />
+            <div className="bg-[#EEF0F8] border border-[#151B4B]/20 p-3 rounded-md text-[#151B4B]">
+              <GraduationCap className="w-7 h-7" strokeWidth={1.75} />
             </div>
             <div>
-              <span className="text-amber-400 text-xs font-extrabold uppercase tracking-widest block mb-1">
+              <span className="text-[#151B4B] text-[11px] font-semibold uppercase tracking-[0.12em] block mb-1">
                 Session 2026-27
               </span>
-              <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight leading-none text-white">
+              <h2 className="text-xl sm:text-2xl font-bold tracking-tight leading-none text-[#202020]">
                 Admissions Open
               </h2>
             </div>
@@ -40,12 +39,12 @@ const AdmissionPopup = ({ isOpen, onClose }) => {
         </div>
 
         {/* Content Section */}
-        <div className="p-8">
-          <p className="text-slate-600 mb-6 font-normal leading-relaxed text-sm sm:text-base">
-            Take the first step towards a brighter future at Master Mind Public School. We are now welcoming registrations for the upcoming academic session.
+        <div className="p-6 sm:p-7">
+          <p className="text-[#737373] mb-6 leading-relaxed text-sm">
+            Take the next step in your child&apos;s education at Master Mind Public Hr. Sec. School. Registrations are now open for the upcoming academic session.
           </p>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 mb-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-7">
             {[
               'Nursery to Class XII',
               'Science & Commerce',
@@ -54,27 +53,26 @@ const AdmissionPopup = ({ isOpen, onClose }) => {
               'Safe Campus Transport',
               'Sports & Cultural Arts',
             ].map((text, i) => (
-              <div key={i} className="flex items-center gap-2.5">
-                <CheckCircle2 size={18} className="text-amber-500 shrink-0" />
-                <span className="text-slate-700 font-semibold text-xs sm:text-sm">{text}</span>
+              <div key={i} className="flex items-center gap-2.5 p-2 rounded-md bg-[#F7F7F7] border border-[#D9D9D9]">
+                <CheckCircle2 size={16} className="text-[#151B4B] shrink-0" strokeWidth={2} />
+                <span className="text-[#202020] font-medium text-xs">{text}</span>
               </div>
             ))}
           </div>
 
-          <div className="flex flex-col gap-3">
-            <a
-              href="https://docs.google.com/forms/d/e/1FAIpQLSdcsCPrfDn5Xafwkq_xi5JiZygyOk_v3dvTOIsBjYzSEZGMrw/viewform"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="bg-gradient-to-r from-amber-400 via-yellow-400 to-amber-500 hover:from-amber-300 hover:to-yellow-400 text-slate-950 font-extrabold py-3.5 px-6 rounded-2xl flex items-center justify-center gap-2 transition-all transform hover:-translate-y-0.5 shadow-lg shadow-amber-500/25 text-sm uppercase tracking-wider"
+          <div className="flex flex-col gap-2.5">
+            <Link
+              to="/admissions#admission-form"
+              onClick={onClose}
+              className="swiss-btn-primary py-3 px-5 flex items-center justify-center gap-2 text-sm"
             >
-              <span>Enroll Online Now</span>
-              <ArrowRight size={18} />
-            </a>
+              <span>Book Admission Appointment</span>
+              <ArrowUpRight size={16} strokeWidth={2} />
+            </Link>
 
             <button
               onClick={onClose}
-              className="text-slate-400 hover:text-slate-700 font-semibold py-2 transition-colors text-xs uppercase tracking-wider"
+              className="swiss-btn-secondary py-2.5 text-xs uppercase tracking-wider text-[#737373] cursor-pointer"
             >
               Maybe Later
             </button>

@@ -103,24 +103,16 @@ const ManageStudents = () => {
   const handleAdmitStudent = async (newStudentData) => {
     try {
       await axios.post('/api/erp/students', newStudentData, { withCredentials: true });
-    } catch {
-      // Mock insert on standalone mode
-      const newMock = {
-        _id: `mock-new-${Date.now()}`,
-        scholarNo: newStudentData.scholarNo || `MMPS-2026-${String(Math.floor(1000 + Math.random() * 9000))}`,
-        rollNo: newStudentData.rollNo || Math.floor(1 + Math.random() * 40),
-        ...newStudentData,
-        status: 'Active',
-      };
-      setStudents((prev) => [newMock, ...prev]);
+      setIsAddModalOpen(false);
+      setIsSuccessToast(`Student ${newStudentData.firstName} ${newStudentData.lastName} enrolled successfully!`);
+      setTimeout(() => setIsSuccessToast(''), 5000);
+      broadcastUpdate('students');
+      broadcastUpdate('fees');
+      fetchStudents();
+    } catch (error) {
+      const msg = error.response?.data?.message || 'Failed to admit student. Please check details and try again.';
+      throw new Error(msg);
     }
-
-    setIsAddModalOpen(false);
-    setIsSuccessToast(`Student ${newStudentData.firstName} ${newStudentData.lastName} enrolled successfully!`);
-    setTimeout(() => setIsSuccessToast(''), 5000);
-    broadcastUpdate('students');
-    broadcastUpdate('fees');
-    fetchStudents();
   };
 
   const handleUpdateStudent = async (studentId, updatedData) => {
@@ -198,48 +190,47 @@ const ManageStudents = () => {
       )}
 
       {/* Top Banner / Metrics */}
-      <div className="bg-gradient-to-r from-slate-900 via-blue-950 to-slate-900 text-white rounded-2xl sm:rounded-3xl p-5 sm:p-8 border border-white/10 shadow-lg relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-80 h-80 bg-amber-400/10 rounded-full blur-3xl pointer-events-none"></div>
-        <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-5 sm:gap-6">
+      <div className="swiss-card p-6 sm:p-8">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-5">
           <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-amber-300 text-[11px] sm:text-xs font-bold uppercase tracking-wider mb-2">
-              <Sparkles size={13} /> Student Information System (SIS)
-            </div>
-            <h1 className="text-xl sm:text-2xl md:text-3xl font-extrabold tracking-tight">
-              Student Directory & Enrollment
+            <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#151B4B] block mb-1.5">
+              Student Information System (SIS)
+            </span>
+            <h1 className="text-2xl sm:text-3xl font-bold tracking-[-0.025em] text-[#202020]">
+              Student Directory &amp; Enrollment
             </h1>
-            <p className="text-slate-300 text-xs sm:text-sm mt-1 max-w-2xl leading-relaxed">
-              Official Registry for Enrolled Students across Classes Nursery to XII (Session 2026-27).
+            <p className="text-[#737373] text-xs sm:text-sm mt-1 max-w-2xl leading-relaxed">
+              Official registry for enrolled students across Classes Nursery to XII (Session 2026–27).
             </p>
           </div>
 
           <div className="flex items-center gap-3 w-full sm:w-auto">
             <button
               onClick={() => setIsAddModalOpen(true)}
-              className="w-full sm:w-auto justify-center bg-gradient-to-r from-amber-400 via-yellow-400 to-amber-500 hover:from-amber-300 hover:to-yellow-400 text-slate-950 font-black px-5 py-3 rounded-xl transition-all shadow-md shadow-amber-500/20 flex items-center gap-2 text-xs uppercase tracking-wider cursor-pointer"
+              className="w-full sm:w-auto justify-center swiss-btn-primary px-5 py-2.5 flex items-center gap-2 text-xs uppercase tracking-wider cursor-pointer"
             >
-              <Plus size={16} /> Admit New Student
+              <Plus size={15} /> Admit New Student
             </button>
           </div>
         </div>
 
         {/* Quick SIS Metric Chips */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-4 mt-5 sm:mt-8 pt-4 sm:pt-6 border-t border-white/10">
-          <div className="bg-white/5 sm:bg-transparent p-2.5 sm:p-0 rounded-xl sm:rounded-none">
-            <span className="text-[10px] sm:text-xs text-slate-400 uppercase font-semibold">Total Registry</span>
-            <p className="text-xl sm:text-2xl font-black text-white mt-0.5">{totalCount.toLocaleString()}</p>
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-6 pt-5 border-t border-[#D9D9D9] tabular-nums">
+          <div className="bg-[#F7F7F7] p-3.5 rounded-md border border-[#D9D9D9]">
+            <span className="text-[10px] text-[#737373] uppercase font-semibold tracking-wider">Total Registry</span>
+            <p className="text-xl font-bold text-[#202020] mt-0.5">{totalCount.toLocaleString()}</p>
           </div>
-          <div className="bg-white/5 sm:bg-transparent p-2.5 sm:p-0 rounded-xl sm:rounded-none">
-            <span className="text-[10px] sm:text-xs text-slate-400 uppercase font-semibold">Classes Active</span>
-            <p className="text-xl sm:text-2xl font-black text-amber-400 mt-0.5">15 (NUR - XII)</p>
+          <div className="bg-[#F7F7F7] p-3.5 rounded-md border border-[#D9D9D9]">
+            <span className="text-[10px] text-[#737373] uppercase font-semibold tracking-wider">Classes Active</span>
+            <p className="text-xl font-bold text-[#151B4B] mt-0.5">15 (NUR – XII)</p>
           </div>
-          <div className="bg-white/5 sm:bg-transparent p-2.5 sm:p-0 rounded-xl sm:rounded-none">
-            <span className="text-[10px] sm:text-xs text-slate-400 uppercase font-semibold">Academic Year</span>
-            <p className="text-xl sm:text-2xl font-black text-white mt-0.5">2026-27</p>
+          <div className="bg-[#F7F7F7] p-3.5 rounded-md border border-[#D9D9D9]">
+            <span className="text-[10px] text-[#737373] uppercase font-semibold tracking-wider">Academic Year</span>
+            <p className="text-xl font-bold text-[#202020] mt-0.5">2026–27</p>
           </div>
-          <div className="bg-white/5 sm:bg-transparent p-2.5 sm:p-0 rounded-xl sm:rounded-none">
-            <span className="text-[10px] sm:text-xs text-slate-400 uppercase font-semibold">Affiliation</span>
-            <p className="text-xl sm:text-2xl font-black text-amber-400 mt-0.5">MPBSE / CBSE</p>
+          <div className="bg-[#F7F7F7] p-3.5 rounded-md border border-[#D9D9D9]">
+            <span className="text-[10px] text-[#737373] uppercase font-semibold tracking-wider">Affiliation</span>
+            <p className="text-xl font-bold text-[#202020] mt-0.5">MPBSE</p>
           </div>
         </div>
       </div>
@@ -434,7 +425,7 @@ const ManageStudents = () => {
 
                           <button
                             onClick={() => setStudentToEdit(student)}
-                            className="inline-flex items-center gap-1 px-2.5 py-1.5 bg-blue-50 hover:bg-blue-100 text-blue-800 font-bold rounded-lg text-xs transition-colors cursor-pointer border border-blue-200"
+                            className="swiss-btn-secondary px-2.5 py-1.5 text-xs"
                             title="Edit Student Information"
                           >
                             <Pencil size={13} /> Edit
@@ -442,7 +433,7 @@ const ManageStudents = () => {
 
                           <button
                             onClick={() => setStudentForProfileDoc(student)}
-                            className="inline-flex items-center gap-1 px-2.5 py-1.5 bg-indigo-50 hover:bg-indigo-100 text-indigo-900 font-bold rounded-lg text-xs transition-colors cursor-pointer border border-indigo-200"
+                            className="swiss-btn-secondary px-2.5 py-1.5 text-xs"
                             title="Print Official Student Cumulative Record (A4)"
                           >
                             <FileText size={13} /> Dossier
@@ -451,7 +442,7 @@ const ManageStudents = () => {
                           {isActive ? (
                             <button
                               onClick={() => setStudentToWithdraw(student)}
-                              className="inline-flex items-center gap-1 px-2.5 py-1.5 bg-amber-50 hover:bg-amber-100 text-amber-900 font-bold rounded-lg text-xs transition-colors cursor-pointer border border-amber-300"
+                              className="swiss-btn-secondary px-2.5 py-1.5 text-xs text-red-700 hover:bg-red-50 hover:border-red-200 hover:text-red-700"
                               title="Withdraw Admission & Issue T.C."
                             >
                               <UserMinus size={13} /> Withdraw
@@ -460,14 +451,14 @@ const ManageStudents = () => {
                             <>
                               <button
                                 onClick={() => setStudentForTC(student)}
-                                className="inline-flex items-center gap-1 px-2.5 py-1.5 bg-gradient-to-r from-amber-50 to-yellow-50 hover:from-amber-100 hover:to-yellow-100 text-amber-950 font-black rounded-lg text-xs transition-colors cursor-pointer border border-amber-300 shadow-sm"
+                                className="swiss-btn-primary px-2.5 py-1.5 text-xs"
                                 title="View & Print Official School Transfer Certificate (T.C.)"
                               >
-                                <Award size={13} className="text-amber-800" /> T.C.
+                                <Award size={13} /> T.C.
                               </button>
                               <button
                                 onClick={() => setStudentToWithdraw(student)}
-                                className="inline-flex items-center p-1.5 bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold rounded-lg text-xs transition-colors cursor-pointer border border-rose-200"
+                                className="inline-flex items-center p-1.5 bg-red-50 hover:bg-red-100 text-red-700 font-semibold rounded-md text-xs transition-colors cursor-pointer border border-red-200"
                                 title="Permanent Delete"
                               >
                                 <Trash2 size={13} />
@@ -512,11 +503,11 @@ const ManageStudents = () => {
       {/* Student Details Drawer / Modal */}
       {selectedStudent && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-3.5 sm:p-4 bg-slate-950/60 backdrop-blur-sm animate-fade-in"
+          className="fixed inset-0 z-50 flex items-center justify-center p-3.5 sm:p-4 bg-[#202020]/40 backdrop-blur-[2px] animate-fade-in"
           onClick={() => setSelectedStudent(null)}
         >
           <div
-            className="bg-white rounded-3xl max-w-xl w-full p-5 sm:p-8 shadow-2xl border border-slate-100 relative animate-scale-in max-h-[92vh] overflow-y-auto"
+            className="bg-white rounded-lg max-w-xl w-full p-5 sm:p-7 shadow-lg border border-[#D9D9D9] relative animate-scale-in max-h-[92vh] overflow-y-auto"
             onClick={(e) => e.stopPropagation()}
           >
             <button
@@ -681,7 +672,7 @@ const ManageStudents = () => {
             <div className="flex flex-wrap items-center gap-2 mt-5">
               <button
                 onClick={() => setSelectedStudent(null)}
-                className="flex-1 bg-slate-900 hover:bg-slate-800 text-white font-bold py-2.5 rounded-xl text-xs uppercase tracking-wider cursor-pointer text-center"
+                className="swiss-btn-secondary flex-1 py-2 text-xs cursor-pointer text-center"
               >
                 Close
               </button>
@@ -692,7 +683,7 @@ const ManageStudents = () => {
                   setSelectedStudent(null);
                   setStudentToEdit(st);
                 }}
-                className="px-4 py-2.5 bg-blue-50 hover:bg-blue-100 text-blue-900 font-bold rounded-xl text-xs border border-blue-300 cursor-pointer flex items-center justify-center gap-1.5"
+                className="swiss-btn-secondary px-4 py-2 text-xs"
               >
                 <Pencil size={14} /> Edit Record
               </button>
@@ -703,7 +694,7 @@ const ManageStudents = () => {
                   setSelectedStudent(null);
                   setStudentForProfileDoc(st);
                 }}
-                className="px-4 py-2.5 bg-indigo-50 hover:bg-indigo-100 text-indigo-950 font-bold rounded-xl text-xs border border-indigo-300 cursor-pointer flex items-center justify-center gap-1.5"
+                className="swiss-btn-secondary px-4 py-2 text-xs"
               >
                 <FileText size={14} /> Print Dossier
               </button>
@@ -715,7 +706,7 @@ const ManageStudents = () => {
                     setSelectedStudent(null);
                     setStudentForTC(st);
                   }}
-                  className="px-4 py-2.5 bg-gradient-to-r from-amber-500 to-yellow-500 hover:from-amber-400 hover:to-yellow-400 text-slate-950 font-black rounded-xl text-xs uppercase tracking-wider cursor-pointer flex items-center justify-center gap-1.5 shadow"
+                  className="swiss-btn-primary px-4 py-2 text-xs uppercase tracking-wider"
                 >
                   <Award size={14} /> View T.C.
                 </button>
@@ -726,7 +717,7 @@ const ManageStudents = () => {
                     setSelectedStudent(null);
                     setStudentToWithdraw(st);
                   }}
-                  className="px-4 py-2.5 bg-amber-50 hover:bg-amber-100 text-amber-900 font-bold rounded-xl text-xs border border-amber-300 cursor-pointer flex items-center justify-center gap-1.5"
+                  className="swiss-btn-secondary px-4 py-2 text-xs text-red-700 hover:bg-red-50 hover:border-red-200 hover:text-red-700"
                 >
                   <UserMinus size={14} /> Withdraw
                 </button>

@@ -14,11 +14,20 @@ import {
   Smartphone
 } from 'lucide-react';
 import { subscribeToUpdates } from '../../utils/realtimeSync';
+import AcademicOperationsHub from '../../components/academic/AcademicOperationsHub';
+
+const formatCurrencyCompact = (amount) => {
+  const num = Number(amount) || 0;
+  if (num >= 10000000) return `₹ ${(num / 10000000).toFixed(2)} Cr`;
+  return `₹ ${num.toLocaleString('en-IN')}`;
+};
 
 const ManagementDashboard = () => {
   const [stats, setStats] = useState({
     totalStudents: 0,
-    attendanceRate: 100,
+    maleStudents: 0,
+    femaleStudents: 0,
+    attendanceRate: 0,
     todayPresent: 0,
     todayAbsent: 0,
     totalExpectedFee: 0,
@@ -29,9 +38,9 @@ const ManagementDashboard = () => {
   });
 
   const [staffStats, setStaffStats] = useState({
-    totalStaff: 300,
-    present: 274,
-    halfDay: 8,
+    totalStaff: 0,
+    present: 0,
+    halfDay: 0,
   });
 
   useEffect(() => {
@@ -43,20 +52,20 @@ const ManagementDashboard = () => {
           setStats((prev) => ({ ...prev, ...res.data.data }));
         }
       })
-      .catch(() => {});
+      .catch(() => { });
 
     axios.get('/api/staff/overview', { withCredentials: true })
       .then((res) => {
         if (isMounted && res.data?.success && res.data?.data) {
           const d = res.data.data;
           setStaffStats({
-            totalStaff: d.totalStaff || 300,
-            present: d.todayAttendance?.present || 274,
-            halfDay: d.todayAttendance?.halfDay || 8,
+            totalStaff: d.totalStaff ?? 0,
+            present: d.todayAttendance?.present ?? 0,
+            halfDay: d.todayAttendance?.halfDay ?? 0,
           });
         }
       })
-      .catch(() => {});
+      .catch(() => { });
 
     const unsub = subscribeToUpdates('all', () => {
       axios.get('/api/erp/overview', { withCredentials: true })
@@ -65,7 +74,7 @@ const ManagementDashboard = () => {
             setStats((prev) => ({ ...prev, ...res.data.data }));
           }
         })
-        .catch(() => {});
+        .catch(() => { });
     });
 
     return () => {
@@ -75,314 +84,277 @@ const ManagementDashboard = () => {
   }, []);
 
   return (
-    <div className="space-y-6 sm:space-y-8">
-      {/* Top Welcome Header */}
-      <div className="bg-gradient-to-r from-slate-950 via-blue-950 to-slate-900 text-white rounded-2xl sm:rounded-3xl p-5 sm:p-8 lg:p-10 border border-white/10 shadow-xl relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-80 sm:w-96 h-80 sm:h-96 bg-amber-400/10 rounded-full blur-3xl pointer-events-none"></div>
-        <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-5 sm:gap-6">
-          <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-amber-300 text-[11px] sm:text-xs font-bold uppercase tracking-wider mb-2.5 border border-white/10">
-              <Sparkles size={13} /> Master Mind ERP Command Center
-            </div>
-            <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight">
-              School Administration Portal
-            </h1>
-            <p className="text-slate-300 text-xs sm:text-sm lg:text-base mt-2 max-w-2xl leading-relaxed">
-              Centralized Enterprise Operations for Student Information (SIS), Daily Attendance Engine, and Multi-Term Finance Management.
-            </p>
-          </div>
+    <div className="space-y-6 text-[#202020]">
+      {/* Swiss Enterprise Command Header */}
+      <div className="swiss-card p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <div>
+          <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#151B4B] block mb-2">
+            Master Mind ERP Command Center
+          </span>
+          <h1 className="text-2xl sm:text-3xl font-bold tracking-[-0.025em] text-[#202020]">
+            School Administration Portal
+          </h1>
+          <p className="text-[#737373] text-sm mt-1.5 max-w-2xl leading-relaxed">
+            Centralized enterprise operations for Student Information (SIS), daily attendance registers, staff HR, and Chartered Accountant finance management.
+          </p>
+        </div>
 
-          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 sm:gap-3 w-full sm:w-auto">
-            <Link
-              to="/management/students"
-              className="bg-gradient-to-r from-amber-400 via-yellow-400 to-amber-500 hover:from-amber-300 text-slate-950 font-extrabold px-4 sm:px-5 py-2.5 sm:py-3 rounded-xl sm:rounded-2xl transition-all shadow-lg shadow-amber-500/20 text-xs uppercase tracking-wider text-center"
-            >
-              + Admit Student
-            </Link>
-            <Link
-              to="/management/staff"
-              className="bg-indigo-600 hover:bg-indigo-500 text-white font-extrabold px-4 sm:px-5 py-2.5 sm:py-3 rounded-xl sm:rounded-2xl transition-all shadow-md text-xs uppercase tracking-wider text-center flex items-center justify-center gap-1.5"
-            >
-              <UserCheck size={14} /> Staff & HR (300)
-            </Link>
-            <Link
-              to="/staff/attendance"
-              className="bg-white/10 hover:bg-white/20 text-white border border-white/15 font-extrabold px-4 sm:px-5 py-2.5 sm:py-3 rounded-xl sm:rounded-2xl transition-all text-xs uppercase tracking-wider text-center flex items-center justify-center gap-1.5"
-            >
-              <Smartphone size={14} /> Selfie Punch
-            </Link>
-          </div>
+        <div className="flex flex-wrap items-center gap-2.5">
+          <Link
+            to="/management/students"
+            className="swiss-btn-primary px-4 py-2.5 text-xs uppercase tracking-wider text-center"
+          >
+            + Admit Student
+          </Link>
+          <Link
+            to="/management/staff"
+            className="swiss-btn-secondary px-4 py-2.5 text-xs uppercase tracking-wider text-center inline-flex items-center gap-1.5 tabular-nums"
+          >
+            <UserCheck size={14} className="text-[#151B4B]" /> Staff &amp; HR ({staffStats.totalStaff})
+          </Link>
+          <Link
+            to="/staff/attendance"
+            className="swiss-btn-secondary px-4 py-2.5 text-xs uppercase tracking-wider text-center inline-flex items-center gap-1.5"
+          >
+            <Smartphone size={14} className="text-[#151B4B]" /> Selfie Punch
+          </Link>
         </div>
       </div>
 
       {/* 4 Core Primary Metric Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-5">
-        {/* Total Students */}
-        <div className="bg-white p-4.5 sm:p-6 rounded-2xl sm:rounded-3xl border border-slate-200/80 shadow-sm hover:shadow-md transition-shadow">
-          <div className="flex items-center justify-between mb-3 sm:mb-4">
-            <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center">
-              <Users size={22} />
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="swiss-card p-5">
+          <div className="flex items-center justify-between mb-3">
+            <div className="w-9 h-9 rounded-md bg-[#EEF0F8] text-[#151B4B] border border-[#151B4B]/20 flex items-center justify-center">
+              <Users size={18} strokeWidth={1.75} />
             </div>
-            <span className="text-[10px] sm:text-[11px] font-extrabold text-blue-700 bg-blue-50 px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-full uppercase tracking-wider">
-              Session 26-27
+            <span className="text-[10px] font-semibold text-[#737373] bg-[#F7F7F7] border border-[#D9D9D9] px-2 py-0.5 rounded uppercase tracking-wider">
+              Session 26–27
             </span>
           </div>
-          <span className="text-[11px] sm:text-xs font-bold text-slate-400 uppercase tracking-wider">Enrolled Students</span>
-          <h3 className="text-2xl sm:text-3xl font-black text-slate-900 mt-1">
+          <span className="text-[11px] font-semibold text-[#737373] uppercase tracking-wider block">Enrolled Students</span>
+          <h3 className="text-2xl sm:text-3xl font-bold text-[#202020] mt-1 tabular-nums">
             {stats.totalStudents?.toLocaleString()}
           </h3>
-          <p className="text-[11px] sm:text-xs text-slate-500 mt-1.5 sm:mt-2 flex items-center gap-1">
-            <span className="text-emerald-600 font-bold">100% Capacity</span> • 45 Sections
+          <p className="text-xs text-[#737373] mt-1.5 tabular-nums">
+            <span className="text-[#202020] font-semibold">{stats.maleStudents || 0} Boys</span> • {stats.femaleStudents || 0} Girls
           </p>
         </div>
 
-        {/* Daily Attendance Rate */}
-        <div className="bg-white p-4.5 sm:p-6 rounded-2xl sm:rounded-3xl border border-slate-200/80 shadow-sm hover:shadow-md transition-shadow">
-          <div className="flex items-center justify-between mb-3 sm:mb-4">
-            <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
-              <Calendar size={22} />
+        <div className="swiss-card p-5">
+          <div className="flex items-center justify-between mb-3">
+            <div className="w-9 h-9 rounded-md bg-[#EEF0F8] text-[#151B4B] border border-[#151B4B]/20 flex items-center justify-center">
+              <Calendar size={18} strokeWidth={1.75} />
             </div>
-            <span className="text-[10px] sm:text-[11px] font-extrabold text-emerald-700 bg-emerald-50 px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-full uppercase tracking-wider">
+            <span className="text-[10px] font-semibold text-[#151B4B] bg-[#EEF0F8] border border-[#151B4B]/20 px-2 py-0.5 rounded uppercase tracking-wider">
               Today
             </span>
           </div>
-          <span className="text-[11px] sm:text-xs font-bold text-slate-400 uppercase tracking-wider">Daily Attendance</span>
-          <h3 className="text-2xl sm:text-3xl font-black text-slate-900 mt-1">
+          <span className="text-[11px] font-semibold text-[#737373] uppercase tracking-wider block">Daily Attendance</span>
+          <h3 className="text-2xl sm:text-3xl font-bold text-[#202020] mt-1 tabular-nums">
             {stats.attendanceRate}%
           </h3>
-          <p className="text-[11px] sm:text-xs text-slate-500 mt-1.5 sm:mt-2 flex items-center gap-1">
-            <span className="text-emerald-600 font-bold">{stats.todayPresent} Present</span> • {stats.todayAbsent} Absent
+          <p className="text-xs text-[#737373] mt-1.5 tabular-nums">
+            <span className="text-emerald-700 font-semibold">{stats.todayPresent} Present</span> • {stats.todayAbsent} Absent
           </p>
         </div>
 
-        {/* Total Fee Revenue */}
-        <div className="bg-white p-4.5 sm:p-6 rounded-2xl sm:rounded-3xl border border-slate-200/80 shadow-sm hover:shadow-md transition-shadow">
-          <div className="flex items-center justify-between mb-3 sm:mb-4">
-            <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center">
-              <DollarSign size={22} />
+        <div className="swiss-card p-5">
+          <div className="flex items-center justify-between mb-3">
+            <div className="w-9 h-9 rounded-md bg-[#EEF0F8] text-[#151B4B] border border-[#151B4B]/20 flex items-center justify-center">
+              <DollarSign size={18} strokeWidth={1.75} />
             </div>
-            <span className="text-[10px] sm:text-[11px] font-extrabold text-amber-700 bg-amber-50 px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-full uppercase tracking-wider">
+            <span className="text-[10px] font-semibold text-[#737373] bg-[#F7F7F7] border border-[#D9D9D9] px-2 py-0.5 rounded uppercase tracking-wider">
               Collections
             </span>
           </div>
-          <span className="text-[11px] sm:text-xs font-bold text-slate-400 uppercase tracking-wider">Fee Realization</span>
-          <h3 className="text-2xl sm:text-3xl font-black text-slate-900 mt-1">
-            ₹ {(stats.totalCollectedFee / 10000000).toFixed(2)} Cr
+          <span className="text-[11px] font-semibold text-[#737373] uppercase tracking-wider block">Fee Realization</span>
+          <h3 className="text-2xl sm:text-3xl font-bold text-[#202020] mt-1 tabular-nums">
+            {formatCurrencyCompact(stats.totalCollectedFee)}
           </h3>
-          <p className="text-[11px] sm:text-xs text-slate-500 mt-1.5 sm:mt-2 flex items-center gap-1">
-            <span className="text-amber-600 font-bold">73.8%</span> of ₹ 5.20 Cr Expected
+          <p className="text-xs text-[#737373] mt-1.5 tabular-nums">
+            <span className="text-[#151B4B] font-semibold">
+              {stats.totalExpectedFee > 0 ? Math.round((stats.totalCollectedFee / stats.totalExpectedFee) * 100) : 0}%
+            </span>{' '}
+            of {formatCurrencyCompact(stats.totalExpectedFee)} Expected
           </p>
         </div>
 
-        {/* Teaching Faculty & Staff */}
         <Link
           to="/management/staff"
-          className="bg-white p-4.5 sm:p-6 rounded-2xl sm:rounded-3xl border border-slate-200/80 shadow-sm hover:border-indigo-500 hover:shadow-md transition-all block group"
+          className="swiss-card p-5 block group"
         >
-          <div className="flex items-center justify-between mb-3 sm:mb-4">
-            <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-indigo-50 text-indigo-600 group-hover:bg-indigo-600 group-hover:text-white transition-colors flex items-center justify-center">
-              <UserCheck size={22} />
+          <div className="flex items-center justify-between mb-3">
+            <div className="w-9 h-9 rounded-md bg-[#EEF0F8] text-[#151B4B] border border-[#151B4B]/20 flex items-center justify-center">
+              <UserCheck size={18} strokeWidth={1.75} />
             </div>
-            <span className="text-[10px] sm:text-[11px] font-extrabold text-indigo-700 bg-indigo-50 px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-full uppercase tracking-wider">
-              Staff & HR
+            <span className="text-[10px] font-semibold text-[#737373] bg-[#F7F7F7] border border-[#D9D9D9] px-2 py-0.5 rounded uppercase tracking-wider">
+              Staff &amp; HR
             </span>
           </div>
-          <span className="text-[11px] sm:text-xs font-bold text-slate-400 uppercase tracking-wider">Total Staff Members</span>
-          <h3 className="text-2xl sm:text-3xl font-black text-slate-900 mt-1">
+          <span className="text-[11px] font-semibold text-[#737373] uppercase tracking-wider block">Total Staff Members</span>
+          <h3 className="text-2xl sm:text-3xl font-bold text-[#202020] mt-1 tabular-nums">
             {staffStats.totalStaff}
           </h3>
-          <p className="text-[11px] sm:text-xs text-slate-500 mt-1.5 sm:mt-2 flex items-center gap-1">
-            <span className="text-emerald-600 font-bold">{staffStats.present} Present</span> • <span className="text-amber-600 font-bold">{staffStats.halfDay} Half-day</span>
+          <p className="text-xs text-[#737373] mt-1.5 tabular-nums">
+            <span className="text-emerald-700 font-semibold">{staffStats.present} Present</span> • <span className="font-semibold text-[#202020]">{staffStats.halfDay} Half-day</span>
           </p>
         </Link>
       </div>
 
-      {/* ERP Quick Navigation Bento Grid */}
+      {/* ERP Operational Modules Grid */}
       <div>
-        <h2 className="text-lg sm:text-xl font-extrabold text-slate-900 mb-3.5 sm:mb-4 tracking-tight flex items-center gap-2">
-          <span>ERP Operational Modules</span>
+        <h2 className="text-base sm:text-lg font-bold text-[#202020] mb-3.5 tracking-tight">
+          ERP Operational Modules
         </h2>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-5">
-          {/* Module 1: Student Information System */}
-          <Link
-            to="/management/students"
-            className="group bg-white p-4.5 sm:p-6 rounded-2xl sm:rounded-3xl border border-slate-200/80 shadow-sm hover:border-blue-500 hover:shadow-lg transition-all"
-          >
-            <div className="flex items-center justify-between mb-3 sm:mb-4">
-              <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center group-hover:bg-blue-600 group-hover:text-white transition-colors">
-                <Users size={20} />
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          {[
+            {
+              to: '/management/students',
+              icon: <Users size={18} strokeWidth={1.75} />,
+              title: 'Student Information (SIS)',
+              desc: 'Admit students, filter by Class & Section, search by scholar number, and manage guardian demographics.',
+            },
+            {
+              to: '/management/staff',
+              icon: <UserCheck size={18} strokeWidth={1.75} />,
+              title: 'Staff & HR Management',
+              desc: 'Manage staff members, geofenced mobile selfie attendance, leaves, half-days & payroll disbursement.',
+            },
+            {
+              to: '/management/attendance',
+              icon: <Calendar size={18} strokeWidth={1.75} />,
+              title: 'Daily Attendance Engine',
+              desc: 'Record section-wise attendance with 1-click absent toggle, date selector, and automated statistics.',
+            },
+            {
+              to: '/management/fees',
+              icon: <DollarSign size={18} strokeWidth={1.75} />,
+              title: 'Accounts, Fees & CA AI',
+              desc: 'Record term collections, 18% GST & P&L CA analytics, Excel export, and printable payment receipts.',
+            },
+            {
+              to: '/management/announcements',
+              icon: <Bell size={18} strokeWidth={1.75} />,
+              title: 'Live Notice Board',
+              desc: 'Publish circulars, holiday notices, and examination schedules directly to the public noticeboard.',
+            },
+            {
+              to: '/management/images',
+              icon: <BookOpen size={18} strokeWidth={1.75} />,
+              title: 'Campus Media Gallery',
+              desc: 'Upload and organize photos across Achievement, Event, and Leadership categories.',
+            },
+            {
+              to: '/management/messages',
+              icon: <Mail size={18} strokeWidth={1.75} />,
+              title: 'Parent Helpdesk',
+              desc: 'Review and resolve contact inquiries submitted through the online public portal.',
+            },
+          ].map((mod) => (
+            <Link
+              key={mod.to}
+              to={mod.to}
+              className="swiss-card group p-5 block"
+            >
+              <div className="flex items-center justify-between mb-3.5">
+                <div className="w-9 h-9 rounded-md bg-[#F7F7F7] text-[#151B4B] group-hover:bg-[#EEF0F8] border border-[#D9D9D9] flex items-center justify-center transition-colors">
+                  {mod.icon}
+                </div>
+                <ArrowUpRight size={16} className="text-[#737373] group-hover:text-[#151B4B] transition-colors" />
               </div>
-              <ArrowUpRight size={18} className="text-slate-400 group-hover:text-blue-600 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
-            </div>
-            <h3 className="text-base sm:text-lg font-bold text-slate-900 mb-1">Student Information (SIS)</h3>
-            <p className="text-xs text-slate-500 leading-relaxed">
-              Admit students, filter by Class & Section, search by scholar number, and view guardian demographics.
-            </p>
-          </Link>
-
-          {/* Module 2: Staff & HR Operations */}
-          <Link
-            to="/management/staff"
-            className="group bg-white p-4.5 sm:p-6 rounded-2xl sm:rounded-3xl border border-slate-200/80 shadow-sm hover:border-indigo-500 hover:shadow-lg transition-all"
-          >
-            <div className="flex items-center justify-between mb-3 sm:mb-4">
-              <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center group-hover:bg-indigo-600 group-hover:text-white transition-colors">
-                <UserCheck size={20} />
-              </div>
-              <ArrowUpRight size={18} className="text-slate-400 group-hover:text-indigo-600 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
-            </div>
-            <h3 className="text-base sm:text-lg font-bold text-slate-900 mb-1">Staff & HR Management</h3>
-            <p className="text-xs text-slate-500 leading-relaxed">
-              Manage ~300 staff members, geofenced mobile selfie attendance, leaves, half-days & payroll disbursement.
-            </p>
-          </Link>
-
-          {/* Module 3: Daily Attendance Engine */}
-          <Link
-            to="/management/attendance"
-            className="group bg-white p-4.5 sm:p-6 rounded-2xl sm:rounded-3xl border border-slate-200/80 shadow-sm hover:border-emerald-500 hover:shadow-lg transition-all"
-          >
-            <div className="flex items-center justify-between mb-3 sm:mb-4">
-              <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center group-hover:bg-emerald-600 group-hover:text-white transition-colors">
-                <Calendar size={20} />
-              </div>
-              <ArrowUpRight size={18} className="text-slate-400 group-hover:text-emerald-600 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
-            </div>
-            <h3 className="text-base sm:text-lg font-bold text-slate-900 mb-1">Daily Attendance Engine</h3>
-            <p className="text-xs text-slate-500 leading-relaxed">
-              Take section-wise attendance with 1-click absent toggle, date selector, and automated statistics.
-            </p>
-          </Link>
-
-          {/* Module 3: Fee Management */}
-          <Link
-            to="/management/fees"
-            className="group bg-white p-4.5 sm:p-6 rounded-2xl sm:rounded-3xl border border-slate-200/80 shadow-sm hover:border-amber-500 hover:shadow-lg transition-all"
-          >
-            <div className="flex items-center justify-between mb-3 sm:mb-4">
-              <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center group-hover:bg-amber-500 group-hover:text-slate-950 transition-colors">
-                <DollarSign size={20} />
-              </div>
-              <ArrowUpRight size={18} className="text-slate-400 group-hover:text-amber-600 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
-            </div>
-            <h3 className="text-base sm:text-lg font-bold text-slate-900 mb-1">Fee & Payment Engine</h3>
-            <p className="text-xs text-slate-500 leading-relaxed">
-              Record term collections, track dues by class, and issue instant official printable payment receipts.
-            </p>
-          </Link>
-
-          {/* Module 4: Announcements */}
-          <Link
-            to="/management/announcements"
-            className="group bg-white p-4.5 sm:p-6 rounded-2xl sm:rounded-3xl border border-slate-200/80 shadow-sm hover:border-indigo-500 hover:shadow-lg transition-all"
-          >
-            <div className="flex items-center justify-between mb-3 sm:mb-4">
-              <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center group-hover:bg-indigo-600 group-hover:text-white transition-colors">
-                <Bell size={20} />
-              </div>
-              <ArrowUpRight size={18} className="text-slate-400 group-hover:text-indigo-600 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
-            </div>
-            <h3 className="text-base sm:text-lg font-bold text-slate-900 mb-1">Live Notice Board</h3>
-            <p className="text-xs text-slate-500 leading-relaxed">
-              Publish circulars, holiday notices, and examination schedules directly to the public home ticker.
-            </p>
-          </Link>
-
-          {/* Module 5: Gallery Management */}
-          <Link
-            to="/management/images"
-            className="group bg-white p-4.5 sm:p-6 rounded-2xl sm:rounded-3xl border border-slate-200/80 shadow-sm hover:border-pink-500 hover:shadow-lg transition-all"
-          >
-            <div className="flex items-center justify-between mb-3 sm:mb-4">
-              <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-pink-50 text-pink-600 flex items-center justify-center group-hover:bg-pink-600 group-hover:text-white transition-colors">
-                <BookOpen size={20} />
-              </div>
-              <ArrowUpRight size={18} className="text-slate-400 group-hover:text-pink-600 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
-            </div>
-            <h3 className="text-base sm:text-lg font-bold text-slate-900 mb-1">Campus Media Gallery</h3>
-            <p className="text-xs text-slate-500 leading-relaxed">
-              Upload and manage photos across Achievement, Event, and Leadership categories.
-            </p>
-          </Link>
-
-          {/* Module 6: Inquiries & Messages */}
-          <Link
-            to="/management/messages"
-            className="group bg-white p-4.5 sm:p-6 rounded-2xl sm:rounded-3xl border border-slate-200/80 shadow-sm hover:border-teal-500 hover:shadow-lg transition-all"
-          >
-            <div className="flex items-center justify-between mb-3 sm:mb-4">
-              <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-teal-50 text-teal-600 flex items-center justify-center group-hover:bg-teal-600 group-hover:text-white transition-colors">
-                <Mail size={20} />
-              </div>
-              <ArrowUpRight size={18} className="text-slate-400 group-hover:text-teal-600 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
-            </div>
-            <h3 className="text-base sm:text-lg font-bold text-slate-900 mb-1">Parent Helpdesk</h3>
-            <p className="text-xs text-slate-500 leading-relaxed">
-              Review and resolve contact inquiries submitted through the online public portal.
-            </p>
-          </Link>
+              <h3 className="text-sm sm:text-base font-bold text-[#202020] group-hover:text-[#151B4B] transition-colors mb-1">{mod.title}</h3>
+              <p className="text-xs text-[#737373] leading-relaxed">{mod.desc}</p>
+            </Link>
+          ))}
         </div>
       </div>
 
       {/* Bottom Section: Distribution & Recent Activity */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-6">
-        {/* Class Distribution Breakdown */}
-        <div className="bg-white p-4.5 sm:p-6 rounded-2xl sm:rounded-3xl border border-slate-200/80 shadow-sm lg:col-span-2">
-          <div className="flex items-center justify-between mb-4 sm:mb-6">
-            <h3 className="text-sm sm:text-base font-extrabold text-slate-900">
-              Student Strength Distribution (2,000 Capacity)
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
+        <div className="swiss-card p-5 sm:p-6 lg:col-span-2">
+          <div className="flex items-center justify-between mb-5 pb-3 border-b border-[#D9D9D9]">
+            <h3 className="text-sm sm:text-base font-bold text-[#202020]">
+              Student Strength Distribution
             </h3>
-            <span className="text-[11px] sm:text-xs text-slate-400 font-semibold">15 Classes</span>
+            <span className="text-xs text-[#737373] font-medium tabular-nums">15 Classes</span>
           </div>
 
-          <div className="space-y-3.5 sm:space-y-4">
-            {stats.classDistribution?.map((item) => {
-              const maxClassCapacity = 700;
-              const pct = Math.round((item.count / maxClassCapacity) * 100);
-              return (
-                <div key={item._id} className="space-y-1 sm:space-y-1.5">
-                  <div className="flex justify-between text-[11px] sm:text-xs font-bold text-slate-700">
-                    <span>{item._id}</span>
-                    <span>{item.count} Students ({pct}%)</span>
+          {(!stats.classDistribution || stats.classDistribution.length === 0) ? (
+            <p className="text-xs text-[#737373] py-6 text-center bg-[#F7F7F7] rounded-md border border-[#D9D9D9]">
+              No active student enrollments yet. Admit students in SIS to populate class strength bars.
+            </p>
+          ) : (
+            <div className="space-y-3.5">
+              {stats.classDistribution.map((item) => {
+                const maxClassCapacity = Math.max(40, ...stats.classDistribution.map((c) => c.count || 0));
+                const pct = Math.round((item.count / maxClassCapacity) * 100);
+                return (
+                  <div key={item._id} className="space-y-1">
+                    <div className="flex justify-between text-xs font-semibold text-[#202020] tabular-nums">
+                      <span>{item._id}</span>
+                      <span className="text-[#737373]">{item.count} Students ({pct}%)</span>
+                    </div>
+                    <div className="w-full h-2 bg-[#F7F7F7] rounded-full overflow-hidden">
+                      <div
+                        className="h-full bg-[#151B4B] rounded-full transition-all duration-300"
+                        style={{ width: `${pct}%` }}
+                      />
+                    </div>
                   </div>
-                  <div className="w-full h-2 sm:h-2.5 bg-slate-100 rounded-full overflow-hidden">
-                    <div
-                      className="h-full bg-gradient-to-r from-blue-900 to-amber-400 rounded-full transition-all duration-500"
-                      style={{ width: `${pct}%` }}
-                    ></div>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
+                );
+              })}
+            </div>
+          )}
         </div>
 
-        {/* Recent Admissions Widget */}
-        <div className="bg-white p-4.5 sm:p-6 rounded-2xl sm:rounded-3xl border border-slate-200/80 shadow-sm">
-          <div className="flex items-center justify-between mb-4 sm:mb-6">
-            <h3 className="text-sm sm:text-base font-extrabold text-slate-900">
+        <div className="swiss-card p-5 sm:p-6">
+          <div className="flex items-center justify-between mb-5 pb-3 border-b border-[#D9D9D9]">
+            <h3 className="text-sm sm:text-base font-bold text-[#202020]">
               Recent Admissions
             </h3>
-            <Link to="/management/students" className="text-xs font-bold text-blue-600 hover:underline">
+            <Link to="/management/students" className="text-xs font-semibold text-[#151B4B] hover:underline">
               View All
             </Link>
           </div>
 
-          <div className="divide-y divide-slate-100">
-            {stats.recentAdmissions?.map((ad) => (
-              <div key={ad.scholarNo} className="py-2.5 sm:py-3 flex items-center justify-between text-xs">
-                <div>
-                  <p className="font-bold text-slate-900">{ad.firstName} {ad.lastName}</p>
-                  <p className="text-slate-400 font-mono text-[11px]">{ad.scholarNo}</p>
+          {(!stats.recentAdmissions || stats.recentAdmissions.length === 0) ? (
+            <p className="text-xs text-[#737373] py-6 text-center bg-[#F7F7F7] rounded-md border border-[#D9D9D9]">
+              No admissions recorded yet.
+            </p>
+          ) : (
+            <div className="divide-y divide-[#D9D9D9]">
+              {stats.recentAdmissions.map((ad) => (
+                <div key={ad.scholarNo} className="py-2.5 flex items-center justify-between text-xs">
+                  <div>
+                    <p className="font-semibold text-[#202020]">{ad.firstName} {ad.lastName}</p>
+                    <p className="text-[#737373] font-mono text-[11px]">{ad.scholarNo}</p>
+                  </div>
+                  <span className="bg-[#EEF0F8] border border-[#151B4B]/20 text-[#151B4B] font-semibold px-2 py-0.5 rounded text-[11px]">
+                    {ad.class}
+                  </span>
                 </div>
-                <span className="bg-slate-100 text-slate-700 font-bold px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-md text-[10px] sm:text-[11px]">
-                  {ad.class}
-                </span>
-              </div>
-            ))}
-          </div>
+              ))}
+            </div>
+          )}
         </div>
+      </div>
+
+      {/* Academic Calendar, Syllabus & PTM Intelligence */}
+      <div className="space-y-4">
+        <div className="flex items-center justify-between">
+          <h2 className="text-base sm:text-lg font-bold text-[#202020] tracking-tight flex items-center gap-2">
+            <Sparkles size={17} className="text-[#151B4B]" />
+            <span>Academic Calendar, Syllabus &amp; PTM Intelligence</span>
+          </h2>
+        </div>
+        <AcademicOperationsHub
+          selectedClass="Class 10"
+          selectedSection="A"
+          userRole="Management"
+          initialTab="calendar"
+        />
       </div>
     </div>
   );

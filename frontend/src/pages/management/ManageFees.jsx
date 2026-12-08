@@ -19,9 +19,11 @@ import {
   Smartphone,
   ExternalLink,
   Building2,
-  ArrowUpRight
+  ArrowUpRight,
+  Calculator
 } from 'lucide-react';
 import sitelogo from '../../assets/sitelogo.png';
+import CAAccountantDesk from '../../components/erp/CAAccountantDesk';
 
 const CLASSES = [
   'All',
@@ -53,6 +55,7 @@ const ManageFees = () => {
   // STUDENT FEES & INVOICING STATE
   // ==========================================
   const [fees, setFees] = useState([]);
+  const [feeSummary, setFeeSummary] = useState({ totalExpected: 0, totalCollected: 0, totalDue: 0 });
   const [loading, setLoading] = useState(true);
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedClass, setSelectedClass] = useState('All');
@@ -71,7 +74,7 @@ const ManageFees = () => {
   const [receiptData, setReceiptData] = useState(null);
 
   // ==========================================
-  // STAFF PAYROLL & FINANCE STATE (~300 MEMBERS)
+  // STAFF PAYROLL & FINANCE STATE
   // ==========================================
   const [staffPayrollData, setStaffPayrollData] = useState([]);
   const [loadingStaffPayroll, setLoadingStaffPayroll] = useState(false);
@@ -89,6 +92,7 @@ const ManageFees = () => {
   const [disburseRemarks, setDisburseRemarks] = useState('Monthly salary disbursed via school ERP');
   const [payslipData, setPayslipData] = useState(null);
   const [staffToast, setStaffToast] = useState('');
+  const [actionError, setActionError] = useState('');
 
   // ==========================================
   // FETCH STUDENT FEES
@@ -109,13 +113,16 @@ const ManageFees = () => {
 
       if (response.data?.success) {
         setFees(response.data.data || []);
+        setFeeSummary(response.data.summary || { totalExpected: 0, totalCollected: 0, totalDue: 0 });
         setTotalPages(response.data.pagination?.totalPages || 1);
       } else {
         setFees([]);
+        setFeeSummary({ totalExpected: 0, totalCollected: 0, totalDue: 0 });
         setTotalPages(1);
       }
     } catch {
       setFees([]);
+      setFeeSummary({ totalExpected: 0, totalCollected: 0, totalDue: 0 });
       setTotalPages(1);
     } finally {
       setLoading(false);
@@ -199,21 +206,14 @@ const ManageFees = () => {
         date: new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }),
         paymentMode,
       });
-    } catch {
-      // Standalone simulation
-      setReceiptData({
-        ...activeCollectFee,
-        paidNow: amt,
-        newDue: Math.max(0, activeCollectFee.dueAmount - amt),
-        receiptNo: `REC-2026-${Date.now().toString().slice(-5)}`,
-        date: new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }),
-        paymentMode,
-      });
+      setActionError('');
+      setActiveCollectFee(null);
+      broadcastUpdate('fees');
+      fetchFees();
+    } catch (error) {
+      setActionError(error.response?.data?.message || 'Failed to record fee payment. Please try again.');
+      setTimeout(() => setActionError(''), 5000);
     }
-
-    setActiveCollectFee(null);
-    broadcastUpdate('fees');
-    fetchFees();
   };
 
   // ==========================================
@@ -223,7 +223,7 @@ const ManageFees = () => {
     setPayingStaffRecord(record);
     setDisbursePaymentMode('Bank Transfer');
     setDisburseTxnRef(`TXN-SBI-${Date.now().toString().slice(-6)}`);
-    setDisburseRemarks('November 2026 salary disbursed via MMPS Accounts ERP');
+    setDisburseRemarks('Monthly salary disbursed via MMPS Accounts ERP');
   };
 
   const handleDisburseSubmit = async (e) => {
@@ -237,37 +237,25 @@ const ManageFees = () => {
         transactionRef: disburseTxnRef,
         remarks: disburseRemarks,
       }, { withCredentials: true });
-    } catch {
-      // Handled locally
+
+      setActionError('');
+      setStaffToast(`Salary of ₹${payingStaffRecord.netPayable.toLocaleString('en-IN')} disbursed to ${payingStaffRecord.staffName} successfully!`);
+      setPayingStaffRecord(null);
+      setTimeout(() => setStaffToast(''), 4500);
+      fetchStaffPayroll();
+    } catch (error) {
+      setActionError(error.response?.data?.message || 'Failed to disburse salary. Please try again.');
+      setTimeout(() => setActionError(''), 5000);
     }
-
-    // Local optimistic update
-    setStaffPayrollData((prev) =>
-      prev.map((item) =>
-        item._id === payingStaffRecord._id
-          ? {
-              ...item,
-              paymentStatus: 'Paid',
-              paymentMode: disbursePaymentMode,
-              transactionRef: disburseTxnRef,
-              disbursedAt: new Date().toISOString().split('T')[0],
-            }
-          : item
-      )
-    );
-
-    setStaffToast(`Salary of ₹${payingStaffRecord.netPayable.toLocaleString('en-IN')} disbursed to ${payingStaffRecord.staffName} successfully!`);
-    setPayingStaffRecord(null);
-    setTimeout(() => setStaffToast(''), 4500);
   };
 
-  // Student metrics
-  const totalExpected = fees.reduce((acc, f) => acc + (f.totalFee || 0) + (f.fine || 0) - (f.discount || 0), 0);
-  const totalCollected = fees.reduce((acc, f) => acc + (f.paidAmount || 0), 0);
-  const totalDue = fees.reduce((acc, f) => acc + (f.dueAmount || 0), 0);
-  const collectionRatio = totalExpected > 0 ? ((totalCollected / totalExpected) * 100).toFixed(1) : '100';
+  // Student metrics (server-wide totals across all matching fee records)
+  const totalExpected = feeSummary.totalExpected || 0;
+  const totalCollected = feeSummary.totalCollected || 0;
+  const totalDue = feeSummary.totalDue || 0;
+  const collectionRatio = totalExpected > 0 ? ((totalCollected / totalExpected) * 100).toFixed(1) : '0';
 
-  // Filtered Staff List for ~300 Members
+  // Filtered Staff List
   const filteredStaffPayroll = useMemo(() => {
     return staffPayrollData.filter((item) => {
       const matchSearch =
@@ -316,106 +304,125 @@ const ManageFees = () => {
   }, [staffPayrollData]);
 
   return (
-    <div className="space-y-6">
-      {/* Top Banner with Dual Navigation Tabs */}
-      <div className="bg-gradient-to-r from-slate-900 via-blue-950 to-slate-900 text-white rounded-2xl sm:rounded-3xl p-5 sm:p-8 border border-white/10 shadow-lg relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-80 h-80 bg-amber-400/10 rounded-full blur-3xl pointer-events-none"></div>
-        <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-5 sm:gap-6">
+    <div className="space-y-6 text-[#202020]">
+      {/* Swiss Accounts & CA Header */}
+      <div className="swiss-card p-6 sm:p-8">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-5">
           <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-amber-300 text-[11px] sm:text-xs font-bold uppercase tracking-wider mb-2">
-              <Sparkles size={13} /> Fee & Finance Engine
-            </div>
-            <h1 className="text-xl sm:text-2xl md:text-3xl font-extrabold tracking-tight">
-              School Accounts & Treasury
+            <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#151B4B] block mb-1.5">
+              Fee &amp; Finance Engine
+            </span>
+            <h1 className="text-2xl sm:text-3xl font-bold tracking-[-0.025em] text-[#202020]">
+              School Accounts &amp; Treasury
             </h1>
-            <p className="text-slate-300 text-xs sm:text-sm mt-1 max-w-2xl leading-relaxed">
-              Comprehensive institutional finance: Student fee invoicing & collections, plus full-scale Staff Payroll (~300 members) with role & employment type controls.
+            <p className="text-[#737373] text-xs sm:text-sm mt-1 max-w-2xl leading-relaxed">
+              Institutional finance: Student fee invoicing &amp; collections, staff payroll disbursement, and Chartered Accountant 18% GST &amp; Excel reporting.
             </p>
           </div>
 
-          <div className="flex items-center gap-2.5">
+          <div className="flex flex-wrap items-center gap-2">
             <Link
               to="/management/staff"
-              className="bg-indigo-600/80 hover:bg-indigo-600 text-white font-extrabold px-3.5 py-2 rounded-xl text-xs flex items-center gap-1.5 transition-all shadow-sm"
+              className="swiss-btn-secondary px-3.5 py-2 text-xs font-semibold flex items-center gap-1.5"
             >
-              <UserCheck size={14} /> Staff HR Desk
+              <UserCheck size={14} className="text-[#151B4B]" /> Staff HR Desk
             </Link>
             <Link
               to="/staff/attendance"
-              className="bg-white/10 hover:bg-white/20 text-white border border-white/20 font-extrabold px-3.5 py-2 rounded-xl text-xs flex items-center gap-1.5 transition-all"
+              className="swiss-btn-secondary px-3.5 py-2 text-xs font-semibold flex items-center gap-1.5"
             >
-              <Smartphone size={14} /> Selfie Punch
+              <Smartphone size={14} className="text-[#151B4B]" /> Selfie Punch
             </Link>
           </div>
         </div>
 
         {/* Primary Tab Switcher */}
-        <div className="relative z-10 flex items-center gap-3 mt-6 pt-5 border-t border-white/10">
+        <div className="flex flex-wrap items-center gap-2 mt-6 pt-5 border-t border-[#D9D9D9]">
           <button
             onClick={() => setActiveTab('student')}
-            className={`flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl font-extrabold text-xs uppercase tracking-wider transition-all cursor-pointer ${
+            className={`flex items-center gap-2 px-4 py-2 rounded-md font-semibold text-xs uppercase tracking-wider transition-colors cursor-pointer border ${
               activeTab === 'student'
-                ? 'bg-amber-400 text-slate-950 shadow-md shadow-amber-500/20'
-                : 'text-slate-300 hover:text-white hover:bg-white/5 border border-white/10'
+                ? 'bg-[#151B4B] text-white border-[#151B4B]'
+                : 'bg-white text-[#737373] hover:text-[#202020] border-[#D9D9D9]'
             }`}
           >
-            <CreditCard size={15} /> Student Fees & Invoicing
+            <CreditCard size={14} /> Student Fees &amp; Invoicing
           </button>
           <button
             onClick={() => setActiveTab('staff')}
-            className={`flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl font-extrabold text-xs uppercase tracking-wider transition-all cursor-pointer ${
+            className={`flex items-center gap-2 px-4 py-2 rounded-md font-semibold text-xs uppercase tracking-wider transition-colors cursor-pointer border ${
               activeTab === 'staff'
-                ? 'bg-amber-400 text-slate-950 shadow-md shadow-amber-500/20'
-                : 'text-slate-300 hover:text-white hover:bg-white/5 border border-white/10'
+                ? 'bg-[#151B4B] text-white border-[#151B4B]'
+                : 'bg-white text-[#737373] hover:text-[#202020] border-[#D9D9D9]'
             }`}
           >
-            <Briefcase size={15} /> Staff Payroll & Finance (~300 Members)
+            <Briefcase size={14} /> Staff Payroll &amp; Finance
+          </button>
+          <button
+            onClick={() => setActiveTab('ca')}
+            className={`flex items-center gap-2 px-4 py-2 rounded-md font-semibold text-xs uppercase tracking-wider transition-colors cursor-pointer border ${
+              activeTab === 'ca'
+                ? 'bg-[#151B4B] text-white border-[#151B4B]'
+                : 'bg-[#EEF0F8] text-[#151B4B] hover:bg-[#DBEAFE] border-[#151B4B]/25'
+            }`}
+          >
+            <Calculator size={14} /> CA AI Accountant (18% GST &amp; Excel)
           </button>
         </div>
 
-        {/* Dynamic Metric Cards depending on active tab */}
-        {activeTab === 'student' ? (
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-4 mt-5 pt-4 border-t border-white/10">
-            <div className="bg-white/5 sm:bg-transparent p-2.5 sm:p-0 rounded-xl sm:rounded-none">
-              <span className="text-[10px] sm:text-xs text-slate-400 uppercase font-semibold">Total Expected Fee</span>
-              <p className="text-xl sm:text-2xl font-black text-white mt-0.5">₹ {totalExpected.toLocaleString('en-IN')}</p>
+        {/* Dynamic Metric Cards */}
+        {activeTab === 'ca' ? null : activeTab === 'student' ? (
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-5 pt-5 border-t border-[#D9D9D9] tabular-nums">
+            <div className="bg-[#F7F7F7] p-3.5 rounded-md border border-[#D9D9D9]">
+              <span className="text-[10px] text-[#737373] uppercase font-semibold tracking-wider">Total Expected Fee</span>
+              <p className="text-xl font-bold text-[#202020] mt-0.5">₹ {totalExpected.toLocaleString('en-IN')}</p>
             </div>
-            <div className="bg-white/5 sm:bg-transparent p-2.5 sm:p-0 rounded-xl sm:rounded-none">
-              <span className="text-[10px] sm:text-xs text-slate-400 uppercase font-semibold">Total Collected</span>
-              <p className="text-xl sm:text-2xl font-black text-emerald-400 mt-0.5">₹ {totalCollected.toLocaleString('en-IN')}</p>
+            <div className="bg-[#F7F7F7] p-3.5 rounded-md border border-[#D9D9D9]">
+              <span className="text-[10px] text-[#737373] uppercase font-semibold tracking-wider">Total Collected</span>
+              <p className="text-xl font-bold text-emerald-700 mt-0.5">₹ {totalCollected.toLocaleString('en-IN')}</p>
             </div>
-            <div className="bg-white/5 sm:bg-transparent p-2.5 sm:p-0 rounded-xl sm:rounded-none">
-              <span className="text-[10px] sm:text-xs text-slate-400 uppercase font-semibold">Outstanding Dues</span>
-              <p className="text-xl sm:text-2xl font-black text-amber-400 mt-0.5">₹ {totalDue.toLocaleString('en-IN')}</p>
+            <div className="bg-[#F7F7F7] p-3.5 rounded-md border border-[#D9D9D9]">
+              <span className="text-[10px] text-[#737373] uppercase font-semibold tracking-wider">Outstanding Dues</span>
+              <p className="text-xl font-bold text-amber-700 mt-0.5">₹ {totalDue.toLocaleString('en-IN')}</p>
             </div>
-            <div className="bg-white/5 sm:bg-transparent p-2.5 sm:p-0 rounded-xl sm:rounded-none">
-              <span className="text-[10px] sm:text-xs text-slate-400 uppercase font-semibold">Collection Ratio</span>
-              <p className="text-xl sm:text-2xl font-black text-white mt-0.5">{collectionRatio}%</p>
+            <div className="bg-[#F7F7F7] p-3.5 rounded-md border border-[#D9D9D9]">
+              <span className="text-[10px] text-[#737373] uppercase font-semibold tracking-wider">Collection Ratio</span>
+              <p className="text-xl font-bold text-[#151B4B] mt-0.5">{collectionRatio}%</p>
             </div>
           </div>
         ) : (
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-4 mt-5 pt-4 border-t border-white/10">
-            <div className="bg-white/5 sm:bg-transparent p-2.5 sm:p-0 rounded-xl sm:rounded-none">
-              <span className="text-[10px] sm:text-xs text-slate-400 uppercase font-semibold">Monthly Payroll Budget</span>
-              <p className="text-xl sm:text-2xl font-black text-white mt-0.5">₹ {staffSummary.totalBudget.toLocaleString('en-IN')}</p>
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-5 pt-5 border-t border-[#D9D9D9] tabular-nums">
+            <div className="bg-[#F7F7F7] p-3.5 rounded-md border border-[#D9D9D9]">
+              <span className="text-[10px] text-[#737373] uppercase font-semibold tracking-wider">Monthly Payroll Budget</span>
+              <p className="text-xl font-bold text-[#202020] mt-0.5">₹ {staffSummary.totalBudget.toLocaleString('en-IN')}</p>
             </div>
-            <div className="bg-white/5 sm:bg-transparent p-2.5 sm:p-0 rounded-xl sm:rounded-none">
-              <span className="text-[10px] sm:text-xs text-slate-400 uppercase font-semibold">Salaries Disbursed</span>
-              <p className="text-xl sm:text-2xl font-black text-emerald-400 mt-0.5">₹ {staffSummary.totalDisbursed.toLocaleString('en-IN')}</p>
+            <div className="bg-[#F7F7F7] p-3.5 rounded-md border border-[#D9D9D9]">
+              <span className="text-[10px] text-[#737373] uppercase font-semibold tracking-wider">Salaries Disbursed</span>
+              <p className="text-xl font-bold text-emerald-700 mt-0.5">₹ {staffSummary.totalDisbursed.toLocaleString('en-IN')}</p>
             </div>
-            <div className="bg-white/5 sm:bg-transparent p-2.5 sm:p-0 rounded-xl sm:rounded-none">
-              <span className="text-[10px] sm:text-xs text-slate-400 uppercase font-semibold">Pending Salaries</span>
-              <p className="text-xl sm:text-2xl font-black text-amber-400 mt-0.5">₹ {staffSummary.totalPending.toLocaleString('en-IN')}</p>
+            <div className="bg-[#F7F7F7] p-3.5 rounded-md border border-[#D9D9D9]">
+              <span className="text-[10px] text-[#737373] uppercase font-semibold tracking-wider">Pending Salaries</span>
+              <p className="text-xl font-bold text-amber-700 mt-0.5">₹ {staffSummary.totalPending.toLocaleString('en-IN')}</p>
             </div>
-            <div className="bg-white/5 sm:bg-transparent p-2.5 sm:p-0 rounded-xl sm:rounded-none">
-              <span className="text-[10px] sm:text-xs text-slate-400 uppercase font-semibold">Staff Strength</span>
-              <p className="text-xl sm:text-2xl font-black text-white mt-0.5">
-                {staffSummary.totalStaff} <span className="text-xs text-slate-400 font-normal">({staffSummary.fullTimeCount} FT / {staffSummary.partTimeCount} PT)</span>
+            <div className="bg-[#F7F7F7] p-3.5 rounded-md border border-[#D9D9D9]">
+              <span className="text-[10px] text-[#737373] uppercase font-semibold tracking-wider">Staff Strength</span>
+              <p className="text-xl font-bold text-[#202020] mt-0.5">
+                {staffSummary.totalStaff} <span className="text-xs text-[#737373] font-normal">({staffSummary.fullTimeCount} FT / {staffSummary.partTimeCount} PT)</span>
               </p>
             </div>
           </div>
         )}
       </div>
+
+      {/* Error Alert Banner */}
+      {actionError && (
+        <div className="p-3.5 bg-red-50 border border-red-200 text-red-800 rounded-lg text-xs font-semibold flex items-center justify-between">
+          <span>{actionError}</span>
+          <button onClick={() => setActionError('')} className="text-red-600 hover:text-red-900 cursor-pointer">
+            <X size={16} />
+          </button>
+        </div>
+      )}
 
       {/* Staff Toast Message */}
       {staffToast && (
@@ -561,7 +568,7 @@ const ManageFees = () => {
                           {fee.dueAmount > 0 ? (
                             <button
                               onClick={() => handleOpenCollect(fee)}
-                              className="px-3.5 py-1.5 bg-gradient-to-r from-amber-400 to-yellow-500 hover:from-amber-300 text-slate-950 font-bold rounded-lg text-xs shadow-sm cursor-pointer"
+                              className="swiss-btn-primary px-3.5 py-1.5 text-xs"
                             >
                               Collect Fee
                             </button>
@@ -575,7 +582,7 @@ const ManageFees = () => {
                                 date: '2026-04-10',
                                 paymentMode: 'Online Transfer',
                               })}
-                              className="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-lg text-xs flex items-center gap-1.5 inline-flex cursor-pointer"
+                              className="swiss-btn-secondary px-3 py-1.5 text-xs"
                             >
                               <Printer size={13} /> Receipt
                             </button>
@@ -779,14 +786,14 @@ const ManageFees = () => {
                           {staff.paymentStatus === 'Pending' ? (
                             <button
                               onClick={() => handleOpenDisburse(staff)}
-                              className="px-3.5 py-1.5 bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 text-white font-extrabold rounded-lg text-xs shadow-sm cursor-pointer"
+                              className="swiss-btn-primary px-3.5 py-1.5 text-xs"
                             >
                               Disburse
                             </button>
                           ) : (
                             <button
                               onClick={() => setPayslipData(staff)}
-                              className="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-lg text-xs flex items-center gap-1.5 inline-flex cursor-pointer"
+                              className="swiss-btn-secondary px-3 py-1.5 text-xs"
                             >
                               <Printer size={13} /> Pay Slip
                             </button>
@@ -826,15 +833,20 @@ const ManageFees = () => {
       )}
 
       {/* ========================================================
+          SECTION 3: CHARTERED ACCOUNTANT (CA) AI & EXCEL DESK
+         ======================================================== */}
+      {activeTab === 'ca' && <CAAccountantDesk />}
+
+      {/* ========================================================
           STUDENT COLLECT FEE MODAL
          ======================================================== */}
       {activeCollectFee && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-3.5 sm:p-4 bg-slate-950/60 backdrop-blur-sm animate-fade-in"
+          className="fixed inset-0 z-50 flex items-center justify-center p-3.5 sm:p-4 bg-[#202020]/40 backdrop-blur-[2px] animate-fade-in"
           onClick={() => setActiveCollectFee(null)}
         >
           <div
-            className="bg-white rounded-2xl sm:rounded-3xl max-w-md w-full p-5 sm:p-8 shadow-2xl border border-slate-100 relative animate-scale-in max-h-[92vh] overflow-y-auto"
+            className="bg-white rounded-lg max-w-md w-full p-5 sm:p-6 shadow-lg border border-[#D9D9D9] relative animate-scale-in max-h-[92vh] overflow-y-auto"
             onClick={(e) => e.stopPropagation()}
           >
             <button
@@ -918,13 +930,13 @@ const ManageFees = () => {
                 <button
                   type="button"
                   onClick={() => setActiveCollectFee(null)}
-                  className="px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-slate-500 hover:text-slate-800 rounded-xl text-center"
+                  className="swiss-btn-secondary px-4 py-2 text-xs uppercase tracking-wider"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 text-white font-extrabold px-6 py-2.5 rounded-xl text-xs uppercase tracking-wider shadow-md shadow-emerald-500/20 cursor-pointer text-center"
+                  className="swiss-btn-primary px-5 py-2 text-xs uppercase tracking-wider"
                 >
                   Record Payment & Receipt
                 </button>
@@ -939,11 +951,11 @@ const ManageFees = () => {
          ======================================================== */}
       {payingStaffRecord && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-3.5 sm:p-4 bg-slate-950/60 backdrop-blur-sm animate-fade-in"
+          className="fixed inset-0 z-50 flex items-center justify-center p-3.5 sm:p-4 bg-[#202020]/40 backdrop-blur-[2px] animate-fade-in"
           onClick={() => setPayingStaffRecord(null)}
         >
           <div
-            className="bg-white rounded-2xl sm:rounded-3xl max-w-md w-full p-5 sm:p-8 shadow-2xl border border-slate-100 relative animate-scale-in max-h-[92vh] overflow-y-auto"
+            className="bg-white rounded-lg max-w-md w-full p-5 sm:p-6 shadow-lg border border-[#D9D9D9] relative animate-scale-in max-h-[92vh] overflow-y-auto"
             onClick={(e) => e.stopPropagation()}
           >
             <button
@@ -1023,13 +1035,13 @@ const ManageFees = () => {
                 <button
                   type="button"
                   onClick={() => setPayingStaffRecord(null)}
-                  className="px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-slate-500 hover:text-slate-800 rounded-xl text-center"
+                  className="swiss-btn-secondary px-4 py-2 text-xs uppercase tracking-wider"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 text-white font-extrabold px-6 py-2.5 rounded-xl text-xs uppercase tracking-wider shadow-md shadow-emerald-500/20 cursor-pointer text-center"
+                  className="swiss-btn-primary px-5 py-2 text-xs uppercase tracking-wider"
                 >
                   Confirm Salary Disbursement
                 </button>
@@ -1044,12 +1056,12 @@ const ManageFees = () => {
          ======================================================== */}
       {receiptData && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-3.5 sm:p-4 bg-slate-950/70 backdrop-blur-sm animate-fade-in"
+          className="fixed inset-0 z-50 flex items-center justify-center p-3.5 sm:p-4 bg-[#202020]/40 backdrop-blur-[2px] animate-fade-in"
           onClick={() => setReceiptData(null)}
         >
           <div
             id="official-fee-receipt"
-            className="printable-erp-doc bg-white rounded-2xl sm:rounded-3xl max-w-lg w-full p-5 sm:p-8 shadow-2xl border border-slate-200 relative animate-scale-in max-h-[92vh] overflow-y-auto"
+            className="printable-erp-doc bg-white rounded-lg max-w-lg w-full p-5 sm:p-7 shadow-lg border border-[#D9D9D9] relative animate-scale-in max-h-[92vh] overflow-y-auto"
             onClick={(e) => e.stopPropagation()}
           >
             <button
@@ -1126,9 +1138,9 @@ const ManageFees = () => {
               </button>
               <button
                 onClick={() => window.print()}
-                className="bg-slate-900 hover:bg-slate-800 text-white font-extrabold px-6 py-2.5 rounded-xl text-xs uppercase tracking-wider flex items-center gap-2 shadow-md cursor-pointer"
+                className="swiss-btn-primary text-xs flex items-center gap-2 cursor-pointer"
               >
-                <Printer size={15} /> Print Receipt
+                <Printer size={14} /> Print Receipt
               </button>
             </div>
           </div>
@@ -1140,12 +1152,12 @@ const ManageFees = () => {
          ======================================================== */}
       {payslipData && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-3.5 sm:p-4 bg-slate-950/70 backdrop-blur-sm animate-fade-in"
+          className="fixed inset-0 z-50 flex items-center justify-center p-3.5 sm:p-4 bg-[#202020]/40 backdrop-blur-[2px] animate-fade-in"
           onClick={() => setPayslipData(null)}
         >
           <div
             id="official-staff-payslip"
-            className="printable-erp-doc bg-white rounded-2xl sm:rounded-3xl max-w-lg w-full p-5 sm:p-8 shadow-2xl border border-slate-200 relative animate-scale-in max-h-[92vh] overflow-y-auto"
+            className="printable-erp-doc bg-white rounded-lg max-w-lg w-full p-5 sm:p-7 shadow-lg border border-[#D9D9D9] relative animate-scale-in max-h-[92vh] overflow-y-auto"
             onClick={(e) => e.stopPropagation()}
           >
             <button
@@ -1244,9 +1256,9 @@ const ManageFees = () => {
               </button>
               <button
                 onClick={() => window.print()}
-                className="bg-slate-900 hover:bg-slate-800 text-white font-extrabold px-6 py-2.5 rounded-xl text-xs uppercase tracking-wider flex items-center gap-2 shadow-md cursor-pointer"
+                className="swiss-btn-primary text-xs flex items-center gap-2 cursor-pointer"
               >
-                <Printer size={15} /> Print Pay Slip (A4)
+                <Printer size={14} /> Print Pay Slip (A4)
               </button>
             </div>
           </div>

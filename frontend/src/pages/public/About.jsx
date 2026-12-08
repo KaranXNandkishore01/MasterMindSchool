@@ -1,108 +1,104 @@
-import { Target, Eye, ShieldCheck, Trophy, Sparkles, CheckCircle2 } from 'lucide-react';
+import { Target, Eye, ShieldCheck, Trophy, CheckCircle2, Award } from 'lucide-react';
 import schoolPhoto from '../../assets/schoolphoto.png';
 
 const About = () => {
   return (
-    <div className="bg-slate-50/70 min-h-screen pb-20">
-      {/* Header Banner */}
-      <div className="relative bg-gradient-to-br from-slate-950 via-blue-950 to-slate-900 py-20 sm:py-24 px-4 text-center overflow-hidden">
-        <div className="absolute top-0 right-1/4 w-80 h-80 bg-blue-600/10 rounded-full blur-3xl pointer-events-none"></div>
-        <div className="absolute bottom-0 left-1/4 w-80 h-80 bg-amber-500/10 rounded-full blur-3xl pointer-events-none"></div>
-        <div className="relative z-10 max-w-4xl mx-auto">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 text-amber-300 text-xs font-bold uppercase tracking-wider mb-4 border border-white/15">
-            About Master Mind Public School
+    <div className="bg-white text-[#202020] min-h-screen pb-20">
+      {/* Swiss Editorial Header */}
+      <div className="border-b border-[#151B4B] bg-[#151B4B] text-white pt-14 pb-12 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto grid lg:grid-cols-12 gap-8 items-end">
+          <div className="lg:col-span-8">
+            <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-white/80 block mb-3">
+              About Master Mind Public School
+            </span>
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white tracking-[-0.03em] leading-[1.1]">
+              Building the Future, One Student at a Time
+            </h1>
           </div>
-          <h1 className="text-3xl sm:text-5xl md:text-6xl font-extrabold text-white mb-4 tracking-tight leading-tight">
-            Building the Future, One Child at a Time
-          </h1>
-          <p className="text-slate-300 max-w-3xl mx-auto text-base sm:text-lg font-normal leading-relaxed">
-            Founded with a vision to create an environment that seamlessly blends academic brilliance with lifelong moral and ethical values.
+          <p className="lg:col-span-4 text-white/80 text-sm sm:text-base leading-relaxed">
+            Founded in Pipariya with a clear commitment to blend academic discipline with moral character and critical inquiry.
           </p>
         </div>
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-10 relative z-20">
-        {/* Welcome Bento Card */}
-        <div className="bg-white/95 backdrop-blur-xl rounded-3xl shadow-[0_20px_50px_rgba(15,23,42,0.06)] p-8 sm:p-12 mb-12 border border-slate-100">
-          <div className="grid md:grid-cols-2 gap-10 lg:gap-14 items-center">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 space-y-12">
+        {/* Welcome Editorial Block */}
+        <div className="swiss-card p-6 sm:p-10">
+          <div className="grid md:grid-cols-2 gap-10 items-center">
             <div>
-              <span className="text-xs font-extrabold uppercase tracking-[0.2em] text-amber-600 block mb-2">
-                Our Institutional Legacy
+              <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#151B4B] block mb-2">
+                Institutional Legacy
               </span>
-              <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 mb-6 tracking-tight">
+              <h2 className="text-2xl sm:text-3xl font-bold text-[#202020] mb-4 tracking-tight">
                 Welcome to MMPS
               </h2>
-              <p className="text-slate-600 leading-relaxed mb-6 text-base sm:text-lg font-normal">
-                We are committed to shaping responsible, confident, and future-ready individuals who can thrive in an evolving global landscape. Our journey is dedicated to the holistic intellectual, emotional, and social development of every student who enters our gates.
+              <p className="text-[#404040] leading-relaxed mb-6 text-sm sm:text-base">
+                We shape responsible, analytical, and confident individuals prepared to contribute meaningfully in a rapidly changing world. Our academic model balances structured subject mastery with character development.
               </p>
-              <div className="bg-slate-50 p-6 rounded-2xl border-l-4 border-amber-400 shadow-sm">
-                <p className="text-slate-800 font-medium italic text-sm sm:text-base leading-relaxed">
-                  "Education is not merely the learning of facts, but training the mind to think critically and lead with empathy — that is what we do best at Master Mind."
+              <div className="bg-[#F7F7F7] p-5 rounded-md border-l-2 border-[#151B4B]">
+                <p className="text-[#202020] font-medium text-sm sm:text-base leading-relaxed">
+                  &ldquo;Education is not merely the learning of facts, but training the mind to think critically and lead with empathy.&rdquo;
                 </p>
               </div>
             </div>
 
-            <div className="relative rounded-3xl overflow-hidden shadow-2xl min-h-[340px] sm:min-h-[380px] border border-slate-200/80 group">
+            <div className="relative rounded-lg overflow-hidden min-h-[320px] sm:min-h-[360px] border border-[#D9D9D9] bg-[#F7F7F7]">
               <img
                 src={schoolPhoto}
                 alt="School Campus"
                 loading="lazy"
-                className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                className="w-full h-full object-cover min-h-[320px] sm:min-h-[360px]"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent"></div>
-              <div className="absolute bottom-6 right-6 bg-slate-950/80 backdrop-blur-xl p-4 sm:p-5 rounded-2xl shadow-xl border border-white/10 text-center">
-                <h3 className="text-2xl sm:text-3xl font-extrabold text-amber-400 mb-0.5">20+</h3>
-                <p className="text-[11px] font-bold text-slate-200 uppercase tracking-widest">Years of Excellence</p>
+              <div className="absolute bottom-4 right-4 bg-white px-4 py-3 rounded-md border border-[#D9D9D9] shadow-sm">
+                <span className="text-2xl font-bold text-[#151B4B] tabular-nums block leading-none">20+</span>
+                <span className="text-[10px] font-semibold text-[#737373] uppercase tracking-[0.12em]">Years of Excellence</span>
               </div>
             </div>
           </div>
         </div>
 
-        {/* Mission & Vision Bento Cards */}
-        <div className="grid md:grid-cols-2 gap-8 mb-12">
-          {/* Mission */}
-          <div className="bg-gradient-to-br from-slate-950 via-blue-950 to-slate-900 rounded-3xl p-8 sm:p-10 text-white shadow-xl border border-white/10 hover:-translate-y-1 transition-all duration-300 relative overflow-hidden">
-            <div className="absolute top-0 right-0 w-48 h-48 bg-blue-600/10 rounded-full blur-2xl pointer-events-none"></div>
-            <div className="w-14 h-14 rounded-2xl bg-white/10 border border-white/15 flex items-center justify-center text-amber-400 mb-6 shadow-inner">
-              <Target size={28} />
+        {/* Mission & Vision Grid */}
+        <div className="grid md:grid-cols-2 gap-6">
+          <div className="swiss-card p-6 sm:p-8">
+            <div className="w-10 h-10 rounded-md bg-[#EEF0F8] text-[#151B4B] border border-[#151B4B]/20 flex items-center justify-center mb-5">
+              <Target size={20} strokeWidth={1.75} />
             </div>
-            <span className="text-xs font-bold uppercase tracking-widest text-amber-400 block mb-2">Our Purpose</span>
-            <h3 className="text-2xl sm:text-3xl font-extrabold mb-4 tracking-tight">Our Mission</h3>
-            <p className="text-slate-300 text-base sm:text-lg leading-relaxed font-normal">
-              To provide empowering education that nurtures students intellectually, emotionally, and socially, while instilling strong moral values, scientific temper, and a lifelong thirst for learning.
+            <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#151B4B] block mb-1.5">Purpose</span>
+            <h3 className="text-xl sm:text-2xl font-bold text-[#202020] mb-3 tracking-tight">Our Mission</h3>
+            <p className="text-[#404040] text-sm sm:text-base leading-relaxed">
+              To deliver empowering education that nurtures students intellectually, emotionally, and socially while instilling scientific temper, ethical character, and curiosity.
             </p>
           </div>
 
-          {/* Vision */}
-          <div className="bg-gradient-to-br from-amber-50/70 via-white to-amber-50/30 rounded-3xl p-8 sm:p-10 text-slate-900 shadow-sm border border-amber-200/60 hover:-translate-y-1 transition-all duration-300 relative overflow-hidden">
-            <div className="w-14 h-14 rounded-2xl bg-amber-400/15 border border-amber-400/30 flex items-center justify-center text-amber-600 mb-6 shadow-sm">
-              <Eye size={28} />
+          <div className="swiss-card p-6 sm:p-8">
+            <div className="w-10 h-10 rounded-md bg-[#EEF0F8] text-[#151B4B] border border-[#151B4B]/20 flex items-center justify-center mb-5">
+              <Eye size={20} strokeWidth={1.75} />
             </div>
-            <span className="text-xs font-bold uppercase tracking-widest text-amber-600 block mb-2">Our Aspiration</span>
-            <h3 className="text-2xl sm:text-3xl font-extrabold mb-4 tracking-tight">Our Vision</h3>
-            <p className="text-slate-600 text-base sm:text-lg leading-relaxed font-normal">
-              To be a premier institution recognized for holistic development, transforming passionate young minds into global citizens characterized by discipline, creativity, and purposeful leadership.
+            <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#151B4B] block mb-1.5">Aspiration</span>
+            <h3 className="text-xl sm:text-2xl font-bold text-[#202020] mb-3 tracking-tight">Our Vision</h3>
+            <p className="text-[#404040] text-sm sm:text-base leading-relaxed">
+              To stand as a benchmark institution recognized for holistic development, preparing young minds as disciplined, creative, and principled citizens.
             </p>
           </div>
         </div>
 
-        {/* School Anthem Section */}
-        <div className="bg-white rounded-3xl shadow-sm border border-slate-100 p-8 sm:p-12 mb-12">
-          <div className="text-center mb-8">
-            <span className="text-xs font-extrabold uppercase tracking-[0.2em] text-amber-600 block mb-2">
+        {/* School Anthem */}
+        <div className="swiss-card p-6 sm:p-10">
+          <div className="max-w-2xl mb-6">
+            <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#151B4B] block mb-2">
               School Heritage
             </span>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 mb-3 flex items-center justify-center gap-3 tracking-tight">
-              <ShieldCheck className="text-amber-500" size={32} />
+            <h2 className="text-2xl sm:text-3xl font-bold text-[#202020] mb-2 flex items-center gap-2.5 tracking-tight">
+              <ShieldCheck className="text-[#151B4B]" size={24} strokeWidth={1.75} />
               Our School Anthem
             </h2>
-            <p className="text-slate-500 max-w-2xl mx-auto text-base">
-              Listen to the Master Mind Public School Anthem that instills pride, unity, and a shared commitment to lifelong excellence.
+            <p className="text-[#404040] text-sm sm:text-base">
+              The Master Mind Public School Anthem reflects our shared commitment to unity, discipline, and purposeful learning.
             </p>
           </div>
 
           <div
-            className="relative w-full max-w-4xl mx-auto overflow-hidden rounded-2xl shadow-2xl border border-slate-200/80 bg-slate-950"
+            className="relative w-full max-w-4xl overflow-hidden rounded-lg border border-[#D9D9D9] bg-[#F7F7F7]"
             style={{ paddingTop: '56.25%' }}
           >
             <iframe
@@ -115,70 +111,68 @@ const About = () => {
           </div>
         </div>
 
-        {/* Approach & Achievements Grid */}
-        <div className="grid md:grid-cols-2 gap-8 mb-12">
-          {/* Our Approach */}
-          <div className="bg-white rounded-3xl p-8 sm:p-10 shadow-sm border border-slate-100">
-            <span className="text-xs font-extrabold uppercase tracking-[0.2em] text-amber-600 block mb-2">
-              Teaching Methodology
+        {/* Approach & Highlights */}
+        <div className="grid md:grid-cols-2 gap-6">
+          <div className="swiss-card p-6 sm:p-8">
+            <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#151B4B] block mb-1.5">
+              Pedagogy
             </span>
-            <h3 className="text-2xl font-extrabold text-slate-900 mb-6 tracking-tight flex items-center gap-2.5">
-              <span>Our Student-Centric Approach</span>
+            <h3 className="text-xl font-bold text-[#202020] mb-4 tracking-tight">
+              Student-Centric Approach
             </h3>
-            <p className="text-slate-600 mb-6 text-sm sm:text-base leading-relaxed">
-              We cultivate a dynamic atmosphere where learning reaches beyond textbooks to prepare students for real-world problem-solving:
+            <p className="text-[#404040] mb-5 text-sm leading-relaxed">
+              Instruction emphasizes conceptual understanding and real-world readiness over rote recall:
             </p>
-            <div className="space-y-3">
+            <div className="space-y-2.5">
               {[
-                { title: 'Conceptual Clarity', desc: 'Deep foundational mastery over rote memorization.' },
-                { title: 'Critical Thinking', desc: 'Analytical problem-solving and scientific curiosity.' },
-                { title: 'Collaboration & Arts', desc: 'Team projects, public speaking, and fine arts.' },
-                { title: 'Ethical Leadership', desc: 'Integrity, social responsibility, and resilience.' },
+                { title: 'Conceptual Clarity', desc: 'Deep foundational mastery across core subjects.' },
+                { title: 'Critical Thinking', desc: 'Analytical problem-solving and scientific inquiry.' },
+                { title: 'Collaboration & Arts', desc: 'Group projects, debate, and cultural expression.' },
+                { title: 'Ethical Leadership', desc: 'Integrity, civic responsibility, and resilience.' },
               ].map((item, i) => (
-                <div key={i} className="flex items-start gap-3 bg-slate-50/70 p-4 rounded-2xl border border-slate-100">
-                  <CheckCircle2 size={18} className="text-amber-500 shrink-0 mt-0.5" />
+                <div key={i} className="flex items-start gap-3 bg-[#F7F7F7] p-3.5 rounded-md border border-[#D9D9D9]">
+                  <CheckCircle2 size={17} className="text-[#151B4B] shrink-0 mt-0.5" strokeWidth={1.75} />
                   <div>
-                    <h4 className="font-bold text-slate-900 text-sm">{item.title}</h4>
-                    <p className="text-xs text-slate-500 mt-0.5">{item.desc}</p>
+                    <h4 className="font-semibold text-[#202020] text-sm">{item.title}</h4>
+                    <p className="text-xs text-[#737373] mt-0.5">{item.desc}</p>
                   </div>
                 </div>
               ))}
             </div>
           </div>
 
-          {/* Core Milestones */}
-          <div className="bg-white rounded-3xl p-8 sm:p-10 shadow-sm border border-slate-100">
-            <span className="text-xs font-extrabold uppercase tracking-[0.2em] text-amber-600 block mb-2">
+          <div className="swiss-card p-6 sm:p-8">
+            <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#151B4B] block mb-1.5">
               Institutional Highlights
             </span>
-            <h3 className="text-2xl font-extrabold text-slate-900 mb-6 tracking-tight flex items-center gap-2.5">
-              <span>Why Families Choose MMPS</span>
+            <h3 className="text-xl font-bold text-[#202020] mb-5 tracking-tight">
+              Why Families Choose MMPS
             </h3>
             <div className="space-y-5">
               {[
                 {
                   no: '01',
                   title: 'Consistent State & District Toppers',
-                  desc: 'Every year, our students secure top ranks in state board merit examinations.',
+                  desc: 'Students consistently earn positions in MPBSE state and district merit lists.',
                 },
                 {
                   no: '02',
-                  title: 'Academic & Co-curricular Harmony',
-                  desc: 'Equal emphasis on competitive academics, athletics, and digital literacy.',
+                  title: 'Academic & Co-Curricular Balance',
+                  desc: 'Equal focus on board examinations, sports training, and computer literacy.',
                 },
                 {
                   no: '03',
-                  title: 'Two Decades of Parental Trust',
-                  desc: 'Over 20 years of delivering educational excellence to thousands of proud alumni.',
+                  title: 'Two Decades of Community Trust',
+                  desc: 'Over 20 years serving Pipariya families with transparent administration.',
                 },
               ].map((item) => (
-                <div key={item.no} className="flex gap-4 items-start">
-                  <div className="shrink-0 w-11 h-11 rounded-2xl bg-slate-950 text-amber-400 font-extrabold text-sm flex items-center justify-center shadow-sm">
+                <div key={item.no} className="flex gap-4 items-start pt-4 first:pt-0 border-t first:border-t-0 border-[#D9D9D9]">
+                  <div className="shrink-0 w-9 h-9 rounded-md bg-[#F7F7F7] border border-[#D9D9D9] text-[#151B4B] font-bold text-xs tabular-nums flex items-center justify-center">
                     {item.no}
                   </div>
                   <div>
-                    <h4 className="font-bold text-slate-900 text-base">{item.title}</h4>
-                    <p className="text-slate-600 text-sm mt-0.5 leading-relaxed">{item.desc}</p>
+                    <h4 className="font-semibold text-[#202020] text-sm sm:text-base">{item.title}</h4>
+                    <p className="text-[#404040] text-xs sm:text-sm mt-0.5 leading-relaxed">{item.desc}</p>
                   </div>
                 </div>
               ))}
@@ -187,111 +181,99 @@ const About = () => {
         </div>
 
         {/* Historic Merit Record */}
-        <div className="bg-white rounded-3xl shadow-sm border border-slate-100 p-8 sm:p-12 mb-12">
-          <div className="text-center mb-12">
-            <span className="text-xs font-extrabold uppercase tracking-[0.2em] text-amber-600 block mb-2">
-              Hall of Fame
+        <div className="swiss-card p-6 sm:p-10">
+          <div className="mb-8">
+            <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#151B4B] block mb-2">
+              Academic Honors
             </span>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 mb-3 flex items-center justify-center gap-2.5 tracking-tight">
-              <Trophy className="text-amber-500" size={32} />
-              Historic Merit & Achievement Record
+            <h2 className="text-2xl sm:text-3xl font-bold text-[#202020] mb-2 flex items-center gap-2.5 tracking-tight">
+              <Trophy className="text-[#151B4B]" size={24} strokeWidth={1.75} />
+              Historic Merit &amp; Achievement Record
             </h2>
-            <p className="text-slate-500 max-w-2xl mx-auto text-base">
-              Honoring the exceptional achievements of our brilliant students who set benchmarks in regional and state merit lists.
+            <p className="text-[#404040] text-sm sm:text-base max-w-2xl">
+              Recognizing students who achieved top ranks in MPBSE state, district, and block merit lists.
             </p>
           </div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-5">
             {/* 2022-23 */}
-            <div className="bg-slate-50/70 p-6 rounded-2xl border border-slate-200/80 hover:shadow-md hover:-translate-y-1 transition-all duration-300">
-              <div className="bg-blue-600 text-white font-extrabold py-1 px-3.5 rounded-full inline-block mb-5 text-xs tracking-wider uppercase shadow-sm">
-                Session 2022-23
-              </div>
-              <ul className="space-y-4">
-                <li className="flex flex-col gap-1">
-                  <span className="text-slate-900 font-bold flex items-center gap-2">
-                    <Sparkles size={14} className="text-amber-500 shrink-0" /> Varsha Sahu
+            <div className="swiss-card-muted p-5">
+              <span className="inline-block bg-[#EEF0F8] text-[#151B4B] border border-[#151B4B]/20 font-semibold py-1 px-2.5 rounded text-[11px] tracking-wider uppercase mb-4 tabular-nums">
+                2022 – 23
+              </span>
+              <ul className="space-y-3.5">
+                <li>
+                  <span className="text-[#202020] font-semibold text-sm flex items-center gap-1.5">
+                    <Award size={14} className="text-[#151B4B] shrink-0" /> Varsha Sahu
                   </span>
-                  <span className="text-xs font-semibold text-slate-500 pl-5 border-l-2 border-blue-400 ml-1.5">
-                    M.P. State Merit (6th Rank)
-                  </span>
+                  <span className="text-xs text-[#737373] block pl-5 mt-0.5">M.P. State Merit (6th Rank)</span>
                 </li>
-                <li className="flex flex-col gap-1">
-                  <span className="text-slate-900 font-bold flex items-center gap-2">
-                    <Sparkles size={14} className="text-amber-500 shrink-0" /> Ritu Goswami
+                <li>
+                  <span className="text-[#202020] font-semibold text-sm flex items-center gap-1.5">
+                    <Award size={14} className="text-[#151B4B] shrink-0" /> Ritu Goswami
                   </span>
-                  <span className="text-xs font-semibold text-slate-500 pl-5 border-l-2 border-blue-400 ml-1.5">
-                    M.P. State Merit (10th Rank)
-                  </span>
+                  <span className="text-xs text-[#737373] block pl-5 mt-0.5">M.P. State Merit (10th Rank)</span>
                 </li>
               </ul>
             </div>
 
             {/* 2023-24 */}
-            <div className="bg-amber-50/50 p-6 rounded-2xl border border-amber-200/70 hover:shadow-md hover:-translate-y-1 transition-all duration-300">
-              <div className="bg-gradient-to-r from-amber-400 to-yellow-500 text-slate-950 font-extrabold py-1 px-3.5 rounded-full inline-block mb-5 text-xs tracking-wider uppercase shadow-sm">
-                Session 2023-24
-              </div>
-              <ul className="space-y-4">
-                <li className="flex flex-col gap-1">
-                  <span className="text-slate-900 font-bold flex items-center gap-2">
-                    <Sparkles size={14} className="text-amber-600 shrink-0" /> Soumya Rai
+            <div className="swiss-card-muted p-5">
+              <span className="inline-block bg-[#EEF0F8] text-[#151B4B] border border-[#151B4B]/20 font-semibold py-1 px-2.5 rounded text-[11px] tracking-wider uppercase mb-4 tabular-nums">
+                2023 – 24
+              </span>
+              <ul className="space-y-3.5">
+                <li>
+                  <span className="text-[#202020] font-semibold text-sm flex items-center gap-1.5">
+                    <Award size={14} className="text-[#151B4B] shrink-0" /> Soumya Rai
                   </span>
-                  <span className="text-xs font-semibold text-slate-500 pl-5 border-l-2 border-amber-400 ml-1.5">
-                    Block Merit List (Topper)
-                  </span>
+                  <span className="text-xs text-[#737373] block pl-5 mt-0.5">Block Merit List (Topper)</span>
                 </li>
-                <li className="flex flex-col gap-1">
-                  <span className="text-slate-900 font-bold flex items-center gap-2">
-                    <Sparkles size={14} className="text-amber-600 shrink-0" /> Arpit Rai
+                <li>
+                  <span className="text-[#202020] font-semibold text-sm flex items-center gap-1.5">
+                    <Award size={14} className="text-[#151B4B] shrink-0" /> Arpit Rai
                   </span>
-                  <span className="text-xs font-semibold text-slate-500 pl-5 border-l-2 border-amber-400 ml-1.5">
-                    Block Merit List (Topper)
-                  </span>
+                  <span className="text-xs text-[#737373] block pl-5 mt-0.5">Block Merit List (Topper)</span>
                 </li>
               </ul>
             </div>
 
             {/* 2024-25 */}
-            <div className="bg-emerald-50/50 p-6 rounded-2xl border border-emerald-200/70 hover:shadow-md hover:-translate-y-1 transition-all duration-300">
-              <div className="bg-emerald-600 text-white font-extrabold py-1 px-3.5 rounded-full inline-block mb-5 text-xs tracking-wider uppercase shadow-sm">
-                Session 2024-25
-              </div>
-              <ul className="space-y-4">
-                <li className="flex flex-col gap-1">
-                  <span className="text-slate-900 font-bold flex items-center gap-2">
-                    <Sparkles size={14} className="text-emerald-600 shrink-0" /> Sakshi Kushwaha
+            <div className="swiss-card-muted p-5">
+              <span className="inline-block bg-[#EEF0F8] text-[#151B4B] border border-[#151B4B]/20 font-semibold py-1 px-2.5 rounded text-[11px] tracking-wider uppercase mb-4 tabular-nums">
+                2024 – 25
+              </span>
+              <ul className="space-y-3.5">
+                <li>
+                  <span className="text-[#202020] font-semibold text-sm flex items-center gap-1.5">
+                    <Award size={14} className="text-[#151B4B] shrink-0" /> Sakshi Kushwaha
                   </span>
-                  <span className="text-xs font-semibold text-slate-500 pl-5 border-l-2 border-emerald-400 ml-1.5">
-                    M.P. State Merit (8th Rank)
-                  </span>
+                  <span className="text-xs text-[#737373] block pl-5 mt-0.5">M.P. State Merit (8th Rank)</span>
                 </li>
-                <li className="flex flex-col gap-1">
-                  <span className="text-slate-900 font-bold flex items-center gap-2">
-                    <Sparkles size={14} className="text-emerald-600 shrink-0" /> Shivani Sahu
+                <li>
+                  <span className="text-[#202020] font-semibold text-sm flex items-center gap-1.5">
+                    <Award size={14} className="text-[#151B4B] shrink-0" /> Shivani Sahu
                   </span>
-                  <span className="text-xs font-semibold text-slate-500 pl-5 border-l-2 border-emerald-400 ml-1.5">
-                    District Merit List (Topper)
-                  </span>
+                  <span className="text-xs text-[#737373] block pl-5 mt-0.5">District Merit List (Topper)</span>
                 </li>
               </ul>
             </div>
 
             {/* 2025-26 */}
-            <div className="bg-indigo-50/50 p-6 rounded-2xl border border-indigo-200/70 hover:shadow-md hover:-translate-y-1 transition-all duration-300">
-              <div className="bg-indigo-600 text-white font-extrabold py-1 px-3.5 rounded-full inline-block mb-5 text-xs tracking-wider uppercase shadow-sm">
-                Session 2025-26
-              </div>
-              <h4 className="font-bold text-slate-900 mb-3 text-xs uppercase tracking-wider">
-                District Merit Toppers:
+            <div className="swiss-card-muted p-5">
+              <span className="inline-block bg-[#EEF0F8] text-[#151B4B] border border-[#151B4B]/20 font-semibold py-1 px-2.5 rounded text-[11px] tracking-wider uppercase mb-4 tabular-nums">
+                2025 – 26
+              </span>
+              <h4 className="font-semibold text-[#737373] mb-2.5 text-[11px] uppercase tracking-wider">
+                District Merit Toppers
               </h4>
               <ul className="space-y-2">
                 {['Alankritika Malviya', 'Saloni Patel', 'Akanksha Goswami', 'Simran Rajput'].map((name, i) => (
                   <li
                     key={i}
-                    className="flex items-center gap-2 text-slate-800 font-semibold text-xs bg-white px-3 py-2 rounded-xl border border-indigo-100 shadow-sm"
+                    className="flex items-center gap-2 text-[#202020] font-medium text-xs bg-white px-3 py-1.5 rounded border border-[#D9D9D9]"
                   >
-                    <span className="w-1.5 h-1.5 rounded-full bg-indigo-500"></span>
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#151B4B]" />
                     <span>{name}</span>
                   </li>
                 ))}

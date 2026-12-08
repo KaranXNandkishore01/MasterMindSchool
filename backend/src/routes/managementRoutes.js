@@ -4,7 +4,9 @@ const {
   getImages, addImage, deleteImage,
   getAnnouncements, addAnnouncement, deleteAnnouncement,
   getJobs, addJob, deleteJob,
-  getMessages, markMessageRead, deleteMessage
+  getMessages, markMessageRead, deleteMessage,
+  getAdmissionAppointments, updateAdmissionAppointmentStatus, deleteAdmissionAppointment,
+  getJobApplications, updateJobApplicationStatus, deleteJobApplication,
 } = require('../controllers/managementController');
 const { protect, authorize } = require('../middleware/authMiddleware');
 const multer = require('multer');
@@ -48,9 +50,9 @@ const upload = multer({
   },
 });
 
-// All routes here should be protected and only for Management
+// All routes here should be protected and only for Management/Admin
 router.use(protect);
-router.use(authorize('Management'));
+router.use(authorize('Management', 'Admin'));
 
 router.route('/images').get(getImages).post(upload.single('image'), addImage);
 router.route('/images/:id').delete(deleteImage);
@@ -64,5 +66,13 @@ router.route('/jobs/:id').delete(deleteJob);
 router.route('/messages').get(getMessages);
 router.route('/messages/:id').delete(deleteMessage);
 router.route('/messages/:id/read').patch(markMessageRead);
+
+router.route('/admission-appointments').get(getAdmissionAppointments);
+router.route('/admission-appointments/:id/status').patch(updateAdmissionAppointmentStatus);
+router.route('/admission-appointments/:id').delete(deleteAdmissionAppointment);
+
+router.route('/job-applications').get(getJobApplications);
+router.route('/job-applications/:id/status').patch(updateJobApplicationStatus);
+router.route('/job-applications/:id').delete(deleteJobApplication);
 
 module.exports = router;

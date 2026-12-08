@@ -9,45 +9,14 @@
       "createdAt": "2026-11-17T07:09:05.933Z"
     },
     {
-      "title": "Admissions Open for Academic Session 2026-27 (Nursery to Class XII)",
-      "content": "Master Mind Public School (MPBSE Affiliated, Main Road, Pipariya) invites applications for the upcoming 2026-27 session. Merit scholarships, digital smart classrooms, and safe bus transport are available. Register online or visit our administrative office.",
-      "date": "2026-04-02T00:00:00.000Z",
-      "isActive": true,
-      "_id": "ann-1"
-    },
-    {
-      "title": "Annual Inter-House Sports Meet & Athletics Trials",
-      "content": "Our athletic sports complex will host track and field competitions, cricket, badminton, and kho-kho trials this Wednesday. Students must report in standard sports house uniform.",
-      "date": "2026-03-25T00:00:00.000Z",
-      "isActive": true,
-      "_id": "ann-2"
-    },
-    {
       "title": "Quarterly Parent-Teacher Meeting (PTM) for Classes 1 to 12",
       "content": "Parent-Teacher Conference scheduled for this Saturday from 9:00 AM to 1:00 PM. Parents are warmly invited to discuss academic progress and report cards with class teachers.",
       "date": "2026-03-18T00:00:00.000Z",
       "isActive": true,
       "_id": "ann-3"
-    },
-    {
-      "title": "District High Scorers & Merit Felicitations Announced",
-      "content": "Heartiest congratulations to our Class 10 and 12 toppers for achieving distinction marks across Pipariya district. Special recognition awards will be presented on Saturday.",
-      "date": "2026-03-10T00:00:00.000Z",
-      "isActive": true,
-      "_id": "ann-4"
     }
   ],
   "jobs": [
-    {
-      "_id": "6b1015e493214bf1a2979751",
-      "title": "English Language Trainer & Academic Coordinator",
-      "description": "💠 About the Position\n\nMaster Mind Public Hr. Sec. School, Pipariya, is looking for a skilled, confident, and enthusiastic English Language Trainer & Academic Coordinator to join its academic team.\n\nThe ideal candidate should have strong English communication skills, excellent presentation abilities, a passion for teaching, and the ability to guide and train junior team members. We are looking for someone who can contribute to students' language development while supporting the school's academic and professional environment.\n\n💠Key Responsibilities\n\n- Conduct engaging English language and communication classes.\n- Train and mentor junior teachers and team members.\n- Prepare and deliver effective lectures and training sessions.\n- Improve students' spoken English, grammar, vocabulary, and writing skills.\n- Coordinate with the academic team to ensure smooth execution of activities.\n- Organize and host meetings, discussions, and training sessions.\n- Develop creative learning materials, presentations, and written content.\n- Monitor learning progress and provide constructive feedback.\n- Participate in academic planning and institutional development activities.\n\n💠 Required Skills & Competencies\n\n- Excellent English speaking and writing proficiency.\n- Strong presentation and public-speaking skills.\n- Good teaching, mentoring, and training abilities.\n- Creative writing and content development skills.\n- Effective communication and interpersonal skills.\n- Leadership, coordination, and teamwork abilities.\n- Confidence in conducting meetings and classroom sessions.\n\n💠Eligibility Criteria\n\n- Undergraduate / Postgraduate Degree or relevant Diploma.\n- 1–2 years of relevant teaching, training, or professional experience.\n- Strong command of spoken and written English.\n- Fresh candidates with exceptional communication and presentation skills may also be considered.\n\nWhat We Expect\n\nA proactive, disciplined, creative, and responsible professional who believes in continuous learning and can contribute positively to our school's educational environment.\n\n💠 How to Apply\n\nInterested candidates can submit their updated resume.\n\nLink Learning to Life.",
-      "requirements": "Undergraduate / Postgraduate Degree or Relevant Diploma| Experience: 1–2 Years",
-      "applyLink": "https://forms.gle/5CpRQ4UHDDG5yKvq5",
-      "jobType": "Full-Time",
-      "isActive": true,
-      "createdAt": "2026-12-02T12:58:12.162Z"
-    },
     {
       "_id": "6b090fcfc915101a3a662aae",
       "title": "Video Editor & Social Media Manager",
@@ -153,5 +122,49 @@
     }
   ],
   "contacts": [],
-  "messages": []
+  "messages": [],
+  "admissionAppointments": [
+    {
+      "_id": "6b1797dcf6dcf608f1fe9876",
+      "referenceId": "ADM-316472",
+      "studentName": "Naman",
+      "guardianName": "Babuji",
+      "phone": "1478522584",
+      "email": "karanpraja6@gmail.com",
+      "appointmentDate": "2026-12-22",
+      "confirmed": true,
+      "status": "Pending",
+      "createdAt": "2026-12-08T05:38:36.490Z"
+    },
+    {
+      "_id": "6b1775770db53ba6e5ecee16",
+      "referenceId": "ADM-511458",
+      "studentName": "Atharv Gupta",
+      "guardianName": "Rakesh Gupta",
+      "phone": "1478523694",
+      "email": "rakesh@gmal.com",
+      "appointmentDate": "2026-12-16",
+      "confirmed": true,
+      "status": "Pending",
+      "createdAt": "2026-12-08T03:11:51.468Z"
+    }
+  ],
+  "jobApplications": [
+    {
+      "_id": "6b1775f3c2493d2d65c30e41",
+      "applicationId": "JOB-635955",
+      "jobId": "6b090fcfc915101a3a662aae",
+      "jobRole": "Video Editor & Social Media Manager",
+      "name": "Umesh Patel",
+      "phone": "98778965445",
+      "email": "umeshp@gmail.com",
+      "socialLink": "http://localhost:3000/careers",
+      "resumeUrl": "/uploads/resumes/1796699635945-Resume_2457f449-b1b1-4406-af3b-9e7e35374bba__1_.pdf",
+      "resumeOriginalName": "Resume_2457f449-b1b1-4406-af3b-9e7e35374bba (1).pdf",
+      "skills": "AIML, Full Stack  and Communication",
+      "confirmed": true,
+      "status": "Reviewed",
+      "createdAt": "2026-12-08T03:13:55.968Z"
+    }
+  ]
 }

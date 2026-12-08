@@ -257,43 +257,43 @@ const StaffSelfieAttendance = () => {
   }).slice(0, 5);
 
   return (
-    <div className="min-h-screen bg-slate-950 text-white flex flex-col justify-between p-3 sm:p-6 font-sans">
+    <div className="min-h-screen bg-[#F7F7F7] text-[#202020] flex flex-col justify-between p-4 sm:p-6 font-sans">
       <div className="max-w-md w-full mx-auto space-y-4">
-        {/* Top Header & School Badge */}
-        <div className="text-center pt-2 pb-3">
-          <div className="flex items-center justify-center gap-3 mb-1.5">
-            <img src={sitelogo} alt="MMPS Logo" className="h-12 w-auto object-contain drop-shadow" />
+        {/* Top Header */}
+        <div className="text-center pt-2 pb-2">
+          <div className="flex items-center justify-center gap-3 mb-2">
+            <img src={sitelogo} alt="MMPS Logo" className="h-11 w-auto object-contain" />
             <div className="text-left">
-              <h1 className="text-lg font-black tracking-tight text-white leading-none">
-                MASTER MIND PUBLIC SCHOOL
+              <h1 className="text-base font-bold tracking-tight text-[#202020] leading-none">
+                Master Mind School
               </h1>
-              <p className="text-[10px] uppercase tracking-widest text-amber-400 font-bold mt-0.5">
-                Staff Smart Attendance Portal
+              <p className="text-[10px] uppercase tracking-[0.12em] text-[#151B4B] font-semibold mt-1">
+                Staff Smart Attendance
               </p>
             </div>
           </div>
-          <span className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-blue-900/60 text-blue-300 text-[10px] font-bold border border-blue-700/50">
-            <Smartphone size={12} /> Geofenced Live Mobile Punch
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded bg-[#EEF0F8] text-[#151B4B] text-[10px] font-semibold border border-[#151B4B]/20">
+            <Smartphone size={11} /> Geofenced Live Mobile Punch
           </span>
         </div>
 
         {/* STEP 1: GPS GEOLOCATION CAMPUS CHECK CARD */}
-        <div className={`p-4 rounded-2xl border transition-all ${
+        <div className={`p-4 rounded-lg border bg-white ${
           inSchoolZone
-            ? 'bg-emerald-950/40 border-emerald-500/50 text-emerald-100'
+            ? 'border-emerald-300'
             : userLocation
-            ? 'bg-amber-950/40 border-amber-500/50 text-amber-100'
-            : 'bg-slate-900 border-slate-800 text-slate-300'
+            ? 'border-amber-300'
+            : 'border-[#D9D9D9]'
         }`}>
           <div className="flex items-center justify-between mb-2">
-            <span className="text-[11px] font-black uppercase tracking-wider flex items-center gap-1.5">
-              <MapPin size={14} className={inSchoolZone ? 'text-emerald-400' : 'text-amber-400'} />
+            <span className="text-[11px] font-semibold uppercase tracking-wider flex items-center gap-1.5 text-[#202020]">
+              <MapPin size={14} className={inSchoolZone ? 'text-emerald-600' : 'text-[#151B4B]'} />
               School Campus Geofence
             </span>
             <button
               onClick={requestLocation}
               disabled={isLocating}
-              className="text-[10px] font-bold bg-white/10 hover:bg-white/20 text-white px-2.5 py-1 rounded-lg flex items-center gap-1 cursor-pointer"
+              className="swiss-btn-secondary text-[11px] px-2.5 py-1 flex items-center gap-1 cursor-pointer"
             >
               <RefreshCw size={11} className={isLocating ? 'animate-spin' : ''} />
               {isLocating ? 'Locating...' : 'Refresh GPS'}
@@ -303,82 +303,82 @@ const StaffSelfieAttendance = () => {
           {userLocation ? (
             <div className="text-xs space-y-1">
               <div className="flex items-center justify-between">
-                <span className="text-slate-400">Campus Status:</span>
+                <span className="text-[#737373]">Campus Status:</span>
                 {inSchoolZone ? (
-                  <span className="font-extrabold text-emerald-400 inline-flex items-center gap-1 bg-emerald-950 px-2 py-0.5 rounded border border-emerald-800">
-                    <CheckCircle2 size={12} /> Inside School Campus ({distanceToSchool}m)
+                  <span className="font-semibold text-emerald-700 inline-flex items-center gap-1 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200 tabular-nums">
+                    <CheckCircle2 size={12} /> Inside Campus ({distanceToSchool}m)
                   </span>
                 ) : (
-                  <span className="font-extrabold text-amber-400 inline-flex items-center gap-1 bg-amber-950 px-2 py-0.5 rounded border border-amber-800">
-                    <AlertTriangle size={12} /> Out of Campus ({distanceToSchool?.toLocaleString()}m away)
+                  <span className="font-semibold text-amber-800 inline-flex items-center gap-1 bg-amber-50 px-2 py-0.5 rounded border border-amber-200 tabular-nums">
+                    <AlertTriangle size={12} /> Outside Campus ({distanceToSchool?.toLocaleString()}m)
                   </span>
                 )}
               </div>
-              <p className="text-[10px] text-slate-400 leading-tight">
+              <p className="text-[11px] text-[#737373] leading-snug">
                 {inSchoolZone
-                  ? 'Your smartphone GPS is verified within Master Mind Public School Pipariya campus boundary.'
-                  : 'Attendance can only be registered while physically present within the 400m school campus perimeter.'}
+                  ? 'GPS verified within Master Mind Public School Pipariya campus boundary.'
+                  : 'Standard boundary is 400m around the Pipariya campus.'}
               </p>
             </div>
           ) : (
-            <div className="text-xs text-slate-400">
+            <div className="text-xs text-[#737373]">
               {locationError ? (
-                <span className="text-rose-400 font-semibold">{locationError}</span>
+                <span className="text-red-600 font-medium">{locationError}</span>
               ) : (
-                <span>Checking your smartphone GPS location...</span>
+                <span>Checking smartphone GPS location...</span>
               )}
             </div>
           )}
         </div>
 
         {/* STEP 2: STAFF IDENTITY SELECTION */}
-        <div className="bg-slate-900 border border-slate-800 p-4 rounded-2xl space-y-3">
-          <span className="text-[11px] font-black uppercase tracking-wider text-slate-400 block">
+        <div className="swiss-card p-4 space-y-3">
+          <span className="text-[11px] font-semibold uppercase tracking-wider text-[#737373] block">
             Step 1: Identify Staff Member
           </span>
 
           {!selectedStaff ? (
             <div className="space-y-2">
               <div className="relative">
-                <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" size={15} />
+                <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-[#737373]" size={15} />
                 <input
                   type="text"
                   value={employeeIdInput}
                   onChange={(e) => setEmployeeIdInput(e.target.value)}
-                  placeholder="Enter Employee ID (e.g. MMPS-STF-0012) or Name..."
-                  className="w-full pl-9 pr-3 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-xs font-semibold text-white placeholder-slate-500 outline-none focus:border-amber-400 uppercase"
+                  placeholder="Enter Employee ID or Name..."
+                  className="swiss-input w-full pl-9 pr-3 py-2 text-xs uppercase"
                 />
               </div>
 
               {filteredStaff.length > 0 && (
-                <div className="bg-slate-800 rounded-xl border border-slate-700 divide-y divide-slate-700/60 overflow-hidden">
+                <div className="bg-white rounded-md border border-[#D9D9D9] divide-y divide-[#D9D9D9] overflow-hidden">
                   {filteredStaff.map((staff) => (
                     <button
                       key={staff._id}
                       onClick={() => handleSelectStaff(staff)}
-                      className="w-full p-2.5 text-left text-xs flex items-center justify-between hover:bg-slate-700/80 cursor-pointer"
+                      className="w-full p-2.5 text-left text-xs flex items-center justify-between hover:bg-[#F7F7F7] cursor-pointer"
                     >
                       <div>
-                        <span className="font-extrabold text-white block">{staff.fullName}</span>
-                        <span className="text-[10px] text-slate-400">
+                        <span className="font-semibold text-[#202020] block">{staff.fullName}</span>
+                        <span className="text-[10px] text-[#737373]">
                           {staff.employeeId} • {staff.role} ({staff.employmentType})
                         </span>
                       </div>
-                      <ChevronRight size={14} className="text-slate-500" />
+                      <ChevronRight size={14} className="text-[#737373]" />
                     </button>
                   ))}
                 </div>
               )}
             </div>
           ) : (
-            <div className="bg-slate-800/80 border border-slate-700 p-3 rounded-xl flex items-center justify-between">
+            <div className="bg-[#F7F7F7] border border-[#D9D9D9] p-3 rounded-md flex items-center justify-between">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-amber-400 text-slate-950 font-black flex items-center justify-center text-sm shadow">
+                <div className="w-9 h-9 rounded-md bg-[#151B4B] text-white font-bold flex items-center justify-center text-sm">
                   {selectedStaff.fullName[0]}
                 </div>
                 <div>
-                  <h3 className="font-extrabold text-white text-sm leading-tight">{selectedStaff.fullName}</h3>
-                  <span className="text-[10px] text-amber-300 font-semibold">
+                  <h3 className="font-semibold text-[#202020] text-sm leading-tight">{selectedStaff.fullName}</h3>
+                  <span className="text-[10px] text-[#737373] font-medium">
                     {selectedStaff.employeeId} • {selectedStaff.role} ({selectedStaff.employmentType})
                   </span>
                 </div>
@@ -389,31 +389,30 @@ const StaffSelfieAttendance = () => {
                   setTodayRecord(null);
                   setPunchResult(null);
                 }}
-                className="text-[11px] text-slate-400 hover:text-white underline cursor-pointer"
+                className="text-xs text-[#151B4B] hover:underline cursor-pointer font-medium"
               >
                 Change
               </button>
             </div>
           )}
 
-          {/* Today's Existing Punches Card */}
           {todayRecord && (
-            <div className="bg-slate-950 p-2.5 rounded-xl border border-slate-800 text-[11px] space-y-1.5">
-              <div className="flex justify-between items-center text-slate-400">
-                <span>Today's Status:</span>
-                <span className="font-black text-amber-400 bg-amber-950 px-2 py-0.5 rounded border border-amber-900">
+            <div className="bg-[#F7F7F7] p-2.5 rounded-md border border-[#D9D9D9] text-[11px] space-y-1.5">
+              <div className="flex justify-between items-center text-[#737373]">
+                <span>Today&apos;s Status:</span>
+                <span className="font-semibold text-[#151B4B] bg-[#EEF0F8] px-2 py-0.5 rounded border border-[#151B4B]/20">
                   {todayRecord.status}
                 </span>
               </div>
               <div className="flex justify-between items-center">
-                <span className="text-slate-400">Check-In:</span>
-                <span className="font-mono text-emerald-400 font-bold">
+                <span className="text-[#737373]">Check-In:</span>
+                <span className="font-mono text-emerald-700 font-semibold">
                   {todayRecord.checkIn?.time ? new Date(todayRecord.checkIn.time).toLocaleTimeString('en-IN') : 'Not punched'}
                 </span>
               </div>
               <div className="flex justify-between items-center">
-                <span className="text-slate-400">Check-Out:</span>
-                <span className="font-mono text-blue-400 font-bold">
+                <span className="text-[#737373]">Check-Out:</span>
+                <span className="font-mono text-[#151B4B] font-semibold">
                   {todayRecord.checkOut?.time ? new Date(todayRecord.checkOut.time).toLocaleTimeString('en-IN') : 'Pending departure'}
                 </span>
               </div>
@@ -423,18 +422,18 @@ const StaffSelfieAttendance = () => {
 
         {/* STEP 3: LIVE SELFIE CAMERA */}
         {selectedStaff && (
-          <div className="bg-slate-900 border border-slate-800 p-4 rounded-2xl space-y-3">
+          <div className="swiss-card p-4 space-y-3">
             <div className="flex items-center justify-between">
-              <span className="text-[11px] font-black uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
-                <Camera size={14} className="text-amber-400" />
-                Step 2: Live Front Selfie Camera
+              <span className="text-[11px] font-semibold uppercase tracking-wider text-[#737373] flex items-center gap-1.5">
+                <Camera size={14} className="text-[#151B4B]" />
+                Step 2: Live Front Selfie
               </span>
-              <div className="flex items-center gap-1 bg-slate-800 px-2 py-0.5 rounded-lg border border-slate-700">
+              <div className="flex items-center gap-1 bg-[#F7F7F7] p-0.5 rounded-md border border-[#D9D9D9]">
                 <button
                   type="button"
                   onClick={() => setPunchAction('check-in')}
-                  className={`text-[10px] font-bold px-2 py-0.5 rounded ${
-                    punchAction === 'check-in' ? 'bg-emerald-600 text-white' : 'text-slate-400'
+                  className={`text-[10px] font-semibold px-2.5 py-1 rounded ${
+                    punchAction === 'check-in' ? 'bg-[#151B4B] text-white' : 'text-[#737373]'
                   }`}
                 >
                   Check-In
@@ -442,8 +441,8 @@ const StaffSelfieAttendance = () => {
                 <button
                   type="button"
                   onClick={() => setPunchAction('check-out')}
-                  className={`text-[10px] font-bold px-2 py-0.5 rounded ${
-                    punchAction === 'check-out' ? 'bg-blue-600 text-white' : 'text-slate-400'
+                  className={`text-[10px] font-semibold px-2.5 py-1 rounded ${
+                    punchAction === 'check-out' ? 'bg-[#151B4B] text-white' : 'text-[#737373]'
                   }`}
                 >
                   Check-Out
@@ -451,12 +450,11 @@ const StaffSelfieAttendance = () => {
               </div>
             </div>
 
-            {/* Video Viewport / Captured Preview */}
-            <div className="relative aspect-square max-w-[280px] mx-auto rounded-3xl overflow-hidden bg-black border-2 border-slate-700 shadow-xl flex items-center justify-center">
+            <div className="relative aspect-square max-w-[280px] mx-auto rounded-lg overflow-hidden bg-[#F7F7F7] border border-[#D9D9D9] flex items-center justify-center">
               {selfiePhoto ? (
                 <div className="relative w-full h-full">
                   <img src={selfiePhoto} alt="Captured Selfie" className="w-full h-full object-cover" />
-                  <div className="absolute bottom-2 left-2 right-2 bg-black/70 backdrop-blur-sm p-1.5 rounded-xl text-center text-[10px] text-white font-mono">
+                  <div className="absolute bottom-2 left-2 right-2 bg-white/95 p-1.5 rounded border border-[#D9D9D9] text-center text-[10px] text-[#202020] font-mono">
                     Captured: {new Date(punchMoment).toLocaleTimeString('en-IN')}
                   </div>
                 </div>
@@ -469,15 +467,14 @@ const StaffSelfieAttendance = () => {
                     muted
                     className="w-full h-full object-cover transform -scale-x-100"
                   />
-                  {/* Oval face positioning guide overlay */}
                   <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-                    <div className="w-44 h-56 border-2 border-dashed border-amber-400/80 rounded-[50%] shadow-lg"></div>
+                    <div className="w-44 h-56 border-2 border-dashed border-[#151B4B]/80 rounded-[50%]" />
                   </div>
                 </div>
               ) : (
                 <div className="text-center p-6 space-y-2">
-                  <Camera size={36} className="text-slate-600 mx-auto" />
-                  <p className="text-xs text-slate-400">Front selfie camera required to authenticate attendance.</p>
+                  <Camera size={32} className="text-[#737373] mx-auto" />
+                  <p className="text-xs text-[#737373]">Front selfie camera required to authenticate attendance.</p>
                 </div>
               )}
             </div>
@@ -485,21 +482,20 @@ const StaffSelfieAttendance = () => {
             <canvas ref={canvasRef} className="hidden" />
 
             {cameraError && (
-              <div className="p-2.5 bg-rose-950/60 border border-rose-800 rounded-xl text-xs text-rose-300 flex items-center gap-2">
-                <AlertTriangle size={15} className="shrink-0 text-rose-400" />
+              <div className="p-2.5 bg-red-50 border border-red-200 rounded-md text-xs text-red-700 flex items-center gap-2">
+                <AlertTriangle size={15} className="shrink-0 text-red-600" />
                 <span>{cameraError}</span>
               </div>
             )}
 
-            {/* Camera Actions */}
             <div className="flex items-center gap-2 justify-center pt-1">
               {!isCameraActive && !selfiePhoto && (
                 <button
                   type="button"
                   onClick={startCamera}
-                  className="w-full py-3 bg-gradient-to-r from-blue-700 to-indigo-700 hover:from-blue-600 hover:to-indigo-600 text-white font-bold rounded-xl text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow cursor-pointer"
+                  className="w-full py-2.5 swiss-btn-primary text-xs uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer"
                 >
-                  <Camera size={16} />
+                  <Camera size={15} />
                   <span>Open Front Camera</span>
                 </button>
               )}
@@ -508,9 +504,9 @@ const StaffSelfieAttendance = () => {
                 <button
                   type="button"
                   onClick={takeSelfie}
-                  className="w-full py-3 bg-gradient-to-r from-amber-400 to-yellow-400 hover:from-amber-300 text-slate-950 font-black rounded-xl text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg shadow-amber-400/20 cursor-pointer"
+                  className="w-full py-2.5 swiss-btn-primary text-xs uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer"
                 >
-                  <Camera size={16} />
+                  <Camera size={15} />
                   <span>Snap Live Selfie ({punchAction === 'check-in' ? 'Check-In' : 'Check-Out'})</span>
                 </button>
               )}
@@ -520,7 +516,7 @@ const StaffSelfieAttendance = () => {
                   <button
                     type="button"
                     onClick={startCamera}
-                    className="flex-1 py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold rounded-xl text-xs cursor-pointer"
+                    className="flex-1 swiss-btn-secondary py-2.5 text-xs cursor-pointer"
                   >
                     Retake Photo
                   </button>
@@ -529,18 +525,14 @@ const StaffSelfieAttendance = () => {
                     type="button"
                     onClick={handlePunchAttendance}
                     disabled={isPunching}
-                    className={`flex-1 py-3 font-black rounded-xl text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg cursor-pointer ${
-                      punchAction === 'check-in'
-                        ? 'bg-gradient-to-r from-emerald-500 to-teal-500 text-slate-950 shadow-emerald-500/20'
-                        : 'bg-gradient-to-r from-blue-500 to-indigo-500 text-white shadow-blue-500/20'
-                    }`}
+                    className="flex-1 swiss-btn-primary py-2.5 text-xs uppercase tracking-wider flex items-center justify-center gap-1.5 cursor-pointer"
                   >
                     {isPunching ? (
-                      <RefreshCw size={15} className="animate-spin" />
+                      <RefreshCw size={14} className="animate-spin" />
                     ) : punchAction === 'check-in' ? (
-                      <LogIn size={15} />
+                      <LogIn size={14} />
                     ) : (
-                      <LogOut size={15} />
+                      <LogOut size={14} />
                     )}
                     <span>{isPunching ? 'Verifying...' : punchAction === 'check-in' ? 'Submit Check-In' : 'Submit Check-Out'}</span>
                   </button>
@@ -550,36 +542,34 @@ const StaffSelfieAttendance = () => {
           </div>
         )}
 
-        {/* Error Notification */}
         {punchError && (
-          <div className="p-3 bg-rose-950 border border-rose-800 text-rose-200 rounded-2xl text-xs flex items-start gap-2 animate-fade-in">
-            <AlertTriangle size={16} className="text-rose-400 mt-0.5 shrink-0" />
+          <div className="p-3 bg-red-50 border border-red-200 text-red-700 rounded-md text-xs flex items-start gap-2">
+            <AlertTriangle size={15} className="text-red-600 mt-0.5 shrink-0" />
             <div className="leading-snug">{punchError}</div>
           </div>
         )}
 
-        {/* Success Ticket Confirmation */}
         {punchResult && (
-          <div className="p-4 bg-emerald-950 border-2 border-emerald-500/60 rounded-2xl text-emerald-100 space-y-2 animate-scale-in text-center">
-            <div className="w-10 h-10 rounded-full bg-emerald-500 text-slate-950 flex items-center justify-center mx-auto mb-1">
-              <CheckCircle2 size={24} />
+          <div className="p-4 bg-emerald-50 border border-emerald-200 rounded-lg text-emerald-900 space-y-2 text-center animate-scale-in">
+            <div className="w-9 h-9 rounded-full bg-emerald-600 text-white flex items-center justify-center mx-auto">
+              <CheckCircle2 size={20} />
             </div>
-            <h4 className="font-black text-sm uppercase tracking-wider text-emerald-300">
-              Attendance Punch Confirmed!
+            <h4 className="font-bold text-sm uppercase tracking-wider text-emerald-900">
+              Attendance Punch Confirmed
             </h4>
-            <p className="text-xs text-emerald-200">{punchResult.message}</p>
-            <div className="bg-black/40 p-2.5 rounded-xl text-[11px] font-mono text-slate-300 text-left space-y-1 mt-2">
+            <p className="text-xs text-emerald-800">{punchResult.message}</p>
+            <div className="bg-white p-2.5 rounded-md border border-emerald-200 text-[11px] font-mono text-[#202020] text-left space-y-1 mt-2 tabular-nums">
               <div className="flex justify-between">
-                <span>Employee:</span>
-                <span className="font-bold text-white">{selectedStaff?.fullName}</span>
+                <span className="text-[#737373]">Employee:</span>
+                <span className="font-semibold">{selectedStaff?.fullName}</span>
               </div>
               <div className="flex justify-between">
-                <span>Location:</span>
-                <span className="font-bold text-emerald-400">Verified Inside Campus ({punchResult.distanceMeters}m)</span>
+                <span className="text-[#737373]">Location:</span>
+                <span className="font-semibold text-emerald-700">Verified ({punchResult.distanceMeters}m)</span>
               </div>
               <div className="flex justify-between">
-                <span>Exact Time:</span>
-                <span className="font-bold text-white">{new Date().toLocaleTimeString('en-IN')}</span>
+                <span className="text-[#737373]">Time:</span>
+                <span className="font-semibold">{new Date().toLocaleTimeString('en-IN')}</span>
               </div>
             </div>
           </div>
@@ -587,9 +577,9 @@ const StaffSelfieAttendance = () => {
       </div>
 
       {/* Footer Info */}
-      <div className="max-w-md w-full mx-auto text-center pt-4 text-[10px] text-slate-500 border-t border-slate-900">
-        <ShieldCheck size={12} className="inline mr-1 text-slate-400" />
-        Master Mind Public School Pipariya • Geofenced Mobile Attendance System
+      <div className="max-w-md w-full mx-auto text-center pt-4 text-[11px] text-[#737373] border-t border-[#D9D9D9]">
+        <ShieldCheck size={12} className="inline mr-1 text-[#151B4B]" />
+        Master Mind Public School Pipariya • Mobile Attendance System
       </div>
     </div>
   );
