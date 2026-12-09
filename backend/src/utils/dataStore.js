@@ -10,7 +10,7 @@ const INITIAL_DATA = {
     {
       _id: 'ann-1',
       title: 'Admissions Open for Session 2026-27 (Nursery to Class XII)',
-      content: 'Master Mind Public School (MPBSE Affiliated) welcomes applications for the upcoming 2026-27 session. Merit scholarships, state-of-the-art digital classrooms, and safe bus transport are available. Register online or visit our campus office.',
+      content: 'TheVisarg International Academy, Panchmari (MPBSE Affiliated) welcomes applications for the upcoming 2026-27 session. Merit scholarships, state-of-the-art digital classrooms, and safe bus transport are available. Register online or visit our campus office.',
       date: new Date('2026-04-02').toISOString(),
       isActive: true,
       createdAt: new Date('2026-04-02').toISOString()
@@ -34,7 +34,7 @@ const INITIAL_DATA = {
     {
       _id: 'ann-4',
       title: 'District High Scorers & Merit Felicitations Announced',
-      content: 'Heartiest congratulations to our Class 10 and 12 toppers for achieving distinction marks across Pipariya district. Special recognition awards will be presented on Saturday.',
+      content: 'Heartiest congratulations to our Class 10 and 12 toppers for achieving distinction marks. Special recognition awards will be presented on Saturday.',
       date: new Date('2026-03-10').toISOString(),
       isActive: true,
       createdAt: new Date('2026-03-10').toISOString()
@@ -82,7 +82,7 @@ const INITIAL_DATA = {
     {
       _id: 'img-1',
       imageUrl: '/gallery/schoolphoto.png',
-      caption: 'Main Academic Campus & Courtyard, Pipariya',
+      caption: 'Main Academic Campus & Courtyard, Panchmari',
       category: 'Campus',
       createdAt: new Date('2026-01-10').toISOString()
     },
@@ -99,13 +99,6 @@ const INITIAL_DATA = {
       caption: 'Modern Digital Smart Classrooms',
       category: 'Campus',
       createdAt: new Date('2026-01-14').toISOString()
-    },
-    {
-      _id: 'img-4',
-      imageUrl: '/gallery/Directorsir.png',
-      caption: 'School Leadership & Management Mentorship',
-      category: 'Leadership',
-      createdAt: new Date('2026-01-15').toISOString()
     }
   ]
 };

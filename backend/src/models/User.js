@@ -11,6 +11,7 @@ const userSchema = new mongoose.Schema({
     default: 'Management'
   },
   scholarNo: { type: String, default: '', trim: true },
+  employeeId: { type: String, default: '', trim: true, uppercase: true },
   assignedClass: { type: String, default: 'Class 10' },
   assignedSection: { type: String, default: 'A' },
   lastLogin: { type: Date },

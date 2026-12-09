@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { Mail, Phone, MapPin, Clock } from 'lucide-react';
-import sitelogo from '../../assets/sitelogo.png';
+import sitelogo from '../../assets/Sitelogo.png';
 import facebook from '../../assets/facebook.png';
 import instagram from '../../assets/instagram.png';
 import linkedin from '../../assets/linkedin.png';
@@ -15,28 +15,32 @@ const Footer = () => {
           {/* Brand Column */}
           <div className="space-y-4">
             <Link to="/" className="flex items-center gap-3 group">
-              <div className="bg-white p-1 rounded-md shrink-0">
-                <img src={sitelogo} alt="MMPS Logo" className="h-9 w-auto object-contain" />
+              <div className="h-12 w-12 bg-white p-0.5 rounded-md overflow-hidden flex items-center justify-center shrink-0 shadow-sm">
+                <img
+                  src={sitelogo}
+                  alt="TheVisarg International Academy Logo"
+                  className="h-full w-full object-contain scale-125"
+                />
               </div>
               <div className="flex flex-col">
                 <span className="font-semibold text-sm text-white tracking-tight leading-snug">
-                  Master Mind Public Hr Sec School
+                  TheVisarg International Academy
                 </span>
                 <span className="text-[11px] text-white/70 font-medium tracking-[0.12em] uppercase">
-                  Pipariya (M.P.)
+                  Panchmari (M.P.)
                 </span>
               </div>
             </Link>
             <p className="text-sm text-white/75 leading-relaxed">
-              Link learning to life. Dedicated to academic brilliance, moral character, and holistic education for future leaders.
+              Where curiosity builds tomorrow. Dedicated to academic brilliance, moral character, and holistic education for future leaders.
             </p>
             <div className="pt-1 flex flex-wrap gap-2">
               {[
-                { name: 'Instagram', href: 'https://www.instagram.com/mastermindschool_pipariya/', icon: instagram },
-                { name: 'Facebook', href: 'https://www.facebook.com/people/MasterMind-PublicSchool/pfbid02LdviifeoE2QCbAUbdBNL1P4BN57MxiXaA7sYKTPn9KAZhWkQswktA4oGWBbj8MRel/', icon: facebook },
-                { name: 'YouTube', href: 'https://www.youtube.com/@mastermindschoolpipariyaon7350', icon: youtube },
-                { name: 'LinkedIn', href: 'https://www.linkedin.com/in/lochan-sagar-prajapati-bb8880363/', icon: linkedin },
-                { name: 'WhatsApp', href: 'https://whatsapp.com/channel/0029VbAXqYxBadmUEehN0A0M', icon: whatsapp },
+                { name: 'Instagram', href: 'https://www.instagram.com', icon: instagram },
+                { name: 'Facebook', href: 'https://www.facebook.com', icon: facebook },
+                { name: 'YouTube', href: 'https://www.youtube.com', icon: youtube },
+                { name: 'LinkedIn', href: 'https://www.linkedin.com', icon: linkedin },
+                { name: 'WhatsApp', href: 'https://www.whatsapp.com', icon: whatsapp },
               ].map((s) => (
                 <a
                   key={s.name}
@@ -120,12 +124,12 @@ const Footer = () => {
               <li className="flex items-start gap-2.5">
                 <MapPin className="h-4 w-4 text-white shrink-0 mt-1" strokeWidth={1.75} />
                 <a
-                  href="https://maps.app.goo.gl/vUjrrdx9cuBK6nK68"
+                  href="https://maps.google.com/?q=State+Highway,+Pachmarhi,+Madhya+Pradesh"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="hover:text-white transition-colors leading-relaxed"
                 >
-                  Khedapati Mata Mandir Jamada Road, Hathwas, Pipariya (M.P.) 461775
+                  State Highway, Panchmari, Madhya Pradesh
                 </a>
               </li>
               <li className="flex items-center gap-2.5">
@@ -135,16 +139,16 @@ const Footer = () => {
               <li className="flex items-center gap-2.5">
                 <Mail className="h-4 w-4 text-white shrink-0" strokeWidth={1.75} />
                 <a
-                  href="mailto:mastermindschoolpipariya@gmail.com"
+                  href="mailto:support@thevisargindore.com"
                   className="hover:text-white transition-colors truncate"
                 >
-                  mastermindschoolpipariya@gmail.com
+                  support@thevisargindore.com
                 </a>
               </li>
               <li className="flex items-center gap-2.5">
                 <Phone className="h-4 w-4 text-white shrink-0" strokeWidth={1.75} />
-                <a href="tel:8269420850" className="hover:text-white transition-colors tabular-nums">
-                  +91 82694 20850
+                <a href="tel:9876543210" className="hover:text-white transition-colors tabular-nums">
+                  9876543210
                 </a>
               </li>
             </ul>
@@ -154,9 +158,9 @@ const Footer = () => {
         {/* Bottom Bar */}
         <div className="border-t border-white/15 mt-12 pt-6 flex flex-col md:flex-row justify-between items-center text-xs text-white/70 gap-4">
           <p>
-            &copy; {new Date().getFullYear()} Master Mind Public Hr. Sec. School. Built by{' '}
+            &copy; {new Date().getFullYear()} TheVisarg International Academy, Panchmari. Built by{' '}
             <a
-              href="https://sites.google.com/view/thevisarggalaxy/home"
+              href="https://www.thevisarggalaxyindore.vercel.app"
               target="_blank"
               rel="noopener noreferrer"
               className="text-white hover:underline transition-colors font-medium underline-offset-2"

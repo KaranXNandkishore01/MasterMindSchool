@@ -223,7 +223,7 @@ const AdmissionAppointmentForm = () => {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
         <span className="inline-flex items-center gap-1.5 text-[11px] text-[#737373]">
           <ShieldCheck size={14} className="text-[#151B4B]" />
-          Recorded directly with the MMPS Admissions Office
+          Recorded directly with TheVisarg International Academy Admissions Office
         </span>
         <button
           type="submit"

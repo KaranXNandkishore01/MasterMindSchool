@@ -12,7 +12,7 @@ const TermsAndConditions = () => {
             Terms &amp; Conditions
           </h1>
           <p className="text-white/80 text-base leading-relaxed max-w-2xl">
-            Agreement and operational guidelines for using the digital portals and academic services of Master Mind Public Hr. Sec. School.
+            Agreement and operational guidelines for using the digital portals and academic services of TheVisarg International Academy, Panchmari.
           </p>
         </div>
       </div>
@@ -24,7 +24,7 @@ const TermsAndConditions = () => {
               <Scale className="text-[#151B4B]" size={20} strokeWidth={1.75} /> Terms of Use
             </h2>
             <p className="text-[#404040] text-sm sm:text-base leading-relaxed">
-              By accessing and using the Master Mind Public School website and ERP portal, you agree to comply with these terms and conditions.
+              By accessing and using the TheVisarg International Academy website and ERP portal, you agree to comply with these terms and conditions.
             </p>
           </section>
 
@@ -48,7 +48,7 @@ const TermsAndConditions = () => {
               <AlertCircle className="text-[#151B4B]" size={20} strokeWidth={1.75} /> Intellectual Property
             </h2>
             <p className="text-[#404040] text-sm sm:text-base leading-relaxed">
-              All content on this platform—including text, documents, logos, imagery, and software—remains the intellectual property of Master Mind Public School.
+              All content on this platform—including text, documents, logos, imagery, and software—remains the intellectual property of TheVisarg International Academy, Panchmari.
             </p>
           </section>
 
@@ -57,20 +57,20 @@ const TermsAndConditions = () => {
               <Info className="text-[#151B4B]" size={20} strokeWidth={1.75} /> Limitation of Liability
             </h2>
             <p className="text-[#404040] text-sm sm:text-base leading-relaxed">
-              Master Mind Public School strives to maintain accurate, timely information across all digital portals while reserving the right to update schedules and notices as needed.
+              TheVisarg International Academy, Panchmari strives to maintain accurate, timely information across all digital portals while reserving the right to update schedules and notices as needed.
             </p>
           </section>
 
           <section className="bg-[#F7F7F7] p-5 rounded-md border-l-2 border-[#151B4B]">
             <h3 className="text-sm font-semibold text-[#202020] mb-1">Governing Law</h3>
             <p className="text-[#404040] text-sm">
-              Governed by the laws of India, under the jurisdiction of courts in Pipariya, Madhya Pradesh.
+              Governed by the laws of India, under the jurisdiction of courts in Madhya Pradesh.
             </p>
           </section>
 
           <div className="pt-6 border-t border-[#D9D9D9] flex flex-col sm:flex-row justify-between text-xs text-[#737373] gap-2">
             <span>Last Updated: March 2026</span>
-            <span>Master Mind Public Hr. Sec. School, Pipariya (M.P.)</span>
+            <span>TheVisarg International Academy, Panchmari (M.P.)</span>
           </div>
         </div>
       </div>

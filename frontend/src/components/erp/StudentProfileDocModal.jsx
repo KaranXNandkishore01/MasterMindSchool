@@ -1,6 +1,6 @@
 import { useRef } from 'react';
 import { X, Printer, User, Award, ShieldCheck, CheckCircle2 } from 'lucide-react';
-import sitelogo from '../../assets/sitelogo.png';
+import sitelogo from '../../assets/Sitelogo.png';
 import QRCodeView from '../common/QRCodeView';
 
 // Number to English words helper for authentic Date of Birth rendering
@@ -77,7 +77,7 @@ const StudentProfileDocModal = ({ student, onClose }) => {
 
   // Structured verification text for QR code
   const studentVerificationQRText = [
-    `MASTER MIND PUBLIC SCHOOL, PIPARIYA (M.P.)`,
+    `THEVISARG INTERNATIONAL ACADEMY, PANCHMARI (M.P.)`,
     `CBSE AFFILIATION: 1030456 | SCHOOL CODE: 50412`,
     `OFFICIAL STUDENT RECORD VERIFICATION`,
     `Scholar No: ${student.scholarNo}`,
@@ -154,10 +154,10 @@ const StudentProfileDocModal = ({ student, onClose }) => {
                   Senior Secondary Co-Educational Institution
                 </span>
                 <h1 className="text-xl sm:text-2xl font-black text-slate-950 tracking-tight leading-tight">
-                  MASTER MIND PUBLIC SCHOOL
+                  THEVISARG INTERNATIONAL ACADEMY
                 </h1>
                 <p className="text-[11px] font-semibold text-slate-700 mt-0.5">
-                  Station Road, Pipariya, Dist. Narmadapuram (M.P.) — Pin: 461775
+                  State Highway, Panchmari, Madhya Pradesh
                 </p>
                 <div className="flex flex-wrap items-center justify-center gap-x-3 text-[10px] font-bold text-slate-600 mt-1">
                   <span>Affiliation: <strong>1030456</strong></span>
@@ -166,7 +166,7 @@ const StudentProfileDocModal = ({ student, onClose }) => {
                   <span>•</span>
                   <span>U-DISE: <strong>23380709812</strong></span>
                   <span>•</span>
-                  <span>Email: <strong>mastermindschoolpipariya@gmail.com</strong></span>
+                  <span>Email: <strong>support@thevisargindore.com</strong></span>
                 </div>
               </div>
 

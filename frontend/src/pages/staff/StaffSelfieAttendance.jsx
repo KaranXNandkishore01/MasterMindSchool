@@ -16,14 +16,14 @@ import {
   ChevronRight,
   Info
 } from 'lucide-react';
-import sitelogo from '../../assets/sitelogo.png';
+import sitelogo from '../../assets/Sitelogo.png';
 
-// Master Mind Public School Pipariya Campus Coordinates
+// TheVisarg International Academy Panchmari Campus Coordinates
 const SCHOOL_COORDS = {
-  lat: 22.7562,
-  lng: 78.3547,
+  lat: 22.4674,
+  lng: 78.4346,
   radiusMeters: 400,
-  name: 'Master Mind Public School, Pipariya Campus'
+  name: 'TheVisarg International Academy, Panchmari Campus'
 };
 
 function getDistanceMeters(lat1, lon1, lat2, lon2) {
@@ -141,25 +141,40 @@ const StaffSelfieAttendance = () => {
     }
   };
 
+  // Attach active MediaStream reliably after <video> mounts/becomes visible
+  useEffect(() => {
+    const videoEl = videoRef.current;
+    if (isCameraActive && videoEl && streamRef.current) {
+      videoEl.srcObject = streamRef.current;
+      videoEl.play().catch(() => {});
+    }
+  }, [isCameraActive]);
+
   // Start Front Camera
   const startCamera = async () => {
     setCameraError('');
     setSelfiePhoto('');
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      setCameraError('Camera API unavailable. Please open the site over HTTPS and allow camera permission.');
+      return;
+    }
+    stopCamera();
     try {
-      const stream = await navigator.mediaDevices.getUserMedia({
-        video: {
-          facingMode: 'user',
-          width: { ideal: 640 },
-          height: { ideal: 640 },
-        },
-        audio: false,
-      });
+      let stream;
+      try {
+        stream = await navigator.mediaDevices.getUserMedia({
+          video: {
+            facingMode: 'user',
+            width: { ideal: 640 },
+            height: { ideal: 640 },
+          },
+          audio: false,
+        });
+      } catch {
+        stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
+      }
 
       streamRef.current = stream;
-      if (videoRef.current) {
-        videoRef.current.srcObject = stream;
-        await videoRef.current.play();
-      }
       setIsCameraActive(true);
     } catch {
       setCameraError('Camera access denied or unavailable. Please enable front selfie camera access in browser permissions.');
@@ -172,6 +187,9 @@ const StaffSelfieAttendance = () => {
     if (streamRef.current) {
       streamRef.current.getTracks().forEach((track) => track.stop());
       streamRef.current = null;
+    }
+    if (videoRef.current) {
+      videoRef.current.srcObject = null;
     }
     setIsCameraActive(false);
   };
@@ -187,12 +205,17 @@ const StaffSelfieAttendance = () => {
     if (!videoRef.current || !canvasRef.current) return;
 
     const video = videoRef.current;
+    if (video.readyState < 2 || !video.videoWidth) {
+      setCameraError('Camera feed is still initializing. Wait a moment and tap capture again.');
+      return;
+    }
     const canvas = canvasRef.current;
     canvas.width = video.videoWidth || 480;
     canvas.height = video.videoHeight || 480;
 
     const ctx = canvas.getContext('2d');
     // Mirror the front selfie camera image
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.translate(canvas.width, 0);
     ctx.scale(-1, 1);
     ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
@@ -262,10 +285,12 @@ const StaffSelfieAttendance = () => {
         {/* Top Header */}
         <div className="text-center pt-2 pb-2">
           <div className="flex items-center justify-center gap-3 mb-2">
-            <img src={sitelogo} alt="MMPS Logo" className="h-11 w-auto object-contain" />
+            <div className="h-12 w-12 rounded-md bg-white border border-[#D9D9D9]/70 overflow-hidden flex items-center justify-center shrink-0">
+              <img src={sitelogo} alt="TheVisarg International Academy Logo" className="h-full w-full object-contain scale-125" />
+            </div>
             <div className="text-left">
               <h1 className="text-base font-bold tracking-tight text-[#202020] leading-none">
-                Master Mind School
+                TheVisarg International Academy
               </h1>
               <p className="text-[10px] uppercase tracking-[0.12em] text-[#151B4B] font-semibold mt-1">
                 Staff Smart Attendance
@@ -316,8 +341,8 @@ const StaffSelfieAttendance = () => {
               </div>
               <p className="text-[11px] text-[#737373] leading-snug">
                 {inSchoolZone
-                  ? 'GPS verified within Master Mind Public School Pipariya campus boundary.'
-                  : 'Standard boundary is 400m around the Pipariya campus.'}
+                  ? 'GPS verified within TheVisarg International Academy Panchmari campus boundary.'
+                  : 'Standard boundary is 400m around the Panchmari campus.'}
               </p>
             </div>
           ) : (
@@ -451,6 +476,18 @@ const StaffSelfieAttendance = () => {
             </div>
 
             <div className="relative aspect-square max-w-[280px] mx-auto rounded-lg overflow-hidden bg-[#F7F7F7] border border-[#D9D9D9] flex items-center justify-center">
+              <div className={isCameraActive && !selfiePhoto ? 'relative w-full h-full' : 'hidden'}>
+                <video
+                  ref={videoRef}
+                  autoPlay
+                  playsInline
+                  muted
+                  className="w-full h-full object-cover transform -scale-x-100"
+                />
+                <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+                  <div className="w-44 h-56 border-2 border-dashed border-[#151B4B]/80 rounded-[50%]" />
+                </div>
+              </div>
               {selfiePhoto ? (
                 <div className="relative w-full h-full">
                   <img src={selfiePhoto} alt="Captured Selfie" className="w-full h-full object-cover" />
@@ -458,25 +495,12 @@ const StaffSelfieAttendance = () => {
                     Captured: {new Date(punchMoment).toLocaleTimeString('en-IN')}
                   </div>
                 </div>
-              ) : isCameraActive ? (
-                <div className="relative w-full h-full">
-                  <video
-                    ref={videoRef}
-                    autoPlay
-                    playsInline
-                    muted
-                    className="w-full h-full object-cover transform -scale-x-100"
-                  />
-                  <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-                    <div className="w-44 h-56 border-2 border-dashed border-[#151B4B]/80 rounded-[50%]" />
-                  </div>
-                </div>
-              ) : (
+              ) : !isCameraActive ? (
                 <div className="text-center p-6 space-y-2">
                   <Camera size={32} className="text-[#737373] mx-auto" />
                   <p className="text-xs text-[#737373]">Front selfie camera required to authenticate attendance.</p>
                 </div>
-              )}
+              ) : null}
             </div>
 
             <canvas ref={canvasRef} className="hidden" />
@@ -579,7 +603,7 @@ const StaffSelfieAttendance = () => {
       {/* Footer Info */}
       <div className="max-w-md w-full mx-auto text-center pt-4 text-[11px] text-[#737373] border-t border-[#D9D9D9]">
         <ShieldCheck size={12} className="inline mr-1 text-[#151B4B]" />
-        Master Mind Public School Pipariya • Mobile Attendance System
+        TheVisarg International Academy, Panchmari • Mobile Attendance System
       </div>
     </div>
   );

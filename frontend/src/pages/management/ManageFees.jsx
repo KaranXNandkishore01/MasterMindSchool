@@ -22,7 +22,7 @@ import {
   ArrowUpRight,
   Calculator
 } from 'lucide-react';
-import sitelogo from '../../assets/sitelogo.png';
+import sitelogo from '../../assets/Sitelogo.png';
 import CAAccountantDesk from '../../components/erp/CAAccountantDesk';
 
 const CLASSES = [
@@ -1074,9 +1074,9 @@ const ManageFees = () => {
             {/* School Header */}
             <div className="text-center pb-6 border-b border-slate-200">
               <img src={sitelogo} alt="MMPS Logo" className="h-12 w-auto mx-auto mb-2 object-contain" />
-              <h2 className="text-xl font-extrabold text-slate-900 tracking-tight">MASTER MIND PUBLIC SCHOOL</h2>
+              <h2 className="text-xl font-extrabold text-slate-900 tracking-tight">THEVISARG INTERNATIONAL ACADEMY</h2>
               <p className="text-[11px] text-slate-500 font-semibold">
-                Main Road, Pipariya, Madhya Pradesh 461775 • MPBSE Affiliated
+                State Highway, Panchmari, Madhya Pradesh • MPBSE Affiliated
               </p>
               <span className="inline-block mt-3 bg-slate-100 text-slate-800 text-[11px] font-extrabold uppercase px-3 py-1 rounded-full tracking-wider border border-slate-200">
                 Official Fee Receipt
@@ -1170,9 +1170,9 @@ const ManageFees = () => {
             {/* School Header */}
             <div className="text-center pb-6 border-b border-slate-200">
               <img src={sitelogo} alt="MMPS Logo" className="h-12 w-auto mx-auto mb-2 object-contain" />
-              <h2 className="text-xl font-extrabold text-slate-900 tracking-tight">MASTER MIND PUBLIC SCHOOL</h2>
+              <h2 className="text-xl font-extrabold text-slate-900 tracking-tight">THEVISARG INTERNATIONAL ACADEMY</h2>
               <p className="text-[11px] text-slate-500 font-semibold">
-                Main Road, Pipariya, Madhya Pradesh 461775 • Institutional HR & Payroll
+                State Highway, Panchmari, Madhya Pradesh • Institutional HR &amp; Payroll
               </p>
               <span className="inline-block mt-3 bg-indigo-50 text-indigo-900 text-[11px] font-extrabold uppercase px-3 py-1 rounded-full tracking-wider border border-indigo-200">
                 Official Staff Salary Pay Slip

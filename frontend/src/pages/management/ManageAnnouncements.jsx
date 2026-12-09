@@ -7,7 +7,7 @@ const DEFAULT_ANNOUNCEMENTS = [
   {
     _id: 'ann-1',
     title: 'Admissions Open for Session 2026-27 (Nursery to Class XII)',
-    content: 'Master Mind Public School (MPBSE Affiliated) welcomes applications for the upcoming 2026-27 session. Merit scholarships, state-of-the-art digital classrooms, and safe bus transport are available. Register online or visit our campus office.',
+    content: 'TheVisarg International Academy, Panchmari (MPBSE Affiliated) welcomes applications for the upcoming 2026-27 session. Merit scholarships, state-of-the-art digital classrooms, and safe bus transport are available. Register online or visit our campus office.',
     date: new Date('2026-04-02').toISOString(),
     createdAt: new Date('2026-04-02').toISOString()
   },
@@ -28,7 +28,7 @@ const DEFAULT_ANNOUNCEMENTS = [
   {
     _id: 'ann-4',
     title: 'District High Scorers & Merit Felicitations Announced',
-    content: 'Heartiest congratulations to our Class 10 and 12 toppers for achieving distinction marks across Pipariya district. Special recognition awards will be presented on Saturday.',
+    content: 'Heartiest congratulations to our Class 10 and 12 toppers for achieving distinction marks. Special recognition awards will be presented on Saturday.',
     date: new Date('2026-03-10').toISOString(),
     createdAt: new Date('2026-03-10').toISOString()
   }

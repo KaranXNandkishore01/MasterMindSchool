@@ -102,7 +102,7 @@ const DashboardLayout = () => {
             </div>
             <div>
               <span className="font-semibold text-sm text-[#202020] block leading-tight tracking-tight group-hover:text-[#151B4B] transition-colors">
-                MMPS ERP
+                TheVisarg ERP
               </span>
               <span className="text-[10px] text-[#737373] uppercase tracking-[0.12em] font-medium">
                 {user?.role || 'Management'}
@@ -230,7 +230,7 @@ const DashboardLayout = () => {
                 {getPageTitle()}
               </span>
               <span className="text-[11px] text-[#737373] hidden sm:block">
-                Master Mind School — Enterprise Administration
+                TheVisarg International Academy, Panchmari — Administration
               </span>
             </div>
           </div>

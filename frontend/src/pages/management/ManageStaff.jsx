@@ -33,7 +33,7 @@ import {
   RefreshCw,
   AlertTriangle
 } from 'lucide-react';
-import sitelogo from '../../assets/sitelogo.png';
+import sitelogo from '../../assets/Sitelogo.png';
 import StaffExperienceLetterModal from '../../components/erp/StaffExperienceLetterModal';
 import RemoveStaffModal from '../../components/erp/RemoveStaffModal';
 import StaffProfileDocModal from '../../components/erp/StaffProfileDocModal';
@@ -289,6 +289,18 @@ const ManageStaff = () => {
     }
   };
 
+  const handleUpdateLeaveStatus = async (leaveId, status) => {
+    try {
+      await axios.patch(`/api/staff/leaves/${leaveId}/status`, { status });
+      setIsToast(`Leave request ${status.toLowerCase()} successfully.`);
+      setTimeout(() => setIsToast(''), 4000);
+      fetchLeaves();
+      fetchOverview();
+    } catch (err) {
+      alert(err.response?.data?.message || 'Failed to update leave status.');
+    }
+  };
+
   // Disburse Salary
   const handleDisburseSalary = async (e) => {
     e.preventDefault();
@@ -327,7 +339,7 @@ const ManageStaff = () => {
               Staff Directory, Geofenced Attendance & Payroll
             </h1>
             <p className="text-[#737373] text-xs sm:text-sm mt-1 max-w-2xl leading-relaxed">
-              Enterprise Human Resources management for Master Mind Public School: Teachers, Drivers, Housekeeping/Maids, Assistants, Gardeners, and Administrative Staff.
+              Enterprise Human Resources management for TheVisarg International Academy, Panchmari: Teachers, Drivers, Housekeeping/Maids, Assistants, Gardeners, and Administrative Staff.
             </p>
           </div>
 
@@ -923,9 +935,37 @@ const ManageStaff = () => {
                           {lv.reason}
                         </td>
                         <td className="py-3.5 px-5">
-                          <span className="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-800 border border-emerald-200">
-                            {lv.status}
-                          </span>
+                          <div className="flex flex-wrap items-center gap-2">
+                            <span
+                              className={`inline-block px-2.5 py-0.5 rounded-full text-[10px] font-bold border ${
+                                lv.status === 'Approved'
+                                  ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
+                                  : lv.status === 'Rejected'
+                                  ? 'bg-red-50 text-red-700 border-red-200'
+                                  : 'bg-amber-50 text-amber-800 border-amber-200'
+                              }`}
+                            >
+                              {lv.status}
+                            </span>
+                            {lv.status === 'Pending' && (
+                              <>
+                                <button
+                                  type="button"
+                                  onClick={() => handleUpdateLeaveStatus(lv._id, 'Approved')}
+                                  className="px-2 py-0.5 text-[10px] font-bold rounded bg-emerald-700 text-white hover:bg-emerald-800 cursor-pointer"
+                                >
+                                  Approve
+                                </button>
+                                <button
+                                  type="button"
+                                  onClick={() => handleUpdateLeaveStatus(lv._id, 'Rejected')}
+                                  className="px-2 py-0.5 text-[10px] font-bold rounded bg-red-600 text-white hover:bg-red-700 cursor-pointer"
+                                >
+                                  Reject
+                                </button>
+                              </>
+                            )}
+                          </div>
                         </td>
                       </tr>
                     ))
@@ -1211,7 +1251,7 @@ const ManageStaff = () => {
                   rows="2"
                   value={staffFormData.address}
                   onChange={(e) => setStaffFormData({ ...staffFormData, address: e.target.value })}
-                  placeholder="Pipariya residential location"
+                  placeholder="Panchmari residential location"
                   className="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs outline-none focus:ring-2 focus:ring-blue-600 resize-none"
                 />
               </div>
@@ -1533,8 +1573,8 @@ const ManageStaff = () => {
             <div id="official-payslip" className="printable-erp-doc bg-white border border-slate-800 p-5 rounded-xl text-slate-900 text-xs">
               <div className="text-center pb-3 border-b border-slate-800 mb-3">
                 <img src={sitelogo} alt="MMPS" className="h-10 w-auto mx-auto mb-1 object-contain" />
-                <h3 className="font-black text-base">MASTER MIND PUBLIC SCHOOL</h3>
-                <p className="text-[10px] text-slate-600 font-semibold">Station Road, Pipariya, M.P. • Staff Salary Statement</p>
+                <h3 className="font-black text-base">THEVISARG INTERNATIONAL ACADEMY</h3>
+                <p className="text-[10px] text-slate-600 font-semibold">State Highway, Panchmari, Madhya Pradesh • Staff Salary Statement</p>
                 <span className="inline-block mt-1 font-mono font-bold text-[10px] bg-slate-100 px-2.5 py-0.5 rounded border border-slate-300">
                   Salary Month: November 2026 • Slip #{payslipData.payslipNo || 'PS-2026-11'}
                 </span>

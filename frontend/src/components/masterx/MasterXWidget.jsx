@@ -82,7 +82,7 @@ const getWelcomeMessage = (role) => ({
   role: 'assistant',
   content:
     role === 'Guest'
-      ? 'Hello! Welcome to Master Mind Public Hr. Sec. School, Pipariya. Ask me about our Academic Calendar, upcoming school events and notices, campus facilities, or Admissions for Session 2026–27.'
+      ? 'Hello! Welcome to TheVisarg International Academy, Panchmari. Ask me about our Academic Calendar, upcoming school events and notices, campus facilities, or Admissions for Session 2026–27.'
       : `Hello, I am MasterX (${role}), connected to live school data. Ask me about students, fees, attendance, staff, appointments, job applications, or school notices.`,
   timestamp: new Date().toISOString(),
 });

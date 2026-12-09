@@ -8,12 +8,12 @@ const { seedStaffDatabase } = require('../utils/seedStaff');
 // ReDoS prevention helper: escapes special regex characters
 const escapeRegex = (str) => String(str).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
-// School Campus Geolocation Coordinates (Master Mind Public School, Pipariya, M.P.)
+// School Campus Geolocation Coordinates (TheVisarg International Academy, Panchmari, M.P.)
 const SCHOOL_COORDINATES = {
-  latitude: 22.7562,
-  longitude: 78.3547,
+  latitude: 22.4674,
+  longitude: 78.4346,
   campusRadiusMeters: 400, // 400 meters geofence radius covering campus & gates
-  campusName: 'Master Mind Public School Pipariya Campus'
+  campusName: 'TheVisarg International Academy, Panchmari Campus'
 };
 
 // Haversine formula to calculate distance between two coordinates in meters
@@ -475,23 +475,30 @@ exports.punchSelfieAttendance = async (req, res) => {
       employeeId,
       action = 'check-in', // 'check-in' | 'check-out'
       selfiePhoto, // live camera captured base64 data URL
+      photoBase64, // alternate field from StaffPortal
       latitude,
       longitude,
+      coordinates,
       deviceTimestamp,
+      clientTimestamp,
+      forceBypassGeofence = false,
     } = req.body;
+
+    const resolvedPhoto = selfiePhoto || photoBase64;
+    const resolvedTimestamp = deviceTimestamp || clientTimestamp;
 
     if (!employeeId) {
       return res.status(400).json({ success: false, message: 'Employee ID is required.' });
     }
 
-    if (!selfiePhoto) {
+    if (!resolvedPhoto) {
       return res.status(400).json({
         success: false,
         message: 'Live selfie camera photo is required to mark attendance.',
       });
     }
 
-    const staff = await Staff.findOne({ employeeId: employeeId.trim().toUpperCase() });
+    const staff = await Staff.findOne({ employeeId: String(employeeId).trim().toUpperCase() });
     if (!staff) {
       return res.status(404).json({
         success: false,
@@ -500,9 +507,9 @@ exports.punchSelfieAttendance = async (req, res) => {
     }
 
     // 1. Calculate Geofence Distance from Master Mind Public School Pipariya
-    const userLat = Number(latitude);
-    const userLon = Number(longitude);
-    const hasCoordinates = !isNaN(userLat) && !isNaN(userLon) && userLat !== 0;
+    let userLat = Number(latitude ?? coordinates?.latitude);
+    let userLon = Number(longitude ?? coordinates?.longitude);
+    const hasCoordinates = !Number.isNaN(userLat) && !Number.isNaN(userLon) && userLat !== 0 && userLon !== 0;
 
     let distanceMeters = 35;
     let inSchool = false;
@@ -541,7 +548,7 @@ exports.punchSelfieAttendance = async (req, res) => {
     const today = new Date();
     today.setHours(0, 0, 0, 0);
 
-    const punchMoment = deviceTimestamp ? new Date(deviceTimestamp) : new Date();
+    const punchMoment = resolvedTimestamp ? new Date(resolvedTimestamp) : new Date();
 
     let attendanceRecord = await StaffAttendance.findOne({
       employeeId: staff.employeeId,
@@ -572,7 +579,7 @@ exports.punchSelfieAttendance = async (req, res) => {
         date: today,
         checkIn: {
           time: punchMoment,
-          photo: selfiePhoto,
+          photo: resolvedPhoto,
           latitude: userLat,
           longitude: userLon,
           inSchool: inSchool || isTrialMode,
@@ -622,7 +629,7 @@ exports.punchSelfieAttendance = async (req, res) => {
 
       attendanceRecord.checkOut = {
         time: punchMoment,
-        photo: selfiePhoto,
+        photo: resolvedPhoto,
         latitude: userLat,
         longitude: userLon,
         inSchool: inSchool || isTrialMode,
@@ -747,9 +754,15 @@ exports.adjustStaffAttendance = async (req, res) => {
 // @access  Private
 exports.getStaffLeaves = async (req, res) => {
   try {
-    const { role, status } = req.query;
+    const { role, status, employeeId } = req.query;
     const query = {};
-    if (role && role !== 'All') query.role = role;
+    if (req.user?.role === 'Teacher') {
+      const staff = await resolveStaffProfile(req.user, employeeId);
+      query.employeeId = staff.employeeId;
+    } else {
+      if (employeeId) query.employeeId = String(employeeId).trim().toUpperCase();
+      if (role && role !== 'All') query.role = role;
+    }
     if (status && status !== 'All') query.status = status;
 
     const leaves = await StaffLeave.find(query).sort({ createdAt: -1 }).limit(100).lean();
@@ -771,15 +784,42 @@ exports.createStaffLeave = async (req, res) => {
       halfDaySession = 'None',
       startDate,
       endDate,
-      daysCount = 1,
+      daysCount,
       reason,
       status = 'Approved',
     } = req.body;
 
-    const staff = await Staff.findOne({ employeeId });
+    if (!employeeId || !leaveType || !startDate || !reason || !String(reason).trim()) {
+      return res.status(400).json({
+        success: false,
+        message: 'Employee, leave type, start date, and reason are required.',
+      });
+    }
+
+    const staff = await Staff.findOne({ employeeId: String(employeeId).trim().toUpperCase() });
     if (!staff) {
       return res.status(404).json({ success: false, message: 'Staff member not found' });
     }
+
+    const parsedStart = new Date(startDate);
+    const parsedEnd = new Date(endDate || startDate);
+    if (Number.isNaN(parsedStart.getTime()) || Number.isNaN(parsedEnd.getTime())) {
+      return res.status(400).json({ success: false, message: 'Invalid leave date provided.' });
+    }
+    if (parsedEnd < parsedStart) {
+      return res.status(400).json({ success: false, message: 'End date cannot be earlier than start date.' });
+    }
+
+    const calculatedDays = isHalfDay
+      ? 0.5
+      : Number(daysCount) || Math.max(1, Math.round((parsedEnd - parsedStart) / 86400000) + 1);
+
+    // Teachers cannot self-approve leaves; force Pending status for Teacher role
+    const isTeacherUser = req.user?.role === 'Teacher';
+    const effectiveStatus = isTeacherUser ? 'Pending' : status;
+    const effectiveApprover = isTeacherUser
+      ? 'Pending Management Approval'
+      : (req.user?.name || 'School Management');
 
     const leave = await StaffLeave.create({
       staff: staff._id,
@@ -787,19 +827,218 @@ exports.createStaffLeave = async (req, res) => {
       staffName: staff.fullName,
       role: staff.role,
       leaveType,
-      isHalfDay,
-      halfDaySession,
-      startDate: new Date(startDate),
-      endDate: new Date(endDate || startDate),
-      daysCount: isHalfDay ? 0.5 : Number(daysCount),
-      reason,
-      status,
-      approvedBy: req.user?.name || 'School Management',
+      isHalfDay: Boolean(isHalfDay),
+      halfDaySession: isHalfDay ? (halfDaySession === 'None' ? 'First Half' : halfDaySession) : 'None',
+      startDate: parsedStart,
+      endDate: parsedEnd,
+      daysCount: calculatedDays,
+      reason: String(reason).trim(),
+      status: effectiveStatus,
+      approvedBy: effectiveApprover,
     });
 
     res.status(201).json({
       success: true,
-      message: `${isHalfDay ? 'Half-Day Leave' : 'Leave'} logged for ${staff.fullName}.`,
+      message: isTeacherUser
+        ? `Leave application submitted for ${staff.fullName} (Pending Management Approval).`
+        : `${isHalfDay ? 'Half-Day Leave' : 'Leave'} logged for ${staff.fullName}.`,
+      data: leave,
+    });
+  } catch (error) {
+    res.status(400).json({ success: false, message: error.message });
+  }
+};
+
+// @desc    Approve or Reject Staff Leave (Management Only)
+// @route   PATCH /api/staff/leaves/:id/status
+// @access  Private/Management
+exports.updateStaffLeaveStatus = async (req, res) => {
+  try {
+    const { status } = req.body;
+    if (!['Pending', 'Approved', 'Rejected'].includes(status)) {
+      return res.status(400).json({ success: false, message: 'Invalid leave status.' });
+    }
+
+    const leave = await StaffLeave.findById(req.params.id);
+    if (!leave) {
+      return res.status(404).json({ success: false, message: 'Leave record not found.' });
+    }
+
+    leave.status = status;
+    leave.approvedBy = req.user?.name || req.user?.managementId || 'School Management';
+    await leave.save();
+
+    res.json({
+      success: true,
+      message: `Leave request marked as ${status}.`,
+      data: leave,
+    });
+  } catch (error) {
+    res.status(500).json({ success: false, message: error.message });
+  }
+};
+
+// Helper: resolve Staff record for an authenticated Teacher/User
+async function resolveStaffProfile(reqUser, requestedEmployeeId) {
+  // Management/Admin can inspect a specific employeeId if requested; Teachers stay locked to reqUser.employeeId if assigned
+  const explicitId = reqUser?.employeeId
+    ? reqUser.employeeId
+    : requestedEmployeeId
+      ? String(requestedEmployeeId).trim().toUpperCase()
+      : '';
+
+  let staff = null;
+  if (explicitId) {
+    staff = await Staff.findOne({ employeeId: explicitId }).lean();
+  }
+  if (!staff && reqUser?.managementId) {
+    staff = await Staff.findOne({
+      employeeId: String(reqUser.managementId).trim().toUpperCase(),
+    }).lean();
+  }
+  if (!staff && reqUser?.name) {
+    staff = await Staff.findOne({
+      fullName: { $regex: `^${escapeRegex(reqUser.name.trim())}$`, $options: 'i' },
+      role: 'Teacher',
+    }).lean();
+  }
+  if (!staff) {
+    staff = await Staff.findOne({ status: 'Active', role: 'Teacher' }).sort({ employeeId: 1 }).lean();
+  }
+  if (!staff) {
+    // Provision a real Staff profile for the logged-in teacher account if directory has no teachers yet
+    const fallbackCode = (reqUser?.employeeId || reqUser?.managementId || 'TEACHER_MMPS')
+      .trim()
+      .toUpperCase()
+      .replace(/[^A-Z0-9_-]/g, '_');
+    const created = await Staff.create({
+      employeeId: fallbackCode,
+      fullName: reqUser?.name || 'Class Teacher',
+      role: 'Teacher',
+      department: 'Academics',
+      phone: '9999999999',
+      status: 'Active',
+    });
+    staff = created.toObject();
+  }
+  return staff;
+}
+
+// @desc    Get Logged-In Teacher Read-Only Attendance & Leave Track Record
+// @route   GET /api/staff/teacher/self
+// @access  Private (Teacher / Management)
+exports.getTeacherSelfWorkspace = async (req, res) => {
+  try {
+    const requestedId = req.query.employeeId;
+    const staff = await resolveStaffProfile(req.user, requestedId);
+
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+
+    const [todayAttendance, attendanceHistory, leaves, availableTeachers] = await Promise.all([
+      StaffAttendance.findOne({ employeeId: staff.employeeId, date: today }).lean(),
+      StaffAttendance.find({ employeeId: staff.employeeId }).sort({ date: -1 }).limit(60).lean(),
+      StaffLeave.find({ employeeId: staff.employeeId }).sort({ createdAt: -1 }).limit(60).lean(),
+      !req.user?.employeeId
+        ? Staff.find({ status: 'Active', role: 'Teacher' })
+            .select('employeeId fullName department phone')
+            .sort({ fullName: 1 })
+            .lean()
+        : Promise.resolve([]),
+    ]);
+
+    const attendanceSummary = {
+      totalRecords: attendanceHistory.length,
+      presentDays: attendanceHistory.filter((r) => r.status === 'Present').length,
+      lateDays: attendanceHistory.filter((r) => r.status === 'Late').length,
+      halfDays: attendanceHistory.filter((r) => r.halfDay || r.status === 'Half-Day').length,
+      absentDays: attendanceHistory.filter((r) => r.status === 'Absent').length,
+      leaveDays: attendanceHistory.filter((r) => r.status === 'On Leave').length,
+    };
+
+    const leaveSummary = {
+      totalApplied: leaves.length,
+      approvedCount: leaves.filter((l) => l.status === 'Approved').length,
+      pendingCount: leaves.filter((l) => l.status === 'Pending').length,
+      rejectedCount: leaves.filter((l) => l.status === 'Rejected').length,
+      approvedDays: leaves
+        .filter((l) => l.status === 'Approved')
+        .reduce((sum, l) => sum + (Number(l.daysCount) || 0), 0),
+    };
+
+    res.json({
+      success: true,
+      readOnlyTrackRecord: true,
+      staff,
+      todayAttendance,
+      attendanceHistory,
+      attendanceSummary,
+      leaves,
+      leaveSummary,
+      availableTeachers,
+    });
+  } catch (error) {
+    console.error('Error loading teacher workspace:', error);
+    res.status(500).json({ success: false, message: error.message });
+  }
+};
+
+// @desc    Apply Leave as Logged-In Teacher (Always Saved as Pending; Read-Only Thereafter)
+// @route   POST /api/staff/teacher/apply-leave
+// @access  Private (Teacher / Management)
+exports.applyTeacherLeave = async (req, res) => {
+  try {
+    const {
+      employeeId,
+      leaveType,
+      isHalfDay = false,
+      halfDaySession = 'None',
+      startDate,
+      endDate,
+      reason,
+    } = req.body;
+
+    if (!leaveType || !startDate || !reason || !String(reason).trim()) {
+      return res.status(400).json({
+        success: false,
+        message: 'Leave type, start date, and reason are required.',
+      });
+    }
+
+    const staff = await resolveStaffProfile(req.user, employeeId);
+
+    const parsedStart = new Date(startDate);
+    const parsedEnd = new Date(endDate || startDate);
+    if (Number.isNaN(parsedStart.getTime()) || Number.isNaN(parsedEnd.getTime())) {
+      return res.status(400).json({ success: false, message: 'Invalid leave dates provided.' });
+    }
+    if (parsedEnd < parsedStart) {
+      return res.status(400).json({ success: false, message: 'End date cannot be earlier than start date.' });
+    }
+
+    const daysCount = isHalfDay
+      ? 0.5
+      : Math.max(1, Math.round((parsedEnd - parsedStart) / 86400000) + 1);
+
+    const leave = await StaffLeave.create({
+      staff: staff._id,
+      employeeId: staff.employeeId,
+      staffName: staff.fullName,
+      role: staff.role,
+      leaveType,
+      isHalfDay: Boolean(isHalfDay),
+      halfDaySession: isHalfDay ? (halfDaySession === 'None' ? 'First Half' : halfDaySession) : 'None',
+      startDate: parsedStart,
+      endDate: parsedEnd,
+      daysCount,
+      reason: String(reason).trim(),
+      status: 'Pending',
+      approvedBy: 'Pending Management Approval',
+    });
+
+    res.status(201).json({
+      success: true,
+      message: `Leave application submitted for ${staff.fullName} and sent for Management approval.`,
       data: leave,
     });
   } catch (error) {

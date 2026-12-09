@@ -12,7 +12,7 @@ const PrivacyPolicy = () => {
             Privacy Policy
           </h1>
           <p className="text-white/80 text-base leading-relaxed max-w-2xl">
-            How Master Mind Public Hr. Sec. School collects, uses, and safeguards student, guardian, and staff information.
+            How TheVisarg International Academy, Panchmari collects, uses, and safeguards student, guardian, and staff information.
           </p>
         </div>
       </div>
@@ -24,7 +24,7 @@ const PrivacyPolicy = () => {
               <ShieldCheck className="text-[#151B4B]" size={20} strokeWidth={1.75} /> Introduction
             </h2>
             <p className="text-[#404040] text-sm sm:text-base leading-relaxed">
-              Master Mind Public School (&ldquo;we,&rdquo; &ldquo;us,&rdquo; or &ldquo;our&rdquo;) is committed to protecting the privacy and security of the personal information of our students, parents, staff, and website visitors. This Privacy Policy explains how we collect, use, and safeguard your information when you visit our website or use our services.
+              TheVisarg International Academy, Panchmari (&ldquo;we,&rdquo; &ldquo;us,&rdquo; or &ldquo;our&rdquo;) is committed to protecting the privacy and security of the personal information of our students, parents, staff, and website visitors. This Privacy Policy explains how we collect, use, and safeguard your information when you visit our website or use our services.
             </p>
           </section>
 
@@ -79,7 +79,7 @@ const PrivacyPolicy = () => {
 
           <div className="pt-6 border-t border-[#D9D9D9] flex flex-col sm:flex-row justify-between text-xs text-[#737373] gap-2">
             <span>Last Updated: March 2026</span>
-            <span>Master Mind Public Hr. Sec. School, Pipariya (M.P.)</span>
+            <span>TheVisarg International Academy, Panchmari (M.P.)</span>
           </div>
         </div>
       </div>

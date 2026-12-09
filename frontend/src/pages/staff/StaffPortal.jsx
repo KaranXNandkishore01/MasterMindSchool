@@ -24,14 +24,14 @@ import {
   Building,
   Check
 } from 'lucide-react';
-import sitelogo from '../../assets/sitelogo.png';
+import sitelogo from '../../assets/Sitelogo.png';
 
-// Master Mind Public School Pipariya Campus Coordinates
+// TheVisarg International Academy Panchmari Campus Coordinates
 const SCHOOL_COORDS = {
-  lat: 22.7562,
-  lng: 78.3547,
+  lat: 22.4674,
+  lng: 78.4346,
   radiusMeters: 400,
-  name: 'Master Mind Public School, Pipariya Campus'
+  name: 'TheVisarg International Academy, Panchmari Campus'
 };
 
 function getDistanceMeters(lat1, lon1, lat2, lon2) {
@@ -194,21 +194,55 @@ const StaffPortal = () => {
     );
   }, []);
 
+  // Stop Camera
+  const stopCamera = useCallback(() => {
+    if (streamRef.current) {
+      streamRef.current.getTracks().forEach((track) => track.stop());
+      streamRef.current = null;
+    }
+    if (videoRef.current) {
+      videoRef.current.srcObject = null;
+    }
+    setIsCameraActive(false);
+  }, []);
+
+  // Attach active MediaStream reliably after <video> is mounted/visible
+  useEffect(() => {
+    const videoEl = videoRef.current;
+    if (isCameraActive && videoEl && streamRef.current) {
+      videoEl.srcObject = streamRef.current;
+      videoEl.play().catch(() => {});
+    }
+  }, [isCameraActive]);
+
+  useEffect(() => {
+    return () => stopCamera();
+  }, [stopCamera]);
+
   // Start Camera
   const startCamera = async () => {
     setCameraError('');
     setSelfiePhoto('');
+    setPunchError('');
+
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      setCameraError('Camera API is unavailable. Please access the site over HTTPS and enable camera permission.');
+      return;
+    }
+
+    stopCamera();
     try {
-      const stream = await navigator.mediaDevices.getUserMedia({
-        video: { facingMode: 'user', width: { ideal: 640 }, height: { ideal: 640 } },
-        audio: false,
-      });
+      let stream;
+      try {
+        stream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: 'user', width: { ideal: 640 }, height: { ideal: 640 } },
+          audio: false,
+        });
+      } catch {
+        stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
+      }
 
       streamRef.current = stream;
-      if (videoRef.current) {
-        videoRef.current.srcObject = stream;
-        await videoRef.current.play();
-      }
       setIsCameraActive(true);
     } catch {
       setCameraError('Front selfie camera access denied or unavailable. Please enable camera permission in your browser.');
@@ -216,19 +250,14 @@ const StaffPortal = () => {
     }
   };
 
-  // Stop Camera
-  const stopCamera = () => {
-    if (streamRef.current) {
-      streamRef.current.getTracks().forEach((track) => track.stop());
-      streamRef.current = null;
-    }
-    setIsCameraActive(false);
-  };
-
   // Capture Live Snapshot
   const captureSelfie = () => {
     if (!videoRef.current || !canvasRef.current) return;
     const video = videoRef.current;
+    if (video.readyState < 2 || !video.videoWidth) {
+      setCameraError('Camera feed is still starting. Wait a moment and try capturing again.');
+      return;
+    }
     const canvas = canvasRef.current;
     const ctx = canvas.getContext('2d');
 
@@ -236,6 +265,7 @@ const StaffPortal = () => {
     canvas.height = video.videoHeight || 480;
 
     // Flip horizontally for front selfie mirroring
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.translate(canvas.width, 0);
     ctx.scale(-1, 1);
     ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
@@ -247,7 +277,6 @@ const StaffPortal = () => {
   };
 
   // Handle Attendance Punch
-  // Handle Attendance Punch (Trial mode: permitted from anywhere right now)
   const handlePunchAttendance = async () => {
     if (!selfiePhoto) {
       setPunchError('Please snap a live selfie photo first.');
@@ -267,10 +296,10 @@ const StaffPortal = () => {
       const res = await axios.post('/api/staff/attendance/punch', {
         employeeId: staffUser.employeeId,
         action: punchAction,
-        photoBase64: selfiePhoto,
-        coordinates: coords,
-        deviceInfo: navigator.userAgent,
-        clientTimestamp: punchMoment || new Date().toISOString(),
+        selfiePhoto,
+        latitude: coords.latitude,
+        longitude: coords.longitude,
+        deviceTimestamp: punchMoment || new Date().toISOString(),
         forceBypassGeofence: true, // Trial mode enabled
       });
 
@@ -279,7 +308,7 @@ const StaffPortal = () => {
           message: res.data.message,
           distanceMeters: res.data.distanceMeters ?? (distanceToSchool || 35),
           action: punchAction,
-          timestamp: new Date().toLocaleTimeString('en-IN'),
+          timestamp: new Date(punchMoment || Date.now()).toLocaleTimeString('en-IN'),
         });
         setSelfiePhoto('');
         // Refresh history
@@ -287,15 +316,8 @@ const StaffPortal = () => {
       } else {
         setPunchError(res.data?.message || 'Attendance recording failed.');
       }
-    } catch {
-      // Standalone simulation fallback if offline
-      setPunchResult({
-        message: `${punchAction === 'check-in' ? 'Check-In' : 'Check-Out'} successfully recorded for ${staffUser.fullName}! [Trial Mode: Marked from current location]`,
-        distanceMeters: distanceToSchool || 35,
-        action: punchAction,
-        timestamp: new Date().toLocaleTimeString('en-IN'),
-      });
-      setSelfiePhoto('');
+    } catch (err) {
+      setPunchError(err.response?.data?.message || 'Unable to record attendance. Please try again.');
     } finally {
       setIsPunching(false);
     }
@@ -444,7 +466,9 @@ const StaffPortal = () => {
     return (
       <div className="min-h-screen bg-[#F7F7F7] text-[#202020] flex flex-col justify-center py-10 px-4 sm:px-6 lg:px-8 font-sans">
         <div className="sm:mx-auto sm:w-full sm:max-w-md text-center">
-          <img src={sitelogo} alt="MMPS Logo" className="h-14 w-auto mx-auto mb-3 object-contain" />
+          <div className="h-16 w-16 rounded-lg bg-white border border-[#D9D9D9] overflow-hidden flex items-center justify-center mx-auto mb-3 shadow-sm">
+            <img src={sitelogo} alt="TheVisarg International Academy Logo" className="h-full w-full object-contain scale-125" />
+          </div>
           <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded bg-[#EEF0F8] text-[#151B4B] text-[10px] font-semibold uppercase tracking-[0.12em] mb-2 border border-[#151B4B]/20">
             <ShieldCheck size={13} /> Staff Self-Service Portal
           </span>
@@ -563,15 +587,17 @@ const StaffPortal = () => {
       <header className="bg-white text-[#202020] border-b border-[#D9D9D9] sticky top-0 z-30">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <img src={sitelogo} alt="MMPS" className="h-9 w-auto object-contain" />
+            <div className="h-11 w-11 rounded-md bg-white border border-[#D9D9D9]/70 overflow-hidden flex items-center justify-center shrink-0">
+              <img src={sitelogo} alt="TheVisarg International Academy Logo" className="h-full w-full object-contain scale-125" />
+            </div>
             <div>
               <div className="flex items-center gap-2">
-                <h1 className="font-bold text-sm sm:text-base leading-tight text-[#202020]">Master Mind School</h1>
+                <h1 className="font-bold text-sm sm:text-base leading-tight text-[#202020]">TheVisarg International Academy</h1>
                 <span className="hidden sm:inline-block bg-[#EEF0F8] text-[#151B4B] border border-[#151B4B]/20 text-[10px] font-semibold px-2 py-0.5 rounded uppercase">
                   Staff Self-Service
                 </span>
               </div>
-              <p className="text-[11px] text-[#737373]">Pipariya Campus • Employee Portal</p>
+              <p className="text-[11px] text-[#737373]">Panchmari Campus • Employee Portal</p>
             </div>
           </div>
 
@@ -781,23 +807,22 @@ const StaffPortal = () => {
 
               {/* Camera Preview / Video Feed */}
               <div className="relative aspect-square max-w-xs mx-auto rounded-lg overflow-hidden bg-[#F7F7F7] border border-[#D9D9D9] flex items-center justify-center">
-                {isCameraActive ? (
-                  <video
-                    ref={videoRef}
-                    autoPlay
-                    playsInline
-                    muted
-                    className="w-full h-full object-cover transform -scale-x-100"
-                  />
-                ) : selfiePhoto ? (
+                <video
+                  ref={videoRef}
+                  autoPlay
+                  playsInline
+                  muted
+                  className={isCameraActive ? 'w-full h-full object-cover transform -scale-x-100' : 'hidden'}
+                />
+                {!isCameraActive && selfiePhoto ? (
                   <img src={selfiePhoto} alt="Live Snapshot" className="w-full h-full object-cover" />
-                ) : (
+                ) : !isCameraActive ? (
                   <div className="text-[#737373] p-6 space-y-2">
                     <Camera size={40} className="mx-auto text-[#737373]" />
                     <p className="text-xs font-semibold text-[#202020]">Front Camera Idle</p>
                     <p className="text-[11px] text-[#737373]">Click below to activate selfie camera</p>
                   </div>
-                )}
+                ) : null}
 
                 {/* Overlaid timestamp banner when photo is captured */}
                 {selfiePhoto && (
@@ -1086,7 +1111,7 @@ const StaffPortal = () => {
               <div>
                 <strong>Need to update your profile details?</strong>
                 <p className="text-blue-800 text-[11px] mt-0.5">
-                  Per Master Mind Public School HR policy, personal records (phone, bank account, address) can only be altered by Administration. Please submit an official request via the Help Desk tab.
+                  Per TheVisarg International Academy, Panchmari HR policy, personal records (phone, bank account, address) can only be altered by Administration. Please submit an official request via the Help Desk tab.
                 </p>
               </div>
             </div>
@@ -1220,17 +1245,17 @@ const StaffPortal = () => {
                 </div>
                 <div className="space-y-2.5 text-slate-600">
                   <div className="p-2.5 bg-slate-50 rounded-xl border border-slate-100">
-                    <span className="font-bold text-slate-900 block">Principal's Office</span>
-                    <span className="font-mono text-[11px]">+91 7576 222111</span>
+                    <span className="font-bold text-slate-900 block">Principal&apos;s Office</span>
+                    <span className="font-mono text-[11px]">9876543210</span>
                   </div>
                   <div className="p-2.5 bg-slate-50 rounded-xl border border-slate-100">
-                    <span className="font-bold text-slate-900 block">HR & Accounts Desk</span>
-                    <span className="font-mono text-[11px]">+91 7576 222112</span>
-                    <span className="block text-[10px] text-slate-400">accounts@mmpspipariya.edu.in</span>
+                    <span className="font-bold text-slate-900 block">HR &amp; Accounts Desk</span>
+                    <span className="font-mono text-[11px]">9876543210</span>
+                    <span className="block text-[10px] text-slate-400">support@thevisargindore.com</span>
                   </div>
                   <div className="p-2.5 bg-slate-50 rounded-xl border border-slate-100">
                     <span className="font-bold text-slate-900 block">Technical ERP Support</span>
-                    <span className="font-mono text-[11px]">+91 98260 00111</span>
+                    <span className="font-mono text-[11px]">9876543210</span>
                   </div>
                 </div>
               </div>

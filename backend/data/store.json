@@ -64,63 +64,7 @@
       "_id": "job-4"
     }
   ],
-  "images": [
-    {
-      "_id": "6aff1c04a3a1903915a1e65b",
-      "imageUrl": "/uploads/1795103748253-Jr_Mmps.png",
-      "caption": "Sub Logo For Kids house",
-      "category": "Campus",
-      "createdAt": "2026-11-19T15:55:48.262Z"
-    },
-    {
-      "imageUrl": "/gallery/schoolphoto.png",
-      "caption": "Main Academic Campus & Courtyard, Pipariya",
-      "category": "Campus",
-      "_id": "img-1"
-    },
-    {
-      "imageUrl": "/gallery/sportcmplex.png",
-      "caption": "Inter-House Sports Complex & Playground",
-      "category": "Event",
-      "_id": "img-2"
-    },
-    {
-      "imageUrl": "/gallery/classrooms.png",
-      "caption": "Modern Digital Smart Classrooms",
-      "category": "Campus",
-      "_id": "img-3"
-    },
-    {
-      "imageUrl": "/gallery/computerlab.png",
-      "caption": "Advanced Computer Science & IT Lab",
-      "category": "Campus",
-      "_id": "img-4"
-    },
-    {
-      "imageUrl": "/gallery/library.png",
-      "caption": "Central Knowledge & Reading Library",
-      "category": "Campus",
-      "_id": "img-5"
-    },
-    {
-      "imageUrl": "/gallery/Directorsir.png",
-      "caption": "Director Mr. Lochan Sagar Prajapati Guiding Educators",
-      "category": "Leadership",
-      "_id": "img-6"
-    },
-    {
-      "imageUrl": "/gallery/felicitation_1.jpg",
-      "caption": "Hon. District Collector Mr. Somesh Mishra Felicitating MMPS Students",
-      "category": "Achievement",
-      "_id": "img-7"
-    },
-    {
-      "imageUrl": "/gallery/Ourtechers.png",
-      "caption": "Dedicated Faculty & Educators of Master Mind Public School",
-      "category": "Leadership",
-      "_id": "img-8"
-    }
-  ],
+  "images": [],
   "contacts": [],
   "messages": [],
   "admissionAppointments": [

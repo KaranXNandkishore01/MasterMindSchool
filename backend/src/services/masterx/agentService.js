@@ -98,16 +98,17 @@ function extractPersonIdentifier(text, keywordsToStrip = []) {
 }
 
 const PUBLIC_SCHOOL_PROFILE = {
-  schoolName: 'Master Mind Public Hr. Sec. School',
-  shortName: 'Master Mind School',
+  schoolName: 'TheVisarg International Academy, Panchmari',
+  shortName: 'TheVisarg International Academy',
   affiliation: 'MPBSE Affiliated (Nursery to Class XII — Science, Commerce & Humanities)',
-  location: 'Khedapati Mata Mandir Jamada Road, Hathwas, Pipariya, Dist. Narmadapuram (M.P.) 461775',
+  location: 'State Highway, Panchmari, Madhya Pradesh',
   officeHours: 'Monday to Saturday, 08:00 AM - 05:00 PM',
-  phone: '+91 82694 20850',
-  email: 'mastermindschoolpipariya@gmail.com',
+  phone: '9876543210',
+  email: 'support@thevisargindore.com',
   leadership: {
-    director: 'Mr. Lochan Sagar Prajapati',
-    principal: 'Mrs. Anita Prajapati',
+    chairman: 'Karan Prajapati',
+    principal: 'Man Mehra',
+    director: 'Rohit Lovevashi',
   },
   facilities: [
     'Air-Conditioned Smart Classrooms with Interactive Digital Boards',
@@ -116,7 +117,7 @@ const PUBLIC_SCHOOL_PROFILE = {
     'Well-Cataloged Quiet Knowledge Library',
     'Expansive Sports Complex (Cricket, Football, Basketball, Badminton & Athletics)',
     'Art & Creativity Studio for Visual & Performing Arts',
-    'GPS-Enabled Campus Bus Transport Across Pipariya & Nearby Routes',
+    'GPS-Enabled Campus Bus Transport Across Panchmari & Nearby Routes',
     'Hygienic Vegetarian Cafeteria',
   ],
   admissions: 'Admissions open for Session 2026–27 (Nursery to Class XII). Merit scholarships & sibling concessions available. Parents can book an Admission Appointment directly on the Admissions page.',
@@ -177,11 +178,11 @@ async function handlePublicGuestChat({ text, lower, currentPath }) {
   let structuredData = null;
 
   const llm = await callLLM({
-    systemPrompt: `You are MasterX (never claim to be ChatGPT or OpenAI), the warm, welcoming Public Ambassador for Master Mind Public Hr. Sec. School, Pipariya (M.P.), India.
+    systemPrompt: `You are MasterX (never claim to be ChatGPT or OpenAI), the warm, welcoming Public Ambassador for TheVisarg International Academy, Panchmari (Madhya Pradesh, India).
 Rules you MUST follow strictly:
 1. On the public website, ONLY discuss:
    - Upcoming Academic Calendar events and official school notices/circulars from the live context provided.
-   - General conversation promoting Master Mind Public School's strengths, Smart Classrooms, Labs, Library, Sports Complex, Art Studio, GPS Bus Transport, Hygienic Cafeteria, MPBSE Nursery-to-Class XII academics, and Session 2026-27 Admission Appointments.
+   - General conversation promoting TheVisarg International Academy, Panchmari's strengths, Smart Classrooms, Labs, Library, Sports Complex, Art Studio, GPS Bus Transport, Hygienic Cafeteria, MPBSE Nursery-to-Class XII academics, and Session 2026-27 Admission Appointments.
 2. NEVER reveal, discuss, or fabricate any sensitive/private information: school accounts, fee payments, receipts, bank details, student names, student counts, Student IDs / scholar numbers / roll numbers, parent phone numbers, fee balances, staff salaries, employee lists, submitted appointments, job applicants, or internal database IDs (_id, __v, createdAt). If asked for sensitive or private data, politely decline and redirect to campus facilities, admissions, or events.
 3. Write in clean, natural plain text without raw JSON, curly braces, or markdown asterisks. Current page: ${currentPath}.`,
     userMessage: text,
@@ -205,7 +206,7 @@ Rules you MUST follow strictly:
       rows: pub.announcements.map((a) => [a.date || 'Latest', a.title, a.content]),
     };
     reply = pub.announcements.length > 0
-      ? `Here are the ${pub.announcements.length} official notice(s) currently live on the Master Mind Public School noticeboard.`
+      ? `Here are the ${pub.announcements.length} official notice(s) currently live on TheVisarg International Academy noticeboard.`
       : 'There are currently no new notices posted on the noticeboard. Check back soon or explore our upcoming academic calendar and campus facilities.';
   } else if (/calendar|event|holiday|exam|schedule|vacation|ptm/i.test(lower)) {
     structuredData = {
@@ -215,11 +216,11 @@ Rules you MUST follow strictly:
       rows: pub.upcomingEvents.map((e) => [e.date, e.title, e.category]),
     };
     reply = pub.upcomingEvents.length > 0
-      ? `Master Mind Public School has ${pub.upcomingEvents.length} upcoming event(s) on the Academic Calendar. Stay tuned to our official noticeboard for circulars and holiday schedules.`
+      ? `TheVisarg International Academy has ${pub.upcomingEvents.length} upcoming event(s) on the Academic Calendar. Stay tuned to our official noticeboard for circulars and holiday schedules.`
       : 'Upcoming academic events, examinations, and holiday schedules are regularly published through our official noticeboard and Academic Calendar. Feel free to explore our facilities or Admissions for Session 2026–27.';
   } else if (/facilit|lab|library|sport|transport|bus|cafeteria|classroom|computer|art|campus|why|feature|highlight/i.test(lower)) {
     reply =
-      'Master Mind Public Hr. Sec. School, Pipariya offers an inspiring campus designed for balanced academic and personal growth:\n\n' +
+      'TheVisarg International Academy, Panchmari offers an inspiring campus designed for balanced academic and personal growth:\n\n' +
       '• Air-conditioned Digital Smart Classrooms & Modern Computer Lab\n' +
       '• Dedicated Physics, Chemistry & Biology Science Labs\n' +
       '• Comprehensive Quiet Library & Art Studio\n' +
@@ -228,15 +229,15 @@ Rules you MUST follow strictly:
       'You can explore our campus photos on the Facilities page or book a visit on the Admissions page.';
   } else if (/admission|enroll|classes|apply|visit/i.test(lower)) {
     reply =
-      'Admissions for Academic Session 2026–27 are now open at Master Mind Public Hr. Sec. School from Nursery to Class XII (Science, Commerce & Humanities, MPBSE Affiliated), with merit scholarships and sibling concessions available. You can book a campus visit directly using our Admission Appointment form on the Admissions page.';
-  } else if (/director|principal|address|location|phone|contact|email|timing|hours/i.test(lower)) {
+      'Admissions for Academic Session 2026–27 are now open at TheVisarg International Academy, Panchmari from Nursery to Class XII (Science, Commerce & Humanities, MPBSE Affiliated), with merit scholarships and sibling concessions available. You can book a campus visit directly using our Admission Appointment form on the Admissions page.';
+  } else if (/chairman|director|principal|principle|address|location|phone|contact|email|timing|hours/i.test(lower)) {
     reply =
-      'Master Mind Public Hr. Sec. School is guided by Director Mr. Lochan Sagar Prajapati and Principal Mrs. Anita Prajapati.\n' +
-      'Campus Address: Khedapati Mata Mandir Jamada Road, Hathwas, Pipariya (M.P.) 461775\n' +
-      'Office Hours: Monday to Saturday, 08:00 AM - 05:00 PM | Phone: +91 82694 20850 | Email: mastermindschoolpipariya@gmail.com.';
+      'TheVisarg International Academy, Panchmari is led by Chairman Karan Prajapati, Principal Man Mehra, and Director Rohit Lovevashi.\n' +
+      'Campus Address: State Highway, Panchmari, Madhya Pradesh\n' +
+      'Office Hours: Monday to Saturday, 08:00 AM - 05:00 PM | Phone: 9876543210 | Email: support@thevisargindore.com.';
   } else {
     reply =
-      'Welcome to Master Mind Public Hr. Sec. School, Pipariya (MPBSE Affiliated, Nursery to Class XII). Ask me about our upcoming Academic Calendar events, official school notices, smart classrooms, labs, sports complex, GPS transport, or Admissions for Session 2026–27!';
+      'Welcome to TheVisarg International Academy, Panchmari (MPBSE Affiliated, Nursery to Class XII). Ask me about our upcoming Academic Calendar events, official school notices, smart classrooms, labs, sports complex, GPS transport, or Admissions for Session 2026–27!';
   }
 
   return {
@@ -656,7 +657,7 @@ async function processChat({ message, sessionId, actor, currentPath = '/' }) {
 
       const llm = await callLLM({
         systemPrompt:
-          'You draft concise, formal school notices for Master Mind Public Hr. Sec. School, Pipariya. Return EXACTLY two lines:\nLine 1: TITLE: <short crisp notice title>\nLine 2: CONTENT: <clear 2-sentence notice body for students and parents>\nDo not output JSON, curly braces, database fields, or markdown asterisks.',
+          'You draft concise, formal school notices for TheVisarg International Academy, Panchmari. Return EXACTLY two lines:\nLine 1: TITLE: <short crisp notice title>\nLine 2: CONTENT: <clear 2-sentence notice body for students and parents>\nDo not output JSON, curly braces, database fields, or markdown asterisks.',
         userMessage: text,
       });
 
@@ -696,7 +697,7 @@ async function processChat({ message, sessionId, actor, currentPath = '/' }) {
 
       // Optionally enhance general Q&A with configured LLM provider using live database snapshot
       const llm = await callLLM({
-        systemPrompt: `You are MasterX (never say you are ChatGPT or OpenAI), the enterprise ERP assistant for Master Mind Public Hr. Sec. School, Pipariya (M.P.), India. Answer accurately using ONLY the live real-time database snapshot provided in Context Data. Quote exact live counts strictly from Context Data, never invent students or claim actions succeeded unless a confirmation tool ran, and NEVER output raw JSON, curly braces, MongoDB fields (_id, __v, createdAt), or markdown asterisks. Current page: ${currentPath}, User role: ${role}.`,
+        systemPrompt: `You are MasterX (never say you are ChatGPT or OpenAI), the enterprise ERP assistant for TheVisarg International Academy, Panchmari (M.P.), India. Answer accurately using ONLY the live real-time database snapshot provided in Context Data. Quote exact live counts strictly from Context Data, never invent students or claim actions succeeded unless a confirmation tool ran, and NEVER output raw JSON, curly braces, MongoDB fields (_id, __v, createdAt), or markdown asterisks. Current page: ${currentPath}, User role: ${role}.`,
         userMessage: text,
         contextData: snapshot,
       });

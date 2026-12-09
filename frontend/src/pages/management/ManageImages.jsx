@@ -2,55 +2,70 @@ import { useState, useEffect } from 'react';
 import axios from 'axios';
 import { Image as ImageIcon, Trash2, Plus, Sparkles, CheckCircle2 } from 'lucide-react';
 import { broadcastUpdate } from '../../utils/realtimeSync';
+import schoolFrontImg from '../../assets/School_front.png';
+import sportsComplexImg from '../../assets/Sportcomplex.png';
+import scienceLabImg from '../../assets/sciencelab.png';
+import computerLabImg from '../../assets/ComputerLab.png';
+import libraryImg from '../../assets/Library.png';
+import busServicesImg from '../../assets/Busservices.png';
+import lunchAreaImg from '../../assets/LunchArea.png';
+import auditoriumImg from '../../assets/Auditorium.png';
+import innovationCenterImg from '../../assets/innovationcenter.png';
 
 const DEFAULT_GALLERY = [
   {
     _id: 'img-1',
-    imageUrl: '/gallery/schoolphoto.png',
-    caption: 'Main Academic Campus & Courtyard, Pipariya',
+    imageUrl: schoolFrontImg,
+    caption: 'Main Academic Campus & Courtyard, Panchmari',
     category: 'Campus',
   },
   {
     _id: 'img-2',
-    imageUrl: '/gallery/sportcmplex.png',
+    imageUrl: sportsComplexImg,
     caption: 'Inter-House Sports Complex & Playground',
     category: 'Event',
   },
   {
     _id: 'img-3',
-    imageUrl: '/gallery/classrooms.png',
-    caption: 'Modern Digital Smart Classrooms',
+    imageUrl: scienceLabImg,
+    caption: 'Physics, Chemistry & Biology Science Labs',
     category: 'Campus',
   },
   {
     _id: 'img-4',
-    imageUrl: '/gallery/computerlab.png',
+    imageUrl: computerLabImg,
     caption: 'Advanced Computer Science & IT Lab',
     category: 'Campus',
   },
   {
     _id: 'img-5',
-    imageUrl: '/gallery/library.png',
+    imageUrl: libraryImg,
     caption: 'Central Knowledge & Reading Library',
     category: 'Campus',
   },
   {
     _id: 'img-6',
-    imageUrl: '/gallery/Directorsir.png',
-    caption: 'Director Mr. Lochan Sagar Prajapati Guiding Educators',
-    category: 'Leadership',
+    imageUrl: busServicesImg,
+    caption: 'GPS-Enabled Campus Bus Transport',
+    category: 'Campus',
   },
   {
     _id: 'img-7',
-    imageUrl: '/gallery/felicitation_1.jpg',
-    caption: 'Hon. District Collector Felicitating MMPS Students',
-    category: 'Achievement',
+    imageUrl: lunchAreaImg,
+    caption: 'Hygienic Student Lunch Area & Cafeteria',
+    category: 'Campus',
   },
   {
     _id: 'img-8',
-    imageUrl: '/gallery/Ourtechers.png',
-    caption: 'Dedicated Faculty & Educators of Master Mind Public School',
-    category: 'Leadership',
+    imageUrl: auditoriumImg,
+    caption: 'Modern Campus Auditorium & Cultural Hall',
+    category: 'Event',
+  },
+  {
+    _id: 'img-9',
+    imageUrl: innovationCenterImg,
+    caption: 'Innovation, STEM & Robotics Center',
+    category: 'Campus',
   },
 ];
 
@@ -124,7 +139,7 @@ const ManageImages = () => {
 
     const newImg = createdItem || {
       _id: `img-${Date.now()}`,
-      imageUrl: previewUrl || '/gallery/schoolphoto.png',
+      imageUrl: previewUrl || schoolFrontImg,
       caption: caption || 'Campus Photograph',
       category: category || 'Campus',
       createdAt: new Date().toISOString(),
@@ -285,7 +300,7 @@ const ManageImages = () => {
                     src={img.imageUrl}
                     alt={img.caption}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                    onError={(e) => { e.currentTarget.src = '/gallery/schoolphoto.png'; }}
+                    onError={(e) => { e.currentTarget.src = schoolFrontImg; }}
                   />
                   <span className="absolute top-2 left-2 bg-white/95 text-[#151B4B] border border-[#D9D9D9] text-[10px] font-semibold uppercase px-2 py-0.5 rounded">
                     {img.category || 'Campus'}

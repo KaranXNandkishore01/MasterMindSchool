@@ -14,10 +14,13 @@ const {
   adjustStaffAttendance,
   getStaffLeaves,
   createStaffLeave,
+  updateStaffLeaveStatus,
   getStaffPayroll,
   disburseStaffSalary,
   staffPortalLogin,
   getStaffPersonalAttendance,
+  getTeacherSelfWorkspace,
+  applyTeacherLeave,
   submitStaffTicket,
   getStaffTickets,
 } = require('../controllers/staffController');
@@ -33,34 +36,41 @@ router.get('/portal/my-attendance', getStaffPersonalAttendance);
 router.post('/portal/helpdesk', publicFormLimiter, submitStaffTicket);
 router.get('/portal/helpdesk', getStaffTickets);
 
-// Protected ERP Routes for Management, Admin & Accountant
+// Protected ERP Routes
 router.use(protect);
-router.use(authorize('Management', 'Admin', 'Accountant', 'Teacher'));
 
-router.get('/overview', getStaffOverview);
+// Teacher & Staff Self-Service (Read-only track record + leave application)
+router.get('/teacher/self', authorize('Teacher', 'Management', 'Admin', 'Accountant'), getTeacherSelfWorkspace);
+router.post('/teacher/apply-leave', authorize('Teacher', 'Management', 'Admin', 'Accountant'), applyTeacherLeave);
+
+router.get('/overview', authorize('Management', 'Admin', 'Accountant', 'Teacher'), getStaffOverview);
 
 router.route('/')
-  .get(getStaff)
-  .post(createStaff);
+  .get(authorize('Management', 'Admin', 'Accountant', 'Teacher'), getStaff)
+  .post(authorize('Management', 'Admin'), createStaff);
 
-router.get('/attendance/roster', getStaffAttendanceRoster);
-router.post('/attendance/adjust', adjustStaffAttendance);
+router.get('/attendance/roster', authorize('Management', 'Admin', 'Accountant'), getStaffAttendanceRoster);
+// Teachers cannot manually adjust/edit attendance records
+router.post('/attendance/adjust', authorize('Management', 'Admin'), adjustStaffAttendance);
 
 router.route('/leaves')
-  .get(getStaffLeaves)
-  .post(createStaffLeave);
+  .get(authorize('Management', 'Admin', 'Accountant', 'Teacher'), getStaffLeaves)
+  .post(authorize('Management', 'Admin', 'Teacher'), createStaffLeave);
 
-router.get('/payroll', getStaffPayroll);
-router.get('/payroll/list', getStaffPayroll);
-router.post('/payroll/disburse', disburseStaffSalary);
-router.post('/payroll/disburse/:id', disburseStaffSalary);
+// Teachers cannot approve/reject or edit leave status
+router.patch('/leaves/:id/status', authorize('Management', 'Admin'), updateStaffLeaveStatus);
 
-router.delete('/wipe/dummy', wipeDummyStaff);
-router.post('/:id/relieve', relieveStaff);
+router.get('/payroll', authorize('Management', 'Admin', 'Accountant'), getStaffPayroll);
+router.get('/payroll/list', authorize('Management', 'Admin', 'Accountant'), getStaffPayroll);
+router.post('/payroll/disburse', authorize('Management', 'Admin'), disburseStaffSalary);
+router.post('/payroll/disburse/:id', authorize('Management', 'Admin'), disburseStaffSalary);
+
+router.delete('/wipe/dummy', authorize('Management', 'Admin'), wipeDummyStaff);
+router.post('/:id/relieve', authorize('Management', 'Admin'), relieveStaff);
 
 router.route('/:id')
-  .get(getStaffById)
-  .put(updateStaff)
-  .delete(deleteStaff);
+  .get(authorize('Management', 'Admin', 'Accountant', 'Teacher'), getStaffById)
+  .put(authorize('Management', 'Admin'), updateStaff)
+  .delete(authorize('Management', 'Admin'), deleteStaff);
 
 module.exports = router;

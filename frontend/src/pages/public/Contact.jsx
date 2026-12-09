@@ -86,7 +86,7 @@ const Contact = () => {
             </h3>
 
             <p className="text-[#404040] text-sm leading-relaxed mb-6">
-              Thank you for contacting Master Mind Public School. Our administration office will review your inquiry and respond shortly.
+              Thank you for contacting TheVisarg International Academy, Panchmari. Our administration office will review your inquiry and respond shortly.
             </p>
 
             <button
@@ -111,7 +111,7 @@ const Contact = () => {
             </h1>
           </div>
           <p className="lg:col-span-4 text-white/80 text-sm sm:text-base leading-relaxed">
-            Reach out directly to our admissions, accounts, and administrative desk in Pipariya.
+            Reach out directly to our admissions, accounts, and administrative desk in Panchmari.
           </p>
         </div>
       </div>
@@ -134,12 +134,12 @@ const Contact = () => {
                   <div>
                     <h4 className="font-semibold text-xs text-[#202020] uppercase tracking-wider mb-1">Address</h4>
                     <a
-                      href="https://maps.app.goo.gl/vUjrrdx9cuBK6nK68"
+                      href="https://maps.google.com/?q=State+Highway,+Pachmarhi,+Madhya+Pradesh"
                       target="_blank"
                       rel="noopener noreferrer"
                       className="text-[#737373] hover:text-[#151B4B] transition-colors text-sm leading-relaxed"
                     >
-                      Khedapati Mata Mandir Jamada Road, Hathwas, Pipariya, M.P. 461775
+                      State Highway, Panchmari, Madhya Pradesh
                     </a>
                   </div>
                 </div>
@@ -150,8 +150,8 @@ const Contact = () => {
                   </div>
                   <div>
                     <h4 className="font-semibold text-xs text-[#202020] uppercase tracking-wider mb-1">Direct Line</h4>
-                    <a href="tel:8269420850" className="text-[#151B4B] hover:underline text-sm font-semibold tabular-nums">
-                      +91 82694 20850
+                    <a href="tel:9876543210" className="text-[#151B4B] hover:underline text-sm font-semibold tabular-nums">
+                      9876543210
                     </a>
                   </div>
                 </div>
@@ -162,8 +162,8 @@ const Contact = () => {
                   </div>
                   <div>
                     <h4 className="font-semibold text-xs text-[#202020] uppercase tracking-wider mb-1">Email Address</h4>
-                    <a href="mailto:mastermindschoolpipariya@gmail.com" className="text-[#737373] hover:text-[#151B4B] transition-colors text-sm break-all">
-                      mastermindschoolpipariya@gmail.com
+                    <a href="mailto:support@thevisargindore.com" className="text-[#737373] hover:text-[#151B4B] transition-colors text-sm break-all">
+                      support@thevisargindore.com
                     </a>
                   </div>
                 </div>
@@ -279,8 +279,8 @@ const Contact = () => {
             {/* Google Map */}
             <div className="h-60 rounded-lg w-full border border-[#D9D9D9] overflow-hidden relative bg-[#F7F7F7]">
               <iframe
-                title="Google Maps"
-                src="https://maps.google.com/maps?q=Master%20Mind%20Public%20Hr.%20Sec.%20School%20Pipariya&t=&z=17&ie=UTF8&iwloc=&output=embed"
+                title="Google Maps — Panchmari"
+                src="https://maps.google.com/maps?q=State%20Highway,%20Pachmarhi,%20Madhya%20Pradesh&t=&z=14&ie=UTF8&iwloc=&output=embed"
                 className="absolute inset-0 w-full h-full border-0"
                 allowFullScreen=""
                 loading="lazy"

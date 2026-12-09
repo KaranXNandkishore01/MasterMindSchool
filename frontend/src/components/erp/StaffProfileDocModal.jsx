@@ -1,6 +1,6 @@
 import { useRef } from 'react';
 import { X, Printer, User, ShieldCheck } from 'lucide-react';
-import sitelogo from '../../assets/sitelogo.png';
+import sitelogo from '../../assets/Sitelogo.png';
 import QRCodeView from '../common/QRCodeView';
 
 const formatDateWords = (dateStr) => {
@@ -39,7 +39,7 @@ const StaffProfileDocModal = ({ staff, onClose }) => {
 
   // Structured verification text for QR code
   const verificationQRText = [
-    `MASTER MIND PUBLIC SCHOOL, PIPARIYA (M.P.)`,
+    `THEVISARG INTERNATIONAL ACADEMY, PANCHMARI (M.P.)`,
     `CBSE AFFILIATION: 1031184 | SCHOOL CODE: 51155`,
     `OFFICIAL EMPLOYEE CREDENTIAL VERIFICATION`,
     `Emp ID: ${staff.employeeId}`,
@@ -118,17 +118,17 @@ const StaffProfileDocModal = ({ staff, onClose }) => {
                   Senior Secondary Co-Educational Institution • CBSE Affiliation No: 1031184
                 </span>
                 <h1 className="text-xl sm:text-2xl font-black text-slate-950 tracking-tight leading-tight uppercase">
-                  MASTER MIND PUBLIC SCHOOL
+                  THEVISARG INTERNATIONAL ACADEMY
                 </h1>
                 <p className="text-[11px] font-semibold text-slate-700 mt-0.5">
-                  Station Road, Pipariya, Dist. Narmadapuram (M.P.) — Pin: 461775
+                  State Highway, Panchmari, Madhya Pradesh
                 </p>
                 <div className="flex flex-wrap items-center justify-center gap-x-3 text-[10px] font-bold text-slate-600 mt-1">
                   <span>School Code: <strong>51155</strong></span>
                   <span>•</span>
                   <span>U-DISE: <strong>23380709812</strong></span>
                   <span>•</span>
-                  <span>Email: <strong>mastermindschoolpipariya@gmail.com</strong></span>
+                  <span>Email: <strong>support@thevisargindore.com</strong></span>
                 </div>
               </div>
 

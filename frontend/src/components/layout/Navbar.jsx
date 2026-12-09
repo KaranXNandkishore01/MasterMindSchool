@@ -3,7 +3,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Menu, X, LogOut, LayoutDashboard, ArrowUpRight } from 'lucide-react';
 import { useSelector, useDispatch } from 'react-redux';
 import { logout, reset } from '../../features/auth/authSlice';
-import sitelogo from '../../assets/sitelogo.png';
+import sitelogo from '../../assets/Sitelogo.png';
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -38,13 +38,19 @@ const Navbar = () => {
           {/* Brand */}
           <div className="flex items-center">
             <Link to="/" className="flex items-center gap-3 group">
-              <img src={sitelogo} alt="MMPS Logo" className="h-9 w-auto object-contain" />
+              <div className="h-11 w-11 rounded-md bg-white border border-[#D9D9D9]/70 overflow-hidden flex items-center justify-center shrink-0">
+                <img
+                  src={sitelogo}
+                  alt="The Visarg Galaxy Logo"
+                  className="h-full w-full object-contain scale-125"
+                />
+              </div>
               <div className="flex flex-col">
                 <span className="font-semibold text-sm sm:text-base tracking-[-0.02em] leading-tight text-[#202020] group-hover:text-[#151B4B] transition-colors">
-                  Master Mind School
+                  The Visarg Galaxy
                 </span>
                 <span className="text-[10px] text-[#737373] font-medium tracking-[0.14em] uppercase">
-                  Link learning to life
+                  PANCHMARI
                 </span>
               </div>
             </Link>

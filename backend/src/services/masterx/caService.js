@@ -396,7 +396,7 @@ async function generateCAExcelBuffer({ className = 'All', monthYear = '2026-11',
   // ==========================================================
   const s1 = wb.addWorksheet('CA P&L & GST Summary', { views: [{ state: 'frozen', ySplit: 4 }] });
   s1.mergeCells('A1:E1');
-  s1.getCell('A1').value = 'MASTER MIND PUBLIC HR. SEC. SCHOOL — CHARTERED ACCOUNTANT FINANCIAL & GST REPORT';
+  s1.getCell('A1').value = 'THEVISARG INTERNATIONAL ACADEMY, PANCHMARI — CHARTERED ACCOUNTANT FINANCIAL & GST REPORT';
   s1.getCell('A1').font = { bold: true, size: 14, color: { argb: 'FFFFFFFF' } };
   s1.getCell('A1').fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF064E3B' } };
   s1.getCell('A1').alignment = { vertical: 'middle', horizontal: 'center' };
@@ -699,7 +699,7 @@ async function askCAAdvisor({ message, actor, className = 'All', monthYear = '20
   };
 
   const llm = await callLLM({
-    systemPrompt: `You are MasterX CA, the personal Chartered Accountant AI for Master Mind Public Hr. Sec. School (${actor?.name || 'Admin'}, role: ${actor?.role || 'Management'}). Use ONLY the verified numbers from the Live School Data Context. Explain clearly with Indian Rupee formatting (₹), 18% GST breakdown (9% CGST + 9% SGST), paid vs unpaid receivables, payroll expenses, and net profit/surplus. Keep responses sharp, advisory, and plain text without markdown asterisks (**). If the user asked for an Excel report, confirm the Excel (.xlsx) workbook is ready to download below.`,
+    systemPrompt: `You are MasterX CA, the personal Chartered Accountant AI for TheVisarg International Academy, Panchmari (${actor?.name || 'Admin'}, role: ${actor?.role || 'Management'}). Use ONLY the verified numbers from the Live School Data Context. Explain clearly with Indian Rupee formatting (₹), 18% GST breakdown (9% CGST + 9% SGST), paid vs unpaid receivables, payroll expenses, and net profit/surplus. Keep responses sharp, advisory, and plain text without markdown asterisks (**). If the user asked for an Excel report, confirm the Excel (.xlsx) workbook is ready to download below.`,
     userMessage: text,
     contextData: compactContext,
     temperature: 0.2,

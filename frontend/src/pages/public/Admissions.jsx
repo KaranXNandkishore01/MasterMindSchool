@@ -35,7 +35,7 @@ const Admissions = () => {
                 Start Your Journey With Us
               </h2>
               <p className="text-[#404040] text-sm sm:text-base leading-relaxed mb-7">
-                We welcome students eager to learn, grow, and lead. Master Mind Public School offers a straightforward, parent-friendly admission process focused on every child&apos;s aptitude and growth.
+                We welcome students eager to learn, grow, and lead. TheVisarg International Academy, Panchmari offers a straightforward, parent-friendly admission process focused on every child&apos;s aptitude and growth.
               </p>
 
               <div className="grid md:grid-cols-2 gap-5">
@@ -89,7 +89,7 @@ const Admissions = () => {
               </h2>
               <div className="divide-y divide-[#D9D9D9]">
                 {[
-                  { step: '01', title: 'Registration', desc: 'Submit the online application form or visit our campus office in Pipariya.' },
+                  { step: '01', title: 'Registration', desc: 'Submit the online application form or visit our campus office at State Highway, Panchmari.' },
                   { step: '02', title: 'Interaction & Assessment', desc: 'Attend a short, welcoming interaction or placement check for the applied grade level.' },
                   { step: '03', title: 'Document Verification', desc: 'Verify Aadhaar cards, birth certificate, transfer certificate, and photographs.' },
                   { step: '04', title: 'Seat Confirmation', desc: 'Complete the admission fee schedule and receive your child\'s welcome onboarding kit.' },
@@ -116,7 +116,7 @@ const Admissions = () => {
                 Book Your Admission Appointment
               </h2>
               <p className="text-[#404040] text-sm mb-6 leading-relaxed">
-                Reserve a campus visit and counseling slot with our admissions team at Master Mind Public School, Pipariya.
+                Reserve a campus visit and counseling slot with our admissions team at TheVisarg International Academy, Panchmari.
               </p>
               <AdmissionAppointmentForm />
             </section>

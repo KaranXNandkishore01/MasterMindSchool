@@ -1,5 +1,5 @@
 import { Target, Eye, ShieldCheck, Trophy, CheckCircle2, Award } from 'lucide-react';
-import schoolPhoto from '../../assets/schoolphoto.png';
+import schoolPhoto from '../../assets/School_front.png';
 
 const About = () => {
   return (
@@ -9,14 +9,14 @@ const About = () => {
         <div className="max-w-7xl mx-auto grid lg:grid-cols-12 gap-8 items-end">
           <div className="lg:col-span-8">
             <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-white/80 block mb-3">
-              About Master Mind Public School
+              About TheVisarg International Academy
             </span>
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white tracking-[-0.03em] leading-[1.1]">
               Building the Future, One Student at a Time
             </h1>
           </div>
           <p className="lg:col-span-4 text-white/80 text-sm sm:text-base leading-relaxed">
-            Founded in Pipariya with a clear commitment to blend academic discipline with moral character and critical inquiry.
+            Located in Panchmari with a clear commitment to blend academic discipline with moral character and critical inquiry.
           </p>
         </div>
       </div>
@@ -30,7 +30,7 @@ const About = () => {
                 Institutional Legacy
               </span>
               <h2 className="text-2xl sm:text-3xl font-bold text-[#202020] mb-4 tracking-tight">
-                Welcome to MMPS
+                Welcome to TheVisarg International Academy
               </h2>
               <p className="text-[#404040] leading-relaxed mb-6 text-sm sm:text-base">
                 We shape responsible, analytical, and confident individuals prepared to contribute meaningfully in a rapidly changing world. Our academic model balances structured subject mastery with character development.
@@ -84,7 +84,7 @@ const About = () => {
 
         {/* School Anthem */}
         <div className="swiss-card p-6 sm:p-10">
-          <div className="max-w-2xl mb-6">
+          <div className="max-w-3xl">
             <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#151B4B] block mb-2">
               School Heritage
             </span>
@@ -92,22 +92,9 @@ const About = () => {
               <ShieldCheck className="text-[#151B4B]" size={24} strokeWidth={1.75} />
               Our School Anthem
             </h2>
-            <p className="text-[#404040] text-sm sm:text-base">
-              The Master Mind Public School Anthem reflects our shared commitment to unity, discipline, and purposeful learning.
+            <p className="text-[#404040] text-sm sm:text-base leading-relaxed">
+              The TheVisarg International Academy, Panchmari Anthem reflects our shared commitment to unity, discipline, integrity, and purposeful learning.
             </p>
-          </div>
-
-          <div
-            className="relative w-full max-w-4xl overflow-hidden rounded-lg border border-[#D9D9D9] bg-[#F7F7F7]"
-            style={{ paddingTop: '56.25%' }}
-          >
-            <iframe
-              className="absolute top-0 left-0 w-full h-full border-0"
-              src="https://www.youtube.com/embed/Ux3_h4tsaqU?rel=0"
-              title="MMPS School Anthem"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              allowFullScreen
-            ></iframe>
           </div>
         </div>
 
@@ -146,7 +133,7 @@ const About = () => {
               Institutional Highlights
             </span>
             <h3 className="text-xl font-bold text-[#202020] mb-5 tracking-tight">
-              Why Families Choose MMPS
+              Why Families Choose Us
             </h3>
             <div className="space-y-5">
               {[
@@ -163,7 +150,7 @@ const About = () => {
                 {
                   no: '03',
                   title: 'Two Decades of Community Trust',
-                  desc: 'Over 20 years serving Pipariya families with transparent administration.',
+                  desc: 'Over 20 years serving Panchmari families with transparent administration.',
                 },
               ].map((item) => (
                 <div key={item.no} className="flex gap-4 items-start pt-4 first:pt-0 border-t first:border-t-0 border-[#D9D9D9]">

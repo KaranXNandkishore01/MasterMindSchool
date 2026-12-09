@@ -352,7 +352,7 @@ const Careers = () => {
             </h1>
           </div>
           <p className="lg:col-span-4 text-white/80 text-sm sm:text-base leading-relaxed">
-            Empowering dedicated educators and specialists to mentor future scholars in Pipariya.
+            Empowering dedicated educators and specialists to mentor future scholars in Panchmari.
           </p>
         </div>
       </div>
@@ -367,7 +367,7 @@ const Careers = () => {
               </span>
               <h2 className="text-xl sm:text-2xl font-bold text-[#202020] mb-4 flex items-center gap-2.5 tracking-tight">
                 <Heart className="text-[#151B4B]" size={22} strokeWidth={1.75} />
-                Why Build Your Career at MMPS?
+                Why Build Your Career With Us?
               </h2>
               <p className="text-[#404040] text-sm sm:text-base leading-relaxed mb-6">
                 Educators are central to our institution. We foster a collaborative, merit-oriented workplace focused on continuous professional growth.
@@ -691,7 +691,7 @@ const Careers = () => {
                       className="mt-0.5 h-4 w-4 rounded border-[#D1D5DB] text-[#151B4B] focus:ring-[#151B4B] cursor-pointer shrink-0"
                     />
                     <span className="text-xs text-[#202020] leading-relaxed">
-                      I confirm that the details provided above and the attached PDF resume are accurate, and I consent to Master Mind Public School reviewing my application for the selected job role.
+                      I confirm that the details provided above and the attached PDF resume are accurate, and I consent to TheVisarg International Academy, Panchmari reviewing my application for the selected job role.
                     </span>
                   </label>
 
@@ -746,10 +746,10 @@ const Careers = () => {
                 Questions regarding open faculty or staff positions? Reach out directly:
               </p>
               <a
-                href="mailto:mastermindschoolpipariya@gmail.com"
+                href="mailto:support@thevisargindore.com"
                 className="text-[#151B4B] hover:underline font-semibold text-sm block break-all"
               >
-                mastermindschoolpipariya@gmail.com
+                support@thevisargindore.com
               </a>
               <div className="mt-4 pt-4 border-t border-[#D9D9D9]">
                 <Link to="/contact" className="text-xs font-semibold text-[#202020] hover:text-[#151B4B] inline-flex items-center gap-1">

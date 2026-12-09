@@ -89,7 +89,7 @@ const ManagementDashboard = () => {
       <div className="swiss-card p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
         <div>
           <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#151B4B] block mb-2">
-            Master Mind ERP Command Center
+            TheVisarg ERP Command Center
           </span>
           <h1 className="text-2xl sm:text-3xl font-bold tracking-[-0.025em] text-[#202020]">
             School Administration Portal

@@ -28,8 +28,9 @@ import {
   GraduationCap,
   ShieldAlert
 } from 'lucide-react';
-import sitelogo from '../../assets/sitelogo.png';
+import sitelogo from '../../assets/Sitelogo.png';
 import AcademicOperationsHub from '../../components/academic/AcademicOperationsHub';
+import TeacherSelfPortalTab from '../../components/teacher/TeacherSelfPortalTab';
 
 const CLASSES = [
   'Nursery', 'LKG', 'UKG',
@@ -428,10 +429,12 @@ const TeacherDashboard = () => {
       <header className="bg-white text-[#202020] border-b border-[#D9D9D9] sticky top-0 z-40">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <img src={sitelogo} alt="MMPS Logo" className="h-9 w-auto object-contain" />
+            <div className="h-11 w-11 rounded-md bg-white border border-[#D9D9D9]/70 overflow-hidden flex items-center justify-center shrink-0">
+              <img src={sitelogo} alt="TheVisarg International Academy Logo" className="h-full w-full object-contain scale-125" />
+            </div>
             <div>
               <span className="text-[10px] uppercase font-semibold tracking-[0.12em] text-[#151B4B] block leading-tight">
-                MMPS Teacher Portal
+                TheVisarg International Academy • Teacher Portal
               </span>
               <h1 className="text-base font-bold tracking-tight text-[#202020] leading-tight">
                 Class Teacher Desk
@@ -597,6 +600,18 @@ const TeacherDashboard = () => {
           >
             <Sparkles size={15} />
             <span>4. Syllabus, PTM &amp; AI Camera</span>
+          </button>
+
+          <button
+            onClick={() => setActiveTab('self')}
+            className={`inline-flex items-center gap-2 px-4 py-2 text-xs sm:text-sm font-semibold rounded-md transition-colors cursor-pointer whitespace-nowrap border ${
+              activeTab === 'self'
+                ? 'bg-[#151B4B] text-white border-[#151B4B]'
+                : 'bg-white text-[#737373] hover:text-[#202020] border-[#D9D9D9]'
+            }`}
+          >
+            <Clock size={15} />
+            <span>5. My Check-In/Out &amp; Leave</span>
           </button>
         </div>
 
@@ -1092,6 +1107,9 @@ const TeacherDashboard = () => {
             />
           </div>
         )}
+
+        {/* SECTION 5: TEACHER CHECK-IN/OUT CAMERA, LEAVE APPLICATION & READ-ONLY TRACK RECORD */}
+        {activeTab === 'self' && <TeacherSelfPortalTab />}
       </main>
 
       {/* MODAL: EDIT STUDENT PROFILE */}

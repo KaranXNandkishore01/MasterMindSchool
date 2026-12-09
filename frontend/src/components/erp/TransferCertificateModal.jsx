@@ -1,6 +1,6 @@
 import { useRef } from 'react';
 import { X, Printer, Download, Award, ShieldCheck, FileCheck } from 'lucide-react';
-import sitelogo from '../../assets/sitelogo.png';
+import sitelogo from '../../assets/Sitelogo.png';
 import QRCodeView from '../common/QRCodeView';
 
 // Number to English words helper for authentic Date of Birth rendering
@@ -80,7 +80,7 @@ const TransferCertificateModal = ({ student, onClose }) => {
 
   // Structured verification text for QR code
   const tcVerificationQRText = [
-    `MASTER MIND PUBLIC SCHOOL, PIPARIYA (M.P.)`,
+    `THEVISARG INTERNATIONAL ACADEMY, PANCHMARI (M.P.)`,
     `CBSE AFFILIATION: 1030456 | SCHOOL CODE: 50412`,
     `OFFICIAL TRANSFER CERTIFICATE VERIFICATION`,
     `TC Serial No: ${tcNo}`,
@@ -163,10 +163,10 @@ const TransferCertificateModal = ({ student, onClose }) => {
                   Senior Secondary Co-Educational Institution
                 </span>
                 <h1 className="text-xl sm:text-2xl md:text-3xl font-black text-slate-950 tracking-tight leading-none">
-                  MASTER MIND PUBLIC SCHOOL
+                  THEVISARG INTERNATIONAL ACADEMY
                 </h1>
                 <p className="text-[11px] sm:text-xs font-semibold text-slate-700 mt-1">
-                  Station Road, Pipariya, Dist. Narmadapuram (M.P.) — Pin: 461775
+                  State Highway, Panchmari, Madhya Pradesh
                 </p>
               </div>
             </div>
@@ -178,7 +178,7 @@ const TransferCertificateModal = ({ student, onClose }) => {
               <span>•</span>
               <span>U-DISE: <strong className="text-slate-900 font-black">23380709812</strong></span>
               <span>•</span>
-              <span>Email: <strong className="text-slate-900">mastermindschoolpipariya@gmail.com</strong></span>
+              <span>Email: <strong className="text-slate-900">support@thevisargindore.com</strong></span>
             </div>
 
             {/* Document Title Badge */}

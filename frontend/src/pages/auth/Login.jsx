@@ -81,7 +81,7 @@ const Login = () => {
           <GraduationCap className="w-6 h-6" strokeWidth={1.75} />
         </div>
         <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#151B4B] block mb-1">
-          MMPS Enterprise System
+          TheVisarg International Academy, Panchmari
         </span>
         <h2 className="text-2xl sm:text-3xl font-bold text-[#202020] tracking-[-0.025em]">
           Portal Sign In
@@ -217,7 +217,7 @@ const Login = () => {
             </button>
 
             <div className="pt-4 border-t border-[#D9D9D9] flex items-center justify-between text-xs text-[#737373]">
-              <span>Support: <span className="font-semibold text-[#202020]">1800-MMPS-HELP</span></span>
+              <span>Support: <span className="font-semibold text-[#202020]">support@thevisargindore.com</span></span>
               <Link to="/" className="text-[#151B4B] hover:underline font-medium">
                 Return Home
               </Link>

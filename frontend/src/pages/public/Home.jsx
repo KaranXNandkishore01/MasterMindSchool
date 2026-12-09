@@ -8,8 +8,6 @@ import {
   X,
   ZoomIn,
   ZoomOut,
-  Volume2,
-  VolumeX,
   Star,
   ChevronRight,
   ChevronDown,
@@ -20,28 +18,44 @@ import { useState, useEffect } from 'react';
 import axios from 'axios';
 import { Link } from 'react-router-dom';
 import AdmissionPopup from '../../components/common/AdmissionPopup';
-import heroVideo from '../../assets/HeroVideo.mp4';
-import schoolBannerImg from '../../assets/banner.png';
-import directorSirImg from '../../assets/Directorsir.png';
-import principalImg from '../../assets/principal.png';
+import heroGif from '../../assets/HeroIntro.gif';
+import schoolFrontImg from '../../assets/School_front.png';
+import computerLabImg from '../../assets/ComputerLab.png';
+import scienceLabImg from '../../assets/sciencelab.png';
+import libraryImg from '../../assets/Library.png';
+import sportsComplexImg from '../../assets/Sportcomplex.png';
+import busServicesImg from '../../assets/Busservices.png';
+import lunchAreaImg from '../../assets/LunchArea.png';
+import auditoriumImg from '../../assets/Auditorium.png';
+import innovationCenterImg from '../../assets/innovationcenter.png';
 import { subscribeToUpdates } from '../../utils/realtimeSync';
 
+const FACILITY_HIGHLIGHTS = [
+  { _id: 'hl-1', imageUrl: schoolFrontImg, caption: 'Academic Campus & Smart Classrooms', category: 'Campus' },
+  { _id: 'hl-2', imageUrl: computerLabImg, caption: 'Modern Computer Laboratory', category: 'Campus' },
+  { _id: 'hl-3', imageUrl: scienceLabImg, caption: 'Physics, Chemistry & Biology Labs', category: 'Campus' },
+  { _id: 'hl-4', imageUrl: libraryImg, caption: 'Central Knowledge Library', category: 'Campus' },
+  { _id: 'hl-5', imageUrl: auditoriumImg, caption: 'Campus Auditorium', category: 'Event' },
+  { _id: 'hl-6', imageUrl: innovationCenterImg, caption: 'Innovation & Robotics Center', category: 'Campus' },
+];
+
 const DEFAULT_GALLERY_IMAGES = [
-  { _id: 'img-1', imageUrl: '/gallery/schoolphoto.png', caption: 'Main Academic Campus & Courtyard, Pipariya', category: 'Campus' },
-  { _id: 'img-2', imageUrl: '/gallery/sportcmplex.png', caption: 'Inter-House Sports Complex & Playground', category: 'Event' },
-  { _id: 'img-3', imageUrl: '/gallery/classrooms.png', caption: 'Modern Digital Smart Classrooms', category: 'Campus' },
-  { _id: 'img-4', imageUrl: '/gallery/computerlab.png', caption: 'Advanced Computer Science & IT Lab', category: 'Campus' },
-  { _id: 'img-5', imageUrl: '/gallery/library.png', caption: 'Central Knowledge & Reading Library', category: 'Campus' },
-  { _id: 'img-6', imageUrl: '/gallery/Directorsir.png', caption: 'Director Mr. Lochan Sagar Prajapati Guiding Educators', category: 'Leadership' },
-  { _id: 'img-7', imageUrl: '/gallery/felicitation_1.jpg', caption: 'Hon. District Collector Felicitating MMPS Students', category: 'Achievement' },
-  { _id: 'img-8', imageUrl: '/gallery/Ourtechers.png', caption: 'Dedicated Faculty & Educators of Master Mind Public School', category: 'Leadership' }
+  { _id: 'img-1', imageUrl: schoolFrontImg, caption: 'Main Academic Campus & Courtyard, Panchmari', category: 'Campus' },
+  { _id: 'img-2', imageUrl: sportsComplexImg, caption: 'Inter-House Sports Complex & Playground', category: 'Event' },
+  { _id: 'img-3', imageUrl: scienceLabImg, caption: 'Physics, Chemistry & Biology Science Labs', category: 'Campus' },
+  { _id: 'img-4', imageUrl: computerLabImg, caption: 'Advanced Computer Science & IT Lab', category: 'Campus' },
+  { _id: 'img-5', imageUrl: libraryImg, caption: 'Central Knowledge & Reading Library', category: 'Campus' },
+  { _id: 'img-6', imageUrl: busServicesImg, caption: 'GPS-Enabled Campus Bus Transport', category: 'Campus' },
+  { _id: 'img-7', imageUrl: lunchAreaImg, caption: 'Hygienic Student Lunch Area & Cafeteria', category: 'Campus' },
+  { _id: 'img-8', imageUrl: auditoriumImg, caption: 'Modern Campus Auditorium & Cultural Hall', category: 'Event' },
+  { _id: 'img-9', imageUrl: innovationCenterImg, caption: 'Innovation, STEM & Robotics Center', category: 'Campus' },
 ];
 
 const DEFAULT_ANNOUNCEMENTS = [
   {
     _id: 'ann-1',
     title: 'Admissions Open for Session 2026-27 (Nursery to Class XII)',
-    content: 'Master Mind Public Hr. Sec. School (MPBSE Affiliated) welcomes applications for the upcoming 2026-27 session. Merit scholarships, digital smart classrooms, and safe bus transport are available.',
+    content: 'TheVisarg International Academy, Panchmari (MPBSE Affiliated) welcomes applications for the upcoming 2026-27 session. Merit scholarships, digital smart classrooms, and safe bus transport are available.',
     date: '2026-04-02',
   },
   {
@@ -59,19 +73,19 @@ const DEFAULT_ANNOUNCEMENTS = [
   {
     _id: 'ann-4',
     title: 'District High Scorers & Merit Felicitations Announced',
-    content: 'Heartiest congratulations to our Class 10 and 12 toppers for achieving distinction marks across Pipariya district. Special recognition awards will be presented on Saturday.',
+    content: 'Heartiest congratulations to our Class 10 and 12 toppers for achieving distinction marks in board examinations. Special recognition awards will be presented on Saturday.',
     date: '2026-03-10',
   }
 ];
 
 const ADMISSION_FAQS = [
   {
-    q: 'What classes and board curriculum are offered at Master Mind Public Hr. Sec. School?',
+    q: 'What classes and board curriculum are offered at TheVisarg International Academy, Panchmari?',
     a: 'We offer holistic education from Nursery to Class XII (Science, Commerce & Humanities streams) following the Madhya Pradesh Board of Secondary Education (MPBSE) curriculum with modern smart-class pedagogy.'
   },
   {
     q: 'How can parents apply for Admission for Session 2026-27?',
-    a: 'Parents can submit the online enquiry/admission form directly via the "Enroll Now" button or visit our Campus Office at Khedapati Mata Mandir Jamada Road, Hathwas, Pipariya between 08:00 AM - 05:00 PM.'
+    a: 'Parents can submit the online enquiry/admission form directly via the "Enroll Now" button or visit our Campus Office at State Highway, Panchmari, Madhya Pradesh between 08:00 AM - 05:00 PM.'
   },
   {
     q: 'What documents are required at the time of admission?',
@@ -79,7 +93,7 @@ const ADMISSION_FAQS = [
   },
   {
     q: 'Does the school provide safe transport and CCTV campus security?',
-    a: 'Yes, the entire campus and all classrooms are under 24x7 CCTV surveillance, and GPS-monitored school buses cover Pipariya and nearby routes.'
+    a: 'Yes, the entire campus and all classrooms are under 24x7 CCTV surveillance, and GPS-monitored school buses cover Panchmari and nearby routes.'
   },
   {
     q: 'Are merit scholarships or fee concessions available?',
@@ -101,7 +115,7 @@ const TESTIMONIALS = [
     initials: 'SP',
   },
   {
-    quote: 'From science laboratories to sports competitions, MMPS prepares students not only for board exams but for real-world leadership.',
+    quote: 'From science laboratories to sports competitions, TheVisarg International Academy prepares students not only for board exams but for real-world leadership.',
     name: 'Ankit Verma',
     role: 'Alumni — State Merit Scholar',
     initials: 'AV',
@@ -112,7 +126,6 @@ const Home = () => {
   const [selectedImage, setSelectedImage] = useState(null);
   const [zoomLevel, setZoomLevel] = useState(1);
   const [showAdmissionPopup, setShowAdmissionPopup] = useState(false);
-  const [isMuted, setIsMuted] = useState(true);
   const [activeCategory, setActiveCategory] = useState('All');
   const [openFaqIndex, setOpenFaqIndex] = useState(0);
 
@@ -144,7 +157,10 @@ const Home = () => {
     if (saved) {
       try {
         const parsed = JSON.parse(saved);
-        if (Array.isArray(parsed)) return parsed;
+        const valid = Array.isArray(parsed)
+          ? parsed.filter((img) => img?.imageUrl && !String(img.imageUrl).startsWith('/gallery/') && !String(img.imageUrl).includes('Jr_Mmps'))
+          : [];
+        if (valid.length > 0) return valid;
       } catch {
         // Fallback
       }
@@ -174,8 +190,16 @@ const Home = () => {
     axios.get('/api/public/images')
       .then((res) => {
         if (isMounted && Array.isArray(res.data)) {
-          setGalleryImages(res.data);
-          localStorage.setItem('mmps_gallery', JSON.stringify(res.data));
+          const valid = res.data.filter(
+            (img) => img?.imageUrl && !String(img.imageUrl).startsWith('/gallery/') && !String(img.imageUrl).includes('Jr_Mmps')
+          );
+          if (valid.length > 0) {
+            setGalleryImages(valid);
+            localStorage.setItem('mmps_gallery', JSON.stringify(valid));
+          } else {
+            setGalleryImages(DEFAULT_GALLERY_IMAGES);
+            localStorage.removeItem('mmps_gallery');
+          }
         }
       })
       .catch(() => {});
@@ -317,11 +341,11 @@ const Home = () => {
               </div>
 
               <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white tracking-[-0.03em] leading-[1.06]">
-                Link Learning to Life.
+                Where Curiosity Builds Tomorrow.
               </h1>
 
               <p className="text-base sm:text-lg text-white/80 max-w-xl leading-relaxed">
-                Master Mind Public Hr. Sec. School, Pipariya — building academic discipline, analytical clarity, and ethical character within a modern digital campus.
+                TheVisarg International Academy, Panchmari — building academic discipline, analytical clarity, and ethical character within a modern digital campus.
               </p>
 
               <div className="flex flex-wrap items-center gap-3 pt-1">
@@ -357,26 +381,14 @@ const Home = () => {
               </div>
             </div>
 
-            {/* Clean Architectural Video Frame */}
+            {/* Clean Architectural Hero GIF Frame */}
             <div className="lg:col-span-6">
               <div className="relative rounded-lg border border-white/20 bg-white/10 shadow-sm overflow-hidden aspect-video">
-                <video
-                  src={heroVideo}
-                  autoPlay
-                  loop
-                  muted={isMuted}
-                  playsInline
-                  poster="/gallery/schoolphoto.png"
+                <img
+                  src={heroGif}
+                  alt="TheVisarg International Academy, Panchmari Campus Showcase"
                   className="w-full h-full object-cover"
                 />
-                <button
-                  onClick={() => setIsMuted(!isMuted)}
-                  className="absolute bottom-3 right-3 z-20 bg-white/95 hover:bg-white p-2 rounded-md border border-[#D9D9D9] text-[#202020] hover:text-[#151B4B] shadow-sm transition-colors cursor-pointer"
-                  title={isMuted ? 'Unmute Campus Video' : 'Mute Campus Video'}
-                  aria-label="Toggle Video Sound"
-                >
-                  {isMuted ? <VolumeX size={16} /> : <Volume2 size={16} className="text-[#151B4B]" />}
-                </button>
               </div>
             </div>
           </div>
@@ -390,79 +402,22 @@ const Home = () => {
               <span className="text-xs text-white/70">Click any frame to inspect</span>
             </div>
             <div className="grid grid-cols-3 sm:grid-cols-6 gap-3">
-              {galleryImages.slice(0, 6).map((img, i) => (
+              {FACILITY_HIGHLIGHTS.map((img) => (
                 <button
-                  key={img._id || i}
+                  key={img._id}
                   onClick={() => handleOpenModal({ src: img.imageUrl, title: img.caption, category: img.category })}
                   className="group relative aspect-square rounded-md overflow-hidden border border-white/20 bg-white/10 hover:border-white transition-colors cursor-pointer"
                 >
                   <img
                     src={img.imageUrl}
                     alt={img.caption}
-                    className={`w-full h-full object-cover group-hover:scale-105 transition-transform duration-300 ${img.category === 'Leadership' ? 'object-[50%_25%]' : ''}`}
-                    onError={(e) => { e.currentTarget.src = '/gallery/schoolphoto.png'; }}
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                    onError={(e) => { e.currentTarget.src = schoolFrontImg; }}
                   />
                 </button>
               ))}
             </div>
           </div>
-        </div>
-      </section>
-
-      {/* 1B. OFFICIAL 2026 MERIT TOPPERS & ADMISSION BANNER */}
-      <section className="py-10 sm:py-14 px-4 sm:px-6 lg:px-8 bg-white border-b border-[#D9D9D9]">
-        <div className="max-w-7xl mx-auto space-y-5">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
-            <div>
-              <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#151B4B] block mb-1.5">
-                Academic Honours 2026
-              </span>
-              <h2 className="text-2xl sm:text-3xl font-bold text-[#202020] tracking-[-0.025em]">
-                Our Best Performers &amp; Merit Toppers
-              </h2>
-            </div>
-            <div className="flex items-center gap-3">
-              <button
-                type="button"
-                onClick={() =>
-                  handleOpenModal({
-                    src: schoolBannerImg,
-                    title: 'Master Mind Public Hr. Sec. School — Best Performers of 2026 & Admissions Open 2026–27',
-                    category: 'Achievement',
-                  })
-                }
-                className="swiss-btn-secondary px-3.5 py-2 text-xs inline-flex items-center gap-1.5 cursor-pointer"
-              >
-                <ZoomIn size={14} className="text-[#151B4B]" />
-                <span>Inspect Full Banner</span>
-              </button>
-              <Link
-                to="/admissions#admission-form"
-                className="swiss-btn-primary px-4 py-2 text-xs inline-flex items-center gap-1.5"
-              >
-                <span>Admissions 2026–27</span>
-                <ArrowUpRight size={14} />
-              </Link>
-            </div>
-          </div>
-
-          <button
-            type="button"
-            onClick={() =>
-              handleOpenModal({
-                src: schoolBannerImg,
-                title: 'Master Mind Public Hr. Sec. School — Best Performers of 2026 & Admissions Open 2026–27',
-                category: 'Achievement',
-              })
-            }
-            className="block w-full rounded-lg overflow-hidden border border-[#D9D9D9] bg-[#F7F7F7] hover:border-[#151B4B] transition-colors shadow-sm cursor-pointer text-left"
-          >
-            <img
-              src={schoolBannerImg}
-              alt="Master Mind Public Hr. Sec. School, Pipariya — Best Performers of 2026 Merit Toppers and Admissions Open 2026-27"
-              className="w-full h-auto object-contain block"
-            />
-          </button>
         </div>
       </section>
 
@@ -547,8 +502,8 @@ const Home = () => {
             <div className="lg:col-span-6">
               <div className="rounded-lg overflow-hidden border border-[#D9D9D9] bg-[#F7F7F7] aspect-[4/3]">
                 <img
-                  src="/gallery/schoolphoto.png"
-                  alt="Master Mind Public School Campus"
+                  src={schoolFrontImg}
+                  alt="TheVisarg International Academy Campus"
                   className="w-full h-full object-cover"
                 />
               </div>
@@ -595,8 +550,8 @@ const Home = () => {
             <div className="lg:col-span-6 order-1 lg:order-2">
               <div className="rounded-lg overflow-hidden border border-[#D9D9D9] bg-[#F7F7F7] aspect-[4/3]">
                 <img
-                  src="/gallery/classrooms.png"
-                  alt="Smart Classrooms at MMPS"
+                  src={scienceLabImg}
+                  alt="Practical Laboratories at TheVisarg International Academy"
                   className="w-full h-full object-cover"
                 />
               </div>
@@ -617,47 +572,35 @@ const Home = () => {
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             <div className="swiss-card p-6 sm:p-8">
-              <div className="flex flex-col sm:flex-row items-center sm:items-start gap-6">
-                <div className="w-28 h-28 sm:w-32 sm:h-32 rounded-lg overflow-hidden border border-[#D9D9D9] bg-[#F7F7F7] shrink-0">
-                  <img
-                    src={directorSirImg}
-                    alt="Director Mr. Lochan Sagar Prajapati"
-                    className="w-full h-full object-cover object-[50%_25%]"
-                  />
-                </div>
-                <div className="text-center sm:text-left flex-1">
-                  <span className="inline-block px-2 py-0.5 rounded bg-[#EEF0F8] text-[#151B4B] border border-[#151B4B]/20 text-[10px] font-semibold uppercase tracking-wider mb-2">
-                    Director
-                  </span>
-                  <h3 className="text-lg font-bold text-[#202020] mb-2">Mr. Lochan Sagar Prajapati</h3>
-                  <p className="text-[#404040] text-sm leading-relaxed">
-                    &ldquo;Our primary goal is to empower students with sound knowledge, strong ethical character, and the analytical discipline needed to thrive.&rdquo;
-                  </p>
-                </div>
-              </div>
+              <span className="inline-block px-2.5 py-0.5 rounded bg-[#EEF0F8] text-[#151B4B] border border-[#151B4B]/20 text-[10px] font-semibold uppercase tracking-wider mb-3">
+                Chairman
+              </span>
+              <h3 className="text-lg font-bold text-[#202020] mb-2">Karan Prajapati</h3>
+              <p className="text-[#404040] text-sm leading-relaxed">
+                &ldquo;Our vision is to nurture disciplined thinkers and compassionate leaders equipped with modern scientific curiosity and strong values.&rdquo;
+              </p>
             </div>
 
             <div className="swiss-card p-6 sm:p-8">
-              <div className="flex flex-col sm:flex-row items-center sm:items-start gap-6">
-                <div className="w-28 h-28 sm:w-32 sm:h-32 rounded-lg overflow-hidden border border-[#D9D9D9] bg-[#F7F7F7] shrink-0">
-                  <img
-                    src={principalImg}
-                    alt="Principal Mrs. Anita Prajapati"
-                    className="w-full h-full object-cover object-top"
-                  />
-                </div>
-                <div className="text-center sm:text-left flex-1">
-                  <span className="inline-block px-2 py-0.5 rounded bg-[#EEF0F8] text-[#151B4B] border border-[#151B4B]/20 text-[10px] font-semibold uppercase tracking-wider mb-2">
-                    Principal
-                  </span>
-                  <h3 className="text-lg font-bold text-[#202020] mb-2">Mrs. Anita Prajapati</h3>
-                  <p className="text-[#404040] text-sm leading-relaxed">
-                    &ldquo;Education is a shared journey between teachers, parents, and students—cultivating curiosity, accountability, and confidence in every child.&rdquo;
-                  </p>
-                </div>
-              </div>
+              <span className="inline-block px-2.5 py-0.5 rounded bg-[#EEF0F8] text-[#151B4B] border border-[#151B4B]/20 text-[10px] font-semibold uppercase tracking-wider mb-3">
+                Principal
+              </span>
+              <h3 className="text-lg font-bold text-[#202020] mb-2">Man Mehra</h3>
+              <p className="text-[#404040] text-sm leading-relaxed">
+                &ldquo;Education is a collaborative journey between educators, parents, and students—cultivating inquiry, accountability, and confidence in every learner.&rdquo;
+              </p>
+            </div>
+
+            <div className="swiss-card p-6 sm:p-8">
+              <span className="inline-block px-2.5 py-0.5 rounded bg-[#EEF0F8] text-[#151B4B] border border-[#151B4B]/20 text-[10px] font-semibold uppercase tracking-wider mb-3">
+                Director
+              </span>
+              <h3 className="text-lg font-bold text-[#202020] mb-2">Rohit Lovevashi</h3>
+              <p className="text-[#404040] text-sm leading-relaxed">
+                &ldquo;Our mission is to provide structured academics, modern laboratories, and supportive mentorship so every student realizes their true potential.&rdquo;
+              </p>
             </div>
           </div>
         </div>
@@ -672,7 +615,7 @@ const Home = () => {
                 Parent Community
               </span>
               <h2 className="text-3xl sm:text-4xl font-bold text-[#202020] tracking-[-0.025em]">
-                Trusted by Families Across Pipariya
+                Trusted by Families Across Panchmari
               </h2>
             </div>
             <Link to="/about" className="swiss-btn-secondary px-4 py-2 text-xs font-semibold shrink-0">
@@ -785,7 +728,7 @@ const Home = () => {
                       alt={image.caption}
                       loading="lazy"
                       className={`w-full h-full object-cover transition-transform duration-300 group-hover:scale-105 ${image.category === 'Leadership' ? 'object-[50%_25%]' : ''}`}
-                      onError={(e) => { e.currentTarget.src = '/gallery/schoolphoto.png'; }}
+                      onError={(e) => { e.currentTarget.src = schoolFrontImg; }}
                     />
                   </div>
                   <div className="p-4 flex items-start justify-between gap-3">
@@ -856,10 +799,10 @@ const Home = () => {
               Session 2026–27
             </span>
             <h2 className="text-2xl sm:text-3xl font-bold text-[#202020] tracking-[-0.025em] mb-2">
-              Link Learning To Life.
+              Where Curiosity Builds Tomorrow.
             </h2>
             <p className="text-[#404040] text-sm sm:text-base max-w-xl leading-relaxed">
-              Enroll at Master Mind Public Hr. Sec. School, Pipariya for structured academics and lasting personal growth.
+              Enroll at TheVisarg International Academy, Panchmari for structured academics and lasting personal growth.
             </p>
           </div>
           <Link

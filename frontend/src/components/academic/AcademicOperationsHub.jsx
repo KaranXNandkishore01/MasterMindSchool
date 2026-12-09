@@ -170,12 +170,36 @@ const AcademicOperationsHub = ({
     }
   };
 
+  useEffect(() => {
+    const videoEl = videoRef.current;
+    if (cameraOn && videoEl && streamRef.current) {
+      videoEl.srcObject = streamRef.current;
+      videoEl.play().catch(() => {});
+    }
+  }, [cameraOn]);
+
+  useEffect(() => {
+    return () => {
+      if (streamRef.current) {
+        streamRef.current.getTracks().forEach((t) => t.stop());
+      }
+    };
+  }, []);
+
   const startCamera = async () => {
     setCameraMsg('');
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      setCameraMsg('Camera API unavailable. Open over HTTPS and enable camera permission.');
+      return;
+    }
     try {
-      const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
+      let stream;
+      try {
+        stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
+      } catch {
+        stream = await navigator.mediaDevices.getUserMedia({ video: true });
+      }
       streamRef.current = stream;
-      if (videoRef.current) videoRef.current.srcObject = stream;
       setCameraOn(true);
     } catch {
       setCameraMsg('Camera access unavailable or denied. Use manual attendance or allow camera permission.');
@@ -187,11 +211,18 @@ const AcademicOperationsHub = ({
       streamRef.current.getTracks().forEach((t) => t.stop());
       streamRef.current = null;
     }
+    if (videoRef.current) {
+      videoRef.current.srcObject = null;
+    }
     setCameraOn(false);
   };
 
   const captureClassroom = async () => {
     if (!videoRef.current || !canvasRef.current) return;
+    if (videoRef.current.readyState < 2 || !videoRef.current.videoWidth) {
+      setCameraMsg('Camera stream is still initializing. Wait a moment and capture again.');
+      return;
+    }
     const canvas = canvasRef.current;
     canvas.width = videoRef.current.videoWidth || 640;
     canvas.height = videoRef.current.videoHeight || 480;
@@ -494,7 +525,7 @@ const AcademicOperationsHub = ({
               <div className="flex items-center justify-between border-b border-[#D9D9D9] pb-3">
                 <div>
                   <span className="text-[10px] font-semibold uppercase tracking-wider text-[#151B4B]">
-                    Master Mind Public Hr. Sec. School • Official PTM Report
+                    TheVisarg International Academy, Panchmari • Official PTM Report
                   </span>
                   <h4 className="text-xl font-bold text-[#202020]">{ptmReport.student.name}</h4>
                   <p className="text-xs text-[#737373]">
@@ -567,9 +598,13 @@ const AcademicOperationsHub = ({
           </div>
 
           <canvas ref={canvasRef} className="hidden" />
-          {cameraOn && (
-            <video ref={videoRef} autoPlay playsInline className="w-full max-w-lg rounded-lg border border-[#D9D9D9]" />
-          )}
+          <video
+            ref={videoRef}
+            autoPlay
+            playsInline
+            muted
+            className={cameraOn ? 'w-full max-w-lg rounded-lg border border-[#D9D9D9]' : 'hidden'}
+          />
           {capturedImg && !cameraOn && (
             <img src={capturedImg} alt="Captured Classroom" className="w-full max-w-md rounded-lg border border-[#D9D9D9]" />
           )}

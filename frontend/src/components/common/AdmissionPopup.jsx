@@ -41,7 +41,7 @@ const AdmissionPopup = ({ isOpen, onClose }) => {
         {/* Content Section */}
         <div className="p-6 sm:p-7">
           <p className="text-[#737373] mb-6 leading-relaxed text-sm">
-            Take the next step in your child&apos;s education at Master Mind Public Hr. Sec. School. Registrations are now open for the upcoming academic session.
+            Take the next step in your child&apos;s education at TheVisarg International Academy, Panchmari. Registrations are now open for the upcoming academic session.
           </p>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-7">

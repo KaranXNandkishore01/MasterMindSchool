@@ -1,21 +1,22 @@
 import { Link } from 'react-router-dom';
 import { ArrowUpRight, CheckCircle2 } from 'lucide-react';
-import classroomImg from '../../assets/classrooms.png';
-import computerLabImg from '../../assets/computerlab.png';
-import labsImg from '../../assets/labs.png';
-import libraryImg from '../../assets/library.png';
-import sportsImg from '../../assets/sportcmplex.png';
-import artImg from '../../assets/artstudio.png';
-import transportImg from '../../assets/transportbus.png';
-import cafeteriaImg from '../../assets/cafeteria.png';
+import schoolFrontImg from '../../assets/School_front.png';
+import computerLabImg from '../../assets/ComputerLab.png';
+import labsImg from '../../assets/sciencelab.png';
+import libraryImg from '../../assets/Library.png';
+import sportsImg from '../../assets/Sportcomplex.png';
+import transportImg from '../../assets/Busservices.png';
+import cafeteriaImg from '../../assets/LunchArea.png';
+import auditoriumImg from '../../assets/Auditorium.png';
+import innovationCenterImg from '../../assets/innovationcenter.png';
 
 const Facilities = () => {
   const facilities = [
     {
-      title: 'Smart Classrooms',
-      image: classroomImg,
+      title: 'Academic Campus & Smart Classrooms',
+      image: schoolFrontImg,
       tag: 'Digital Learning',
-      desc: 'Air-conditioned classrooms equipped with interactive digital boards and structured multimedia teaching aids.',
+      desc: 'Modern academic campus featuring air-conditioned smart classrooms equipped with interactive digital boards and multimedia teaching aids.',
     },
     {
       title: 'Computer Laboratory',
@@ -42,22 +43,28 @@ const Facilities = () => {
       desc: 'Expansive outdoor grounds for cricket, football, volleyball, badminton, track athletics, and physical fitness.',
     },
     {
-      title: 'Art & Creativity Studio',
-      image: artImg,
-      tag: 'Visual Arts',
-      desc: 'Dedicated creative studio supporting painting, sketching, sculpture, and fine arts education.',
-    },
-    {
       title: 'GPS-Enabled Transport',
       image: transportImg,
       tag: 'Safe Commute',
-      desc: 'Well-maintained GPS-tracked buses with trained drivers and attendants serving Pipariya and nearby routes.',
+      desc: 'Well-maintained GPS-tracked buses with trained drivers and attendants serving Panchmari and nearby routes.',
     },
     {
-      title: 'Hygienic Cafeteria',
+      title: 'Hygienic Lunch Area & Cafeteria',
       image: cafeteriaImg,
       tag: 'Nutrition & Dining',
-      desc: 'Clean dining area providing fresh, wholesome vegetarian snacks prepared under strict hygiene protocols.',
+      desc: 'Clean dining area providing fresh, wholesome vegetarian meals and snacks prepared under strict hygiene protocols.',
+    },
+    {
+      title: 'Campus Auditorium',
+      image: auditoriumImg,
+      tag: 'Events & Culture',
+      desc: 'Spacious acoustically designed auditorium for academic seminars, cultural programs, assemblies, and annual celebrations.',
+    },
+    {
+      title: 'Innovation Center',
+      image: innovationCenterImg,
+      tag: 'STEM & Research',
+      desc: 'Dedicated innovation and makerspace studio supporting robotics, coding prototypes, project-based learning, and creative problem-solving.',
     },
   ];
 
@@ -116,7 +123,7 @@ const Facilities = () => {
               Admissions Open 2026–27
             </span>
             <h2 className="text-2xl sm:text-3xl font-bold text-[#202020] mb-3 tracking-tight">
-              Join Master Mind Public School
+              Join TheVisarg International Academy, Panchmari
             </h2>
             <p className="text-[#404040] text-sm sm:text-base leading-relaxed">
               Experience a disciplined, technology-enabled campus built around transparent parent communication.
