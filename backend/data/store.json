@@ -69,6 +69,18 @@
   "messages": [],
   "admissionAppointments": [
     {
+      "_id": "6b19231ed5b4c3ce2e8655a9",
+      "referenceId": "ADM-502360",
+      "studentName": "Navin Singh",
+      "guardianName": "Shivji Singh",
+      "phone": "7748858689",
+      "email": "navin@gmail.com",
+      "appointmentDate": "2026-12-17",
+      "confirmed": true,
+      "status": "Pending",
+      "createdAt": "2026-12-09T09:45:02.376Z"
+    },
+    {
       "_id": "6b1797dcf6dcf608f1fe9876",
       "referenceId": "ADM-316472",
       "studentName": "Naman",
