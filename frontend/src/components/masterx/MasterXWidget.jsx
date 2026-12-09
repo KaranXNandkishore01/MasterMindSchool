@@ -82,8 +82,8 @@ const getWelcomeMessage = (role) => ({
   role: 'assistant',
   content:
     role === 'Guest'
-      ? 'Hello! Welcome to TheVisarg International Academy, Panchmari. Ask me about our Academic Calendar, upcoming school events and notices, campus facilities, or Admissions for Session 2026–27.'
-      : `Hello, I am MasterX (${role}), connected to live school data. Ask me about students, fees, attendance, staff, appointments, job applications, or school notices.`,
+      ? 'Hello! Welcome to The Visarg Galaxy (TheVisarg International Academy, Panchmari). Ask briefly about our Academic Calendar, school notices, facilities, or Admissions 2026–27.'
+      : `Hello, I am MasterX (${role}) at The Visarg Galaxy. Ask briefly about students, fees, attendance, staff, or notices.`,
   timestamp: new Date().toISOString(),
 });
 
@@ -288,7 +288,7 @@ const MasterXWidget = () => {
                     {role}
                   </span>
                 </div>
-                <p className="text-[11px] text-[#737373]">School Intelligence Assistant</p>
+                <p className="text-[11px] text-[#737373]">The Visarg Galaxy • Assistant</p>
               </div>
             </div>
 
@@ -326,8 +326,8 @@ const MasterXWidget = () => {
                   {msg.role === 'assistant' ? formatMessageText(msg.content) : msg.content}
                 </div>
 
-                {/* CA Excel Workbook Card */}
-                {msg.structuredData?.type === 'ca_excel' && (
+                {/* CA Excel Workbook Card (Authenticated Only) */}
+                {role !== 'Guest' && msg.structuredData?.type === 'ca_excel' && (
                   <div className="mt-2 w-full bg-[#F7F7F7] border border-[#D9D9D9] rounded-lg p-3.5 space-y-2.5 text-xs">
                     <div className="flex items-center justify-between gap-2">
                       <div>
@@ -353,12 +353,14 @@ const MasterXWidget = () => {
                       <span className="text-xs font-semibold text-[#202020] truncate">
                         {msg.structuredData.title}
                       </span>
-                      <button
-                        onClick={() => exportTableToCSV(msg.structuredData)}
-                        className="swiss-btn-secondary inline-flex items-center gap-1 text-[10px] px-2.5 py-1 cursor-pointer shrink-0"
-                      >
-                        <Download size={11} /> CSV
-                      </button>
+                      {role !== 'Guest' && (
+                        <button
+                          onClick={() => exportTableToCSV(msg.structuredData)}
+                          className="swiss-btn-secondary inline-flex items-center gap-1 text-[10px] px-2.5 py-1 cursor-pointer shrink-0"
+                        >
+                          <Download size={11} /> CSV
+                        </button>
+                      )}
                     </div>
                     <div className="overflow-x-auto max-h-56">
                       <table className="w-full text-left text-[11px] tabular-nums">
@@ -391,8 +393,8 @@ const MasterXWidget = () => {
                   </div>
                 )}
 
-                {/* Structured PTM Report Card */}
-                {msg.structuredData?.reportType === 'PTM_REPORT' && (
+                {/* Structured PTM Report Card (Authenticated Only) */}
+                {role !== 'Guest' && msg.structuredData?.reportType === 'PTM_REPORT' && (
                   <div className="mt-2 w-full bg-[#F7F7F7] border border-[#D9D9D9] rounded-lg p-3.5 space-y-3 text-xs">
                     <div className="flex items-center justify-between border-b border-[#D9D9D9] pb-2">
                       <div>

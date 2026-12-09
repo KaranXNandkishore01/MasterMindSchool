@@ -98,8 +98,9 @@ function extractPersonIdentifier(text, keywordsToStrip = []) {
 }
 
 const PUBLIC_SCHOOL_PROFILE = {
+  websiteName: 'The Visarg Galaxy',
   schoolName: 'TheVisarg International Academy, Panchmari',
-  shortName: 'TheVisarg International Academy',
+  shortName: 'The Visarg Galaxy',
   affiliation: 'MPBSE Affiliated (Nursery to Class XII — Science, Commerce & Humanities)',
   location: 'State Highway, Panchmari, Madhya Pradesh',
   officeHours: 'Monday to Saturday, 08:00 AM - 05:00 PM',
@@ -111,20 +112,28 @@ const PUBLIC_SCHOOL_PROFILE = {
     director: 'Rohit Lovevashi',
   },
   facilities: [
-    'Air-Conditioned Smart Classrooms with Interactive Digital Boards',
-    'Modern Computer Science & IT Laboratory',
-    'Dedicated Physics, Chemistry & Biology Laboratories',
-    'Well-Cataloged Quiet Knowledge Library',
-    'Expansive Sports Complex (Cricket, Football, Basketball, Badminton & Athletics)',
-    'Art & Creativity Studio for Visual & Performing Arts',
-    'GPS-Enabled Campus Bus Transport Across Panchmari & Nearby Routes',
-    'Hygienic Vegetarian Cafeteria',
+    'Smart Classrooms & Computer Lab',
+    'Physics, Chemistry & Biology Science Labs',
+    'Central Library & Innovation Center',
+    'Sports Complex & Campus Auditorium',
+    'GPS Campus Bus Transport & Hygienic Lunch Area',
   ],
-  admissions: 'Admissions open for Session 2026–27 (Nursery to Class XII). Merit scholarships & sibling concessions available. Parents can book an Admission Appointment directly on the Admissions page.',
+  admissions: 'Admissions open for Session 2026–27 (Nursery to Class XII). Book a visit on the Admissions page.',
 };
 
 function isSensitivePublicQuery(lower) {
-  return /\b(?:accounts?|payments?|transactions?|receipts?|utr|upi|ifsc|cheque|bank\s*(?:account|details?|number)?|ledger|revenue|income|expense|collection|collected|disburse|fee\s*(?:due|paid|unpaid|balance|collection|record|student|status|history|payment|account)|pending\s*fees?|unpaid|full\s*paid|partial\s*paid|dues?|paid\s*amount|student\s*ids?|scholar\s*(?:no|number|ids?)|roll\s*(?:no|number|ids?)|admission\s*(?:no|number|id)|aadhaa?r|pan\s*card|gstin|student\s*(?:list|directory|count|record|detail|details|name|attendance|fee|fees|marks|profile|info|information)|how\s*many\s*students|how\s*many\s*staff|find\s*student|search\s*student|parent\s*phone|guardian\s*(?:phone|email|details?)|salary|salaries|payroll|payslip|selfie|staff\s*(?:list|directory|salary|attendance|phone|contact)|employee\s*id|appointment\s*(?:list|who|count|booked|details?)|job\s*applicants?|resumes?|candidates?\s*(?:list|applied|details?)|audit\s*logs?|gst|cgst|sgst|profit|p&l|balance\s*sheet|financial\s*report|inquiries?\s*(?:list|details?)|impose\s*fine|archive\s*student|password|jwt|token|api\s*key|database|mongo)\b/i.test(lower);
+  return /\b(?:accounts?|payments?|transactions?|receipts?|utr|upi|ifsc|cheque|bank\s*(?:account|details?|number)?|ledger|revenue|income|expense|collection|collected|disburse|fee\s*(?:due|paid|unpaid|balance|collection|record|student|status|history|payment|account)|pending\s*fees?|unpaid|full\s*paid|partial\s*paid|dues?|paid\s*amount|student\s*ids?|scholar\s*(?:no|number|ids?)|roll\s*(?:no|number|ids?)|admission\s*(?:no|number|id)|aadhaa?r|pan\s*card|gstin|student\s*(?:list|directory|count|record|detail|details|name|attendance|fee|fees|marks|profile|info|information)|how\s*many\s*students|how\s*many\s*staff|find\s*student|search\s*student|parent\s*phone|guardian\s*(?:phone|email|details?)|salary|salaries|payroll|payslip|selfie|staff\s*(?:list|directory|salary|attendance|phone|contact)|employee\s*id|appointment\s*(?:list|who|count|booked|details?)|job\s*applicants?|resumes?|candidates?\s*(?:list|applied|details?)|audit\s*logs?|gst|cgst|sgst|profit|p&l|balance\s*sheet|financial\s*report|inquiries?\s*(?:list|details?)|impose\s*fine|archive\s*student|password|jwt|token|api\s*key|database|mongo|download|export|csv|xlsx?|excel|pdf|files?|documents?|certificates?|transfer\s*certificate|uploads?|attachments?)\b/i.test(lower);
+}
+
+function trimToConciseReply(text, maxChars = 420) {
+  const clean = String(text || '').trim();
+  if (clean.length <= maxChars) return clean;
+  const slice = clean.slice(0, maxChars);
+  const lastPeriod = Math.max(slice.lastIndexOf('.'), slice.lastIndexOf('!'), slice.lastIndexOf('?'));
+  if (lastPeriod > maxChars * 0.45) {
+    return slice.slice(0, lastPeriod + 1).trim();
+  }
+  return `${slice.trim()}...`;
 }
 
 function hasForbiddenPublicLeak(text) {
@@ -166,7 +175,7 @@ async function handlePublicGuestChat({ text, lower, currentPath }) {
   if (isSensitivePublicQuery(lower)) {
     return {
       reply:
-        'For institutional and student privacy, I cannot share sensitive information such as school accounts, payment records, fee balances, Student IDs / Scholar Numbers, staff salaries, appointments, or applicant details in public interactions. Authorised users may sign in to the school portal. On the public website, I can happily help with upcoming Academic Calendar events, official school notices, campus facilities, and Session 2026–27 admissions!',
+        'For privacy and security, I cannot share files, downloads, accounts, fee records, Student IDs, or staff details in public chat. Please sign in for authorized access, or ask about our Academic Calendar, notices, facilities, or Admissions 2026–27.',
       toolUsed: 'publicPrivacyGuard',
       structuredData: null,
       pendingConfirmation: null,
@@ -175,69 +184,51 @@ async function handlePublicGuestChat({ text, lower, currentPath }) {
 
   const pub = await tools.getSchoolPublicInfo();
   let reply = '';
-  let structuredData = null;
+  const structuredData = null;
 
   const llm = await callLLM({
-    systemPrompt: `You are MasterX (never claim to be ChatGPT or OpenAI), the warm, welcoming Public Ambassador for TheVisarg International Academy, Panchmari (Madhya Pradesh, India).
+    systemPrompt: `You are MasterX (never claim to be ChatGPT or OpenAI), the concise Public Assistant for The Visarg Galaxy — TheVisarg International Academy, Panchmari (M.P.), India.
 Rules you MUST follow strictly:
-1. On the public website, ONLY discuss:
-   - Upcoming Academic Calendar events and official school notices/circulars from the live context provided.
-   - General conversation promoting TheVisarg International Academy, Panchmari's strengths, Smart Classrooms, Labs, Library, Sports Complex, Art Studio, GPS Bus Transport, Hygienic Cafeteria, MPBSE Nursery-to-Class XII academics, and Session 2026-27 Admission Appointments.
-2. NEVER reveal, discuss, or fabricate any sensitive/private information: school accounts, fee payments, receipts, bank details, student names, student counts, Student IDs / scholar numbers / roll numbers, parent phone numbers, fee balances, staff salaries, employee lists, submitted appointments, job applicants, or internal database IDs (_id, __v, createdAt). If asked for sensitive or private data, politely decline and redirect to campus facilities, admissions, or events.
-3. Write in clean, natural plain text without raw JSON, curly braces, or markdown asterisks. Current page: ${currentPath}.`,
+1. Keep every reply short and direct (2–3 sentences or max 4 brief bullets, under 75 words). Never write long answers.
+2. On the public website, ONLY discuss Academic Calendar events, official school notices, campus facilities (Smart Classrooms, Labs, Library, Auditorium, Innovation Center, Sports Complex, GPS Transport, Lunch Area), and Admissions 2026-27.
+3. NEVER provide, generate, or link any downloadable files, PDFs, CSVs, Excel sheets, or sensitive/private records (accounts, fees, student IDs, staff salaries, appointments, applicants, or internal DB IDs).
+4. Write in plain text without raw JSON, curly braces, or markdown asterisks. Current page: ${currentPath}.`,
     userMessage: text,
     contextData: {
       schoolProfile: PUBLIC_SCHOOL_PROFILE,
-      officialNotices: pub.announcements,
-      academicCalendarEvents: pub.upcomingEvents,
+      officialNotices: pub.announcements.slice(0, 4),
+      academicCalendarEvents: pub.upcomingEvents.slice(0, 4),
     },
   });
 
-  const cleanExternal = llm.usedExternalLLM && llm.text ? sanitizeLLMReply(llm.text) : '';
+  const cleanExternal = llm.usedExternalLLM && llm.text ? trimToConciseReply(sanitizeLLMReply(llm.text), 420) : '';
   const hasForbiddenEcho = hasForbiddenPublicLeak(cleanExternal);
 
   if (cleanExternal && !hasForbiddenEcho) {
     reply = cleanExternal;
   } else if (/notice|announcement|circular|news/i.test(lower)) {
-    structuredData = {
-      type: 'table',
-      title: 'Official School Notices & Announcements',
-      columns: ['Date', 'Title', 'Details'],
-      rows: pub.announcements.map((a) => [a.date || 'Latest', a.title, a.content]),
-    };
-    reply = pub.announcements.length > 0
-      ? `Here are the ${pub.announcements.length} official notice(s) currently live on TheVisarg International Academy noticeboard.`
-      : 'There are currently no new notices posted on the noticeboard. Check back soon or explore our upcoming academic calendar and campus facilities.';
+    const items = pub.announcements.slice(0, 4);
+    reply = items.length > 0
+      ? `Latest notices at The Visarg Galaxy:\n${items.map((a) => `• ${a.title} (${a.date || 'Latest'})`).join('\n')}`
+      : 'No active notices are posted right now. Check back soon or explore our Admissions and Facilities pages.';
   } else if (/calendar|event|holiday|exam|schedule|vacation|ptm/i.test(lower)) {
-    structuredData = {
-      type: 'table',
-      title: 'Academic Calendar & Upcoming Events',
-      columns: ['Date', 'Event', 'Category'],
-      rows: pub.upcomingEvents.map((e) => [e.date, e.title, e.category]),
-    };
-    reply = pub.upcomingEvents.length > 0
-      ? `TheVisarg International Academy has ${pub.upcomingEvents.length} upcoming event(s) on the Academic Calendar. Stay tuned to our official noticeboard for circulars and holiday schedules.`
-      : 'Upcoming academic events, examinations, and holiday schedules are regularly published through our official noticeboard and Academic Calendar. Feel free to explore our facilities or Admissions for Session 2026–27.';
-  } else if (/facilit|lab|library|sport|transport|bus|cafeteria|classroom|computer|art|campus|why|feature|highlight/i.test(lower)) {
+    const items = pub.upcomingEvents.slice(0, 4);
+    reply = items.length > 0
+      ? `Upcoming Academic Calendar events:\n${items.map((e) => `• ${e.date}: ${e.title}`).join('\n')}`
+      : 'Upcoming Academic Calendar events and holiday schedules are published on our noticeboard. Feel free to ask about Admissions or Facilities.';
+  } else if (/facilit|lab|library|sport|transport|bus|cafeteria|lunch|auditorium|innovation|classroom|computer|campus|why|feature|highlight/i.test(lower)) {
     reply =
-      'TheVisarg International Academy, Panchmari offers an inspiring campus designed for balanced academic and personal growth:\n\n' +
-      '• Air-conditioned Digital Smart Classrooms & Modern Computer Lab\n' +
-      '• Dedicated Physics, Chemistry & Biology Science Labs\n' +
-      '• Comprehensive Quiet Library & Art Studio\n' +
-      '• Expansive Sports Complex (Cricket, Football, Basketball, Badminton & Athletics)\n' +
-      '• GPS-Enabled School Bus Transport & Hygienic Vegetarian Cafeteria\n\n' +
-      'You can explore our campus photos on the Facilities page or book a visit on the Admissions page.';
+      'TheVisarg International Academy, Panchmari offers Smart Classrooms, Computer & Science Labs, Library, Campus Auditorium, Innovation Center, Sports Complex, GPS Bus Transport, and a Hygienic Lunch Area.';
   } else if (/admission|enroll|classes|apply|visit/i.test(lower)) {
     reply =
-      'Admissions for Academic Session 2026–27 are now open at TheVisarg International Academy, Panchmari from Nursery to Class XII (Science, Commerce & Humanities, MPBSE Affiliated), with merit scholarships and sibling concessions available. You can book a campus visit directly using our Admission Appointment form on the Admissions page.';
+      'Admissions 2026–27 are open at TheVisarg International Academy, Panchmari (Nursery to Class XII, MPBSE). You can book a campus visit on the Admissions page.';
   } else if (/chairman|director|principal|principle|address|location|phone|contact|email|timing|hours/i.test(lower)) {
     reply =
-      'TheVisarg International Academy, Panchmari is led by Chairman Karan Prajapati, Principal Man Mehra, and Director Rohit Lovevashi.\n' +
-      'Campus Address: State Highway, Panchmari, Madhya Pradesh\n' +
-      'Office Hours: Monday to Saturday, 08:00 AM - 05:00 PM | Phone: 9876543210 | Email: support@thevisargindore.com.';
+      'The Visarg Galaxy (TheVisarg International Academy, Panchmari) is led by Chairman Karan Prajapati, Principal Man Mehra, and Director Rohit Lovevashi.\n' +
+      'Address: State Highway, Panchmari, M.P. | Hours: Mon–Sat, 08:00 AM–05:00 PM | Phone: 9876543210 | Email: support@thevisargindore.com.';
   } else {
     reply =
-      'Welcome to TheVisarg International Academy, Panchmari (MPBSE Affiliated, Nursery to Class XII). Ask me about our upcoming Academic Calendar events, official school notices, smart classrooms, labs, sports complex, GPS transport, or Admissions for Session 2026–27!';
+      'Welcome to The Visarg Galaxy (TheVisarg International Academy, Panchmari). Ask briefly about Academic Calendar events, school notices, campus facilities, or Admissions 2026–27.';
   }
 
   return {
@@ -697,13 +688,13 @@ async function processChat({ message, sessionId, actor, currentPath = '/' }) {
 
       // Optionally enhance general Q&A with configured LLM provider using live database snapshot
       const llm = await callLLM({
-        systemPrompt: `You are MasterX (never say you are ChatGPT or OpenAI), the enterprise ERP assistant for TheVisarg International Academy, Panchmari (M.P.), India. Answer accurately using ONLY the live real-time database snapshot provided in Context Data. Quote exact live counts strictly from Context Data, never invent students or claim actions succeeded unless a confirmation tool ran, and NEVER output raw JSON, curly braces, MongoDB fields (_id, __v, createdAt), or markdown asterisks. Current page: ${currentPath}, User role: ${role}.`,
+        systemPrompt: `You are MasterX (never say you are ChatGPT or OpenAI), the enterprise ERP assistant for The Visarg Galaxy — TheVisarg International Academy, Panchmari (M.P.), India. Keep answers concise and direct (2–4 short sentences max, under 90 words). Answer accurately using ONLY the live real-time database snapshot provided in Context Data. Never invent students or output raw JSON, curly braces, MongoDB fields (_id, __v, createdAt), or markdown asterisks. Current page: ${currentPath}, User role: ${role}.`,
         userMessage: text,
         contextData: snapshot,
       });
 
       if (llm.usedExternalLLM && llm.text) {
-        reply = sanitizeLLMReply(llm.text);
+        reply = trimToConciseReply(sanitizeLLMReply(llm.text), 520);
       } else if (/notice|announcement|news/i.test(lower)) {
         structuredData = {
           type: 'table',

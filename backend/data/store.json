@@ -1,6 +1,14 @@
 {
   "announcements": [
     {
+      "_id": "6b193e8e30c29aa4be0aa17c",
+      "title": "Wellcome",
+      "content": "Classes are live!.",
+      "date": "2026-12-09T11:42:06.469Z",
+      "isActive": true,
+      "createdAt": "2026-12-09T11:42:06.469Z"
+    },
+    {
       "_id": "6afbfd9191fc6ca35f3d7a23",
       "title": "Classes",
       "content": "The classes are live.",
